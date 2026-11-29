@@ -12,6 +12,21 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- **A community theme: Hexa** (`themes/community/ct-hexa`). A wide glass rev arc of 23 blocks over
+  a floor of lit hex tiles, the gear in red and the speed in the black well under it, boost,
+  coolant, oil and intake in glass panels on the left, the drive mode, power, torque, the fuel and
+  the range on the right. Converted by hand from Cluster Themes 0.30.2 (MIT, see
+  `themes/community/README.md`); 55 themes in all. It is not one of the sixteen the car app
+  carries: it comes by the online store or a USB stick. Tested locally (validated, drawn with the
+  car engine on a PC); **not tested in a vehicle**.
+- **Car app 0.2.31: the app kit as upstream has it** (idrive7-apps 23e128f). What that brings:
+  _safe boot_ (after two failed starts in a row the app starts with default settings in memory
+  and a page that says what failed), _Stop all_ at the top of the app's settings (every kit app
+  stops what it does on the car; idv7lol gives the cluster back until it ends), _Settings
+  history_ (the last ten changes, each undone in one tap), the app counts as ready as soon as it
+  can draw, and the car's time is taken from the time the cluster shows. The build now asks for
+  read access to that one field (`KombiIF.statusShowTimeDate`), as every kit app does upstream.
+  Compiled as an offline preview and checked on Node 8; **not tested in a vehicle**.
 - **The store in the car (car app 0.2.30).** A **Store** tab on the app's page offers the themes
   of idv7lol.com: _Next_ goes through the catalog, _Install_ and _Yes, install_ download one, and
   it joins the Themes tab without changing the cluster. The tab also shows a QR code: scanned

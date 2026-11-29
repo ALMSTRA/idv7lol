@@ -79,6 +79,12 @@ mgu.run({
     );
 
     const showing = () => settings.get('show') === 'on';
+    // Stop all (the kit's settings, in any app): the cluster goes back to the car until it ends
+    let stopAll = false;
+    if (ctx.onPanic)
+      ctx.onPanic((on) => {
+        stopAll = !!on;
+      });
     // the Time zone setting (daylight saving included, tz.js); 'offset' uses the fixed Clock offset
     const utcOffset = () =>
       tz.offsetMinutes(
@@ -157,7 +163,7 @@ mgu.run({
       theme: themeShown(),
       fonts: current.fonts,
       paletteId,
-      enabled: showing,
+      enabled: () => showing() && !stopAll,
       live: vehicle.live,
       signals: vehicle.store,
       loadImage: (img) => fs.readFileSync(path.join(current.imageDir, img.file)),
