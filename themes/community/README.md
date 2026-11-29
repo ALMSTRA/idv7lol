@@ -83,10 +83,11 @@ What differs from upstream, all of them:
 
 ## Cluster Themes conversions
 
-The five folders that start with `ct-` (Apex II, Veloce, Circuit, Aero and Vetro) are hand
-conversions of the five cluster themes of Cluster Themes 0.26.0 in
-[jsbaughman/apps](https://github.com/jsbaughman/apps) (commit a7d7168, 24 November 2026), a fork
-of bimmer-lab/apps.
+The six folders that start with `ct-` (Apex II, Veloce, Circuit, Aero, Vetro and Hexa) are hand
+conversions of cluster themes of Cluster Themes in
+[jsbaughman/apps](https://github.com/jsbaughman/apps), a fork of bimmer-lab/apps: the first five
+from 0.26.0 (commit a7d7168, 24 November 2026), Hexa from 0.30.2 (commit 6d4e7fc, 28 November
+2026).
 
 - Original themes: Copyright (c) 2026 bimmer-lab, MIT. The conversions keep the MIT licence. They
   are listed as community themes; this section and `THIRD_PARTY_NOTICES.md` carry the notice.
@@ -95,7 +96,7 @@ of bimmer-lab/apps.
   image is included, and nothing of upstream was run.
 - Not tested in a vehicle.
 
-What differs from upstream, all five: one font, so no italics and a solid gear where upstream's is
+What differs from upstream, all six: one font, so no italics and a solid gear where upstream's is
 hollow; no bottom row of clock, range and outside temperature, where the car's own strip shows;
 dials and arcs made smaller or moved so that nothing sits under the cowl, the gear bracket, the
 eDrive box or the strip; no tyre temperatures (the signal catalog has none); drawn in km/h, °C and
@@ -116,6 +117,11 @@ drawn.
   are at the top of the side panels.
 - Vetro (`ct-vetro`): the tyre panel has no car, its four boxes stand around the gear bracket; no
   glass sheen, needle glow or shift flash; Red and Yellow dials are palettes.
+- Hexa (`ct-hexa`): the arc is about three quarters of upstream's size, so it ends left of the
+  gear bracket; the drive mode stands over that bracket, power and torque right of it and the fuel
+  under it, where upstream stacks them along the arc; the floor is flat, not seen from above; no
+  needle, peak mark or shift light on the arc, no tick bars for power and torque, no HV battery
+  panel and no map window; warnings colour the reading, not the panel's frame.
 
 ## Status
 
