@@ -28,6 +28,14 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- **A community theme: Giallo** (`themes/community/ct-giallo`). A hooded rev counter with a yellow
+  band between two round pods: the speed in gold, the drive mode, the gear, the clock and the
+  outside temperature inside the dial, boost, oil, coolant and oil pressure with slim gold bars in
+  the left pod, the tyre pressures round the car's own gear display with the fuel and the range in
+  the right one. Red, silver and gunmetal dials are palettes. Converted by hand from Cluster
+  Themes 0.31.5 (MIT, see `themes/community/README.md`); 56 themes in all. It comes by the online
+  store or a USB stick, not with the car app. Tested locally (validated, drawn with the car engine
+  on a PC); **not tested in a vehicle**.
 - **A community theme: Hexa** (`themes/community/ct-hexa`). A wide glass rev arc of 23 blocks over
   a floor of lit hex tiles, the gear in red and the speed in the black well under it, boost,
   coolant, oil and intake in glass panels on the left, the drive mode, power, torque, the fuel and

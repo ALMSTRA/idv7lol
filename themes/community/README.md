@@ -83,11 +83,11 @@ What differs from upstream, all of them:
 
 ## Cluster Themes conversions
 
-The six folders that start with `ct-` (Apex II, Veloce, Circuit, Aero, Vetro and Hexa) are hand
+The seven folders that start with `ct-` (Apex II, Veloce, Circuit, Aero, Vetro, Hexa and Giallo) are hand
 conversions of cluster themes of Cluster Themes in
 [jsbaughman/apps](https://github.com/jsbaughman/apps), a fork of bimmer-lab/apps: the first five
 from 0.26.0 (commit a7d7168, 24 November 2026), Hexa from 0.30.2 (commit 6d4e7fc, 28 November
-2026).
+2026), Giallo from 0.31.5 (commit ed16d02, 30 November 2026).
 
 - Original themes: Copyright (c) 2026 bimmer-lab, MIT. The conversions keep the MIT licence. They
   are listed as community themes; this section and `THIRD_PARTY_NOTICES.md` carry the notice.
@@ -96,7 +96,7 @@ from 0.26.0 (commit a7d7168, 24 November 2026), Hexa from 0.30.2 (commit 6d4e7fc
   image is included, and nothing of upstream was run.
 - Not tested in a vehicle.
 
-What differs from upstream, all six: one font, so no italics and a solid gear where upstream's is
+What differs from upstream, all seven: one font, so no italics and a solid gear where upstream's is
 hollow; no bottom row of clock, range and outside temperature, where the car's own strip shows;
 dials and arcs made smaller or moved so that nothing sits under the cowl, the gear bracket, the
 eDrive box or the strip; no tyre temperatures (the signal catalog has none); drawn in km/h, °C and
@@ -122,6 +122,13 @@ drawn.
   under it, where upstream stacks them along the arc; the floor is flat, not seen from above; no
   needle, peak mark or shift light on the arc, no tick bars for power and torque, no HV battery
   panel and no map window; warnings colour the reading, not the panel's frame.
+- Giallo (`ct-giallo`; the bundled IDV7LOL Giallo is another theme): everything is about three
+  quarters of upstream's size and the pods stand apart from the rev counter, where upstream's
+  dial overlaps them; the right pod is centred on the car's own gear display, with the tyre
+  pressures round it and no car or wheels drawn; the gauges are in the left pod, where upstream
+  has what is playing or the Waze map (the signal catalog has no media); the spotlight background
+  only, without carbon; the hood is lit in grey, not in the face's colour; no stripes at the
+  band's end, no shift light, no HV battery bar; Red, Silver and Gunmetal dials are palettes.
 
 ## Status
 
