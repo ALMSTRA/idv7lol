@@ -10,6 +10,22 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+### Changed
+
+- **Car app 0.2.32: the kit's new look and cluster-render 0.8.19's client.** The app kit as
+  upstream has it at idrive7-apps fcee7de: tabs, buttons, choices and badges in normal case, the
+  chosen one lit from below, and an app's touch areas sent again when the renderer connects. The
+  renderer's client is cluster-render 0.8.19's, copied as it is; its cut-outs (a window through
+  every layer) are not used. Compiled as an offline preview and checked on Node 8; **not tested
+  in a vehicle**.
+- Dependencies: Tauri 2.12.7 with its plugins and tools, Vite 8.4, lucide-react 1.82, Prettier
+  3.10, typescript-eslint 8.74, and `actions/upload-artifact` 7 in the build workflow.
+
+### Fixed
+
+- The format check of the repository passes again: `apps/idv7lol/app.json` and `shaders.js`,
+  which the theme build writes, are now written in the repository's format.
+
 ### Added
 
 - **A community theme: Hexa** (`themes/community/ct-hexa`). A wide glass rev arc of 23 blocks over

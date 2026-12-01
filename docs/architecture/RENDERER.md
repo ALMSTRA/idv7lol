@@ -110,6 +110,11 @@ below needs 0.8.2. What the releases up to 0.6.9 fixed, which is why that was th
   required): the service runs in the head unit's slice for standard services; a host from layers
   sent with `hide` and `shown` 0 hides the hosted picture while its target is on screen, the
   hello's `host_hide` 1 says the service takes it; a video layer's `fresh_ms`.
+- 0.8.15 to 0.8.19 (the client idv7lol carries is 0.8.19's since car app 0.2.32; not used or
+  required): uploads paced from the start, DCSM heartbeats on iDrive 7, and **cut-outs**
+  (PROTOCOL.md "Cut-outs"): `cutout(target, rect, id)` opens a window through every layer of a
+  target, at most 8 a target, so what the display draws below shows there; the hello's `cutout`
+  1 says the service takes them.
 
 ## Text layers (car app 0.2.25, off by default)
 
