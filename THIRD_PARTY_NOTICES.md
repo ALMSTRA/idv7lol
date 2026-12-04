@@ -36,17 +36,17 @@ is not part of idv7lol): eroobeeroo/idrive7-apps and robertnisipeanu/mgu-store (
 2026 eroobeeroo, GPL-3.0-or-later. Their arrangement, proportions, colours and readouts were carried
 over; no upstream code, shader, font or image was copied. See `themes/community/README.md`.
 
-The twenty-three `themes/community/kb-*` themes are hand conversions of the cluster themes in
+The twenty-four `themes/community/kb-*` themes are hand conversions of the cluster themes in
 [FDX100/KB](https://github.com/FDX100/KB) (KurdBimmer Themes), Copyright (c) 2026 bimmer-lab,
 Copyright (c) 2026 FDX100 (the KurdBimmer themes and changes), MIT. Their arrangement, proportions,
 colours and readouts were carried over; no upstream code, shader, font or image was copied. The
 conversions stay under the MIT licence. See `themes/community/README.md`.
 
-The seven `themes/community/ct-*` themes are hand conversions of the cluster themes of Cluster
-Themes 0.26.0 (Hexa: 0.30.2, Giallo: 0.31.5) in [jsbaughman/apps](https://github.com/jsbaughman/apps), a fork of bimmer-lab/apps,
+The nine `themes/community/ct-*` themes are hand conversions of the cluster themes of Cluster
+Themes 0.26.0 (Hexa: 0.30.2, Giallo: 0.31.5, Rosso and Viaggio: 0.33.2) in [jsbaughman/apps](https://github.com/jsbaughman/apps), a fork of bimmer-lab/apps,
 Copyright (c) 2026 bimmer-lab, MIT. Their arrangement, proportions, colours and readouts were
-carried over; no upstream code, shader, font or image was copied (the backdrop pictures of Hexa
-and Giallo were drawn anew after the light and shade of upstream's backdrops). The conversions
+carried over; no upstream code, shader, font or image was copied (the backdrop pictures of Hexa,
+Giallo, Rosso and Viaggio were drawn anew after the light and shade of upstream's backdrops). The conversions
 stay under the MIT licence. See `themes/community/README.md`.
 
 Runtime dependencies of the Studio and tooling (React, Vite, Tauri, zod, zustand, …) are

@@ -8,7 +8,7 @@ Custom digital cluster layouts for BMW iDrive 7 (MGU) cars, plus an editor for W
 
 ### 🎉 Now in beta: [idv7lol.com](https://www.idv7lol.com)
 
-**Browse** 56 themes with a live preview, **download** any of them for the car (a USB stick, no
+**Browse** 59 themes with a live preview, **download** any of them for the car (a USB stick, no
 account needed), **sign in** to **upload** your own layouts and **vote** for the ones you like.
 
 **New: the [web editor](https://www.idv7lol.com/editor/).** idv7lol Studio in the browser, nothing
@@ -229,9 +229,9 @@ MGU Store removes it completely. This is experimental software: see
   Runner (bright yellow, with a running bolt in the middle). Map View has a window for the map
   that Waze, Android Auto or CarPlay draw on the cluster. Then Performance, Modern, Classic,
   Night Minimal and Rally Dash, plus twelve free community layouts converted from eroobeeroo's
-  Cluster Layouts (GPL, credited in each theme), twenty-three converted from FDX100's KurdBimmer
-  Themes (MIT, credited in each theme) and seven more community conversions (Apex II, Veloce,
-  Circuit, Aero, Vetro, Hexa and Giallo, MIT).
+  Cluster Layouts (GPL, credited in each theme), twenty-four converted from FDX100's KurdBimmer
+  Themes (MIT, credited in each theme) and nine more community conversions (Apex II, Veloce,
+  Circuit, Aero, Vetro, Hexa, Giallo, Rosso and Viaggio, MIT).
 - **The car app**, which runs on the head unit, draws the active theme through `cluster-render`,
   and lets you turn it on or off and switch themes from the iDrive menu. It carries sixteen
   themes (Giallo, Lily Pad, Map View, Modern, Neon Drive, Night Minimal, Supercar Track, VDO Classic M, Analog Sport, Classic Cluster, Aero, Apex II, Digital Dash, GT3, Live Cockpit and Neon City); any other goes to the car from the app's Store tab (the site's catalog, with internet in the car) or on a USB stick, from the Studio or the site.
@@ -389,7 +389,7 @@ It is built on top of other people's open-source work. Thank you to all of them.
   one started from. Its twelve layouts are included as free templates, converted to idv7lol's format
   (GPL-3.0-or-later, see [themes/community/README.md](themes/community/README.md)).
 - **[FDX100/KB](https://github.com/FDX100/KB)**: KurdBimmer Themes, by
-  [FDX100](https://github.com/FDX100). Its twenty-three cluster themes are included as free templates,
+  [FDX100](https://github.com/FDX100). Twenty-four of its cluster themes are included as free templates,
   converted to idv7lol's format (MIT, see [themes/community/README.md](themes/community/README.md)).
 - **[cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps)**:
   the app kit and GPU renderer. The kit is included in `kit/` under the MIT licence.

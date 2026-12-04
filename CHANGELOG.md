@@ -43,6 +43,16 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- **Three community themes: Rosso, Viaggio and Navi.** Rosso (`themes/community/ct-rosso`): a
+  round rev counter with the gear in its middle between two panels on red carbon (grey as a
+  palette), the speed and the drive mode on the left, four gauge bars round the car's own gear
+  display on the right. Viaggio (`ct-viaggio`): the map across the panel with a small rev counter
+  at the left in a smoked glass housing (five face colours as palettes) and a glass bar of
+  readings at the bottom right. Both converted by hand from Cluster Themes 0.33.2. Navi
+  (`kb-navi`): a map window on the left, the speed inside a red arc that fills with it, fuel and
+  tyre-pressure cards round the gear display; converted from KurdBimmer Themes 0.38.0. 59 themes
+  in all; they come by the online store or a USB stick, not with the car app. Tested locally
+  (validated, drawn with the car engine on a PC); **not tested in a vehicle**.
 - **A community theme: Giallo** (`themes/community/ct-giallo`). A hooded rev counter with a yellow
   band between two round pods: the speed in gold, the drive mode, the gear, the clock and the
   outside temperature inside the dial, boost, oil, coolant and oil pressure with slim gold bars in

@@ -27,9 +27,10 @@ Upstream's later versions are under PolyForm Noncommercial and nothing was taken
 
 ## KurdBimmer Themes conversions
 
-The twenty-three folders that start with `kb-` are hand conversions of the cluster themes in
+The twenty-four folders that start with `kb-` are hand conversions of the cluster themes in
 [FDX100/KB](https://github.com/FDX100/KB) (`apps/kurdbimmer_themes/`, KurdBimmer Themes 0.20.5,
-Luxe from 0.23.0 and six more from 0.35.0), made by [FDX100](https://github.com/FDX100): Apex,
+Luxe from 0.23.0, six more from 0.35.0 and Navi from 0.38.0, commit e675a4d), made by
+[FDX100](https://github.com/FDX100): Navi, Apex,
 Alpina, Concept, Live Cockpit, Eco, Classic, Classic Map, Night Drive, M Digital, Blue Dials,
 ePower, Digital Rain, Neon City, Glass, E46 M3, Hybrid, Luxe, Arc Digital, Cream, Dewdrop, Radar,
 Radar Red and Starlight.
@@ -41,7 +42,7 @@ Radar Red and Starlight.
   pictures and layout files. No upstream shader, JavaScript, font or image is included.
 - Upstream says of itself that it was not yet tried on a real car; neither were these.
 
-What differs from upstream, all of them:
+What differs from upstream, all of them but Navi (see its own bullet):
 
 - Upstream draws each theme with its own shader over the whole 1920x720 panel. Here every theme
   is redrawn with this format's gauges, bars, texts and shapes at 0.66 of its size, at the left of
@@ -80,14 +81,23 @@ What differs from upstream, all of them:
   a leaned gradient with no dust; twelve still dots for the sky. Its power bar reads the engine
   power over 0 to 300 kW.
 - In these six the badge spot, the M stripes and model badges are left out, like every wordmark.
+- Navi (`kb-navi`) is laid out across the whole panel, not at 0.66 at its left: the map is
+  idv7lol's map window, a plain graphite card while no map shows (upstream shows what is playing
+  there; the catalog has no media signals); the speed arc is 0.9 of upstream's size and lower, so
+  it clears the cowl and the strip, and its red fill is stacked bands with a glowing head, without
+  the running light; the speed is in the car font's one weight, not thin; the fuel and tyre cards
+  stand above and below the car's own gear display; the page dots, the bottom strip and the model
+  badge are left out. Upstream's M Dials, drawn after a photo of a BMW model's cluster, is not
+  converted.
 
 ## Cluster Themes conversions
 
-The seven folders that start with `ct-` (Apex II, Veloce, Circuit, Aero, Vetro, Hexa and Giallo) are hand
+The nine folders that start with `ct-` (Apex II, Veloce, Circuit, Aero, Vetro, Hexa, Giallo, Rosso and Viaggio) are hand
 conversions of cluster themes of Cluster Themes in
 [jsbaughman/apps](https://github.com/jsbaughman/apps), a fork of bimmer-lab/apps: the first five
 from 0.26.0 (commit a7d7168, 24 November 2026), Hexa from 0.30.2 (commit 6d4e7fc, 28 November
-2026), Giallo from 0.31.5 (commit ed16d02, 30 November 2026).
+2026), Giallo from 0.31.5 (commit ed16d02, 30 November 2026), Rosso and Viaggio from 0.33.2 (commit
+ba150e0, 3 December 2026).
 
 - Original themes: Copyright (c) 2026 bimmer-lab, MIT. The conversions keep the MIT licence. They
   are listed as community themes; this section and `THIRD_PARTY_NOTICES.md` carry the notice.
@@ -96,7 +106,7 @@ from 0.26.0 (commit a7d7168, 24 November 2026), Hexa from 0.30.2 (commit 6d4e7fc
   image is included, and nothing of upstream was run.
 - Not tested in a vehicle.
 
-What differs from upstream, all seven: one font, so no italics and a solid gear where upstream's is
+What differs from upstream, all nine: one font, so no italics and a solid gear where upstream's is
 hollow; no bottom row of clock, range and outside temperature, where the car's own strip shows;
 dials and arcs made smaller or moved so that nothing sits under the cowl, the gear bracket, the
 eDrive box or the strip; no tyre temperatures (the signal catalog has none); drawn in km/h, °C and
@@ -129,6 +139,17 @@ drawn.
   has what is playing or the Waze map (the signal catalog has no media); the spotlight background
   only, without carbon; the hood is lit in grey, not in the face's colour; no stripes at the
   band's end, no shift light, no HV battery bar; Red, Silver and Gunmetal dials are palettes.
+- Rosso (`ct-rosso`): the rev counter is 0.8 of upstream's size so it fits between the cowl and
+  the strip; the four bars stand two above and two under the car's own gear display, without
+  held-peak marks; where upstream shows what is playing, the left panel shows the average
+  consumption, the trip and the odometer; the gear does not slide on a change, the glow does not
+  turn white or flash near the shift point, the carbon does not brighten with the revs and the
+  arcs do not pulse; Red and Grey carbon are palettes, with no plain background.
+- Viaggio (`ct-viaggio`): the map is a window between the cowl and the strip, left of the gear
+  bracket, fading into the dark backdrop; the rev counter is a little smaller and higher; no turn
+  card (the catalog has no turn-by-turn signal): the clock and the outside temperature stand above
+  the gear display at all times; no separate layout while no map shows; the bar reads boost, oil,
+  coolant and range; the five faces are palettes, without the night tint.
 
 ## Status
 

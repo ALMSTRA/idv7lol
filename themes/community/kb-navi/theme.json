@@ -1,0 +1,958 @@
+{
+  "schemaVersion": 1,
+  "id": "kb-navi",
+  "name": "Navi",
+  "version": "0.1.0",
+  "author": "FDX100 (FDX100/KB), converted to idv7lol",
+  "description": "Conversion to idv7lol of \"Navi\" from KurdBimmer Themes by FDX100 (github.com/FDX100/KB), MIT. A map window on the left, a big speed inside a red arc that fills with it, and two cards round the car's own gear display: the fuel (a ring, the percentage and the range) and the four tyre pressures.",
+  "license": "MIT",
+  "target": {
+    "platform": "idrive7-mgu",
+    "display": "kombi-id7-12.3",
+    "renderer": "cluster-render"
+  },
+  "vehicleProfile": "turbo-ice",
+  "layout": {
+    "width": 1920,
+    "height": 720,
+    "background": "$background",
+    "reservedZones": [
+      {
+        "x": 730,
+        "y": 0,
+        "width": 460,
+        "height": 128,
+        "id": "cowl",
+        "name": "Top cowl (factory telltales)",
+        "kind": "factory"
+      },
+      {
+        "x": 1410,
+        "y": 262,
+        "width": 252,
+        "height": 192,
+        "id": "gear-bracket",
+        "name": "Gear bracket (factory gear display)",
+        "kind": "factory"
+      },
+      {
+        "x": 1770,
+        "y": 170,
+        "width": 150,
+        "height": 95,
+        "id": "edrive-box",
+        "name": "eDrive status box (hybrids)",
+        "kind": "factory"
+      },
+      {
+        "x": 560,
+        "y": 652,
+        "width": 960,
+        "height": 68,
+        "id": "telltales-bottom",
+        "name": "Bottom telltale strip",
+        "kind": "factory"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "width": 394.5454545454545,
+        "height": 217,
+        "id": "glass-corner-left",
+        "name": "Glass corner (left)",
+        "kind": "keep-clear",
+        "polygon": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 394.5454545454545,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 217
+          }
+        ]
+      },
+      {
+        "x": 1525.4545454545455,
+        "y": 0,
+        "width": 394.5454545454545,
+        "height": 217,
+        "id": "glass-corner-right",
+        "name": "Glass corner (right)",
+        "kind": "keep-clear",
+        "polygon": [
+          {
+            "x": 1920,
+            "y": 0
+          },
+          {
+            "x": 1525.4545454545455,
+            "y": 0
+          },
+          {
+            "x": 1920,
+            "y": 217
+          }
+        ]
+      },
+      {
+        "x": 416,
+        "y": 120,
+        "width": 1088,
+        "height": 480,
+        "id": "stock-map-window",
+        "name": "Stock map window (slot 0x100)",
+        "kind": "info"
+      },
+      {
+        "x": 0,
+        "y": 646,
+        "width": 1920,
+        "height": 74,
+        "id": "bottom-strip",
+        "name": "Bottom strip: the car's own (the car app cuts layouts here)",
+        "kind": "info"
+      },
+      {
+        "x": 793,
+        "y": 289,
+        "width": 246,
+        "height": 92,
+        "id": "m-box-left",
+        "name": "M cars: cluster box (approx. ±10 px)",
+        "kind": "info"
+      },
+      {
+        "x": 1223,
+        "y": 328,
+        "width": 171,
+        "height": 78,
+        "id": "m-box-right",
+        "name": "M cars: cluster box (approx. ±10 px)",
+        "kind": "info"
+      },
+      {
+        "x": 740,
+        "y": 128,
+        "width": 440,
+        "height": 19,
+        "id": "driver-camera",
+        "name": "Driver camera notch (cars with it, to y ≈ 147)",
+        "kind": "info"
+      }
+    ]
+  },
+  "palettes": {
+    "navi": {
+      "name": "Navi",
+      "colors": {
+        "background": "#000000",
+        "surface": "#1e1f22",
+        "text": "#f4f6fa",
+        "text-muted": "#8a8e96",
+        "accent": "#c4161a",
+        "track": "#2c2c2e",
+        "success": "#2fd06f",
+        "warning": "#ffa828",
+        "danger": "#ff3c32",
+        "line": "#46484e",
+        "fuel": "#ffa828",
+        "arc-edge": "#ff6a5a",
+        "arc-1": "#ee2226",
+        "arc-2": "#a81218",
+        "arc-3": "#6a0a0e",
+        "arc-4": "#360507"
+      }
+    }
+  },
+  "palette": {
+    "default": "navi",
+    "byDriveMode": {},
+    "allowManual": true
+  },
+  "fonts": {
+    "default": {
+      "family": "sans"
+    }
+  },
+  "textStyles": {},
+  "assets": {
+    "arc-back": {
+      "type": "image",
+      "name": "Speed arc track, ticks and line",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAIACAMAAACYdAZNAAAAwFBMVEXr6+vFxcaAgYE1NTUQEBAhBQYgBQYeBQYfBAYeBAYeBAUdBAUcBAUbBAUaBAUaBAQZBAUZBAQXBAQYAwQXAwQWAwQVAwQUAwQTAwQTAwMSAwMPAwMRAgMQAgMPAgMOAgMOAgINAgIMAgILAgIIAgIOAQINAQIMAQILAQILAQEKAQIKAQEJAQIJAQEIAQIIAQEHAQIHAQEGAQEFAQEEAQECAQEGAAEFAAEEAAEEAAADAAEDAAACAAECAAABAAAAAAAnjGchAAAmrElEQVR42u3dbXsUN7IGYHtmEhJIfEh2nQSuHBPiAQMbZ45h2mbtTOv//6vT76qSqkpSv013j/QxgM3eWzxVknraZyquUdbZyQvstxtybfcRuuvKadfZWuXrnF3FL+e/L2eP0AG1W/CWtmfEKnmZXynNN5t9hOZXkgtjX1Sx66psq9X8p6bisXj+e5MITRNjqDINvLASnTPn4MsEc58t2BgSV8Dt/+mD6MFf01N7mdCZSObRcOTAW9VnL828G+5Me7M5PehEI1QVt1cDtVZd3eX/mcnJQCe6kD3rrM9/O8W3TJYPXVSyZ3kN948os14y9HZTI+dV1SmO1+fr1n+F4u+wXOj6f2FeyUUgrzdHgK5ie7VaaHToUq4reXPegaobdJEjC4ROKuUiLzR9Vtn7Y0Fnab046EbZCOVt1pc2x4Jes/+czmavbP1bXZ13/NffYa0WBb0VlMWqGv7//9X5ailTx34jKlchnRznL7fmv/XZHCPjXNqCSWU1AvQSmuG+iYx9y6AcegwS+vDZDIu5Q10N/FfMkmM7b+ikSmavM4xse+YTHdfZuros1jfWKv/7Vf57wiJazRl6XxdzD4fKu+vrV5eXz23ab5tl/9rzy8tX19e7Lv+UzmYxzRXJ3PFAbpcBX1Cu7qX/1EUGvpP+LW1mC71Z55mx6nJQtLvW4QD4nsH1HVrolwjxy0t3ec8LumDukBlZCD83hBHs9/l6Tq7ilxC84f08i/CFQG+qaE5a1vFzRNz4GrYvmGWoN+KI+7lvbZ9NnnnTrpChcUWsgRnaH7Ilq5fggLtMEo/SPps2c4to3r260MgNsQX8Q8CywDF32SZf7eYI3ZJ5V1ZyU8e5MSZGgD96LFK84i61dWnPDrodc5XJGrmsY4sYQ14IiyGH3Hlt19gvZwZdThphzHtQyrqQDWIJ9yVaErrBrUv72zezgt6GM++vLnAla2SDmIN9+ZOxXnLwBjfCvpsR9D7fBQZNGlrZQEbEFnCu+XO9/kWs5hehu+kNtLNvO59mmIQyE8oWMhaueRvQfwvLUG/AkXaD/Wo20EUPDNieXGtlUMoAGRqXwizuJVosOvCG2sW3/HMm0EUPdJ3p63V3aSjrUgbI2tgUvgxYprepXWI/zgK6DGfcAxMhMp6XzFDZQC6NTWIE+IvHIsUbbq3948+z2Blu7HBer9aOYs5z2VJukOs6togNyV/ZxZED7qa2Ly5+nwH0dk2E85p+4Kgo5ioyoHJTyjWyrmNb+NfgZXvr2i6x/548dDlrWCeh2RNHdknvXqPIgMq6lEEhm8SA7rdsvXKu/HdR3qb2zz8/TR06nzXIkW5t3XTeXTTMVTGbyjayKYx5XzsWJje9IfbvEz+926/ZkW67wtBVZuBiRoGhlSGyJuZ5fzcWT665MfbbaUNvVsJ+e4ui+QVdzEhZIyPjmliilZYN3nA32ndThi7L2WMjuH8FM8Mu5p9wKQPkypjx/V/nYsSRdvHtpnzwvyGbIMFcd8DvvmuKmVK2kJGxwHtFLIEca5ff6810oRPPcq6YUWZA5Z8NZQKZEL4KWoS3gf3XZKGLYcNdzogZJbOprEsZIpvEyO+Nx6LBkXb+3fZThc5nZ3c5V9kMmX8EzKwyRLaJAeMfxXpLrPJXSHGsXX6viV7O5ltBj3IuJw2DucyMupiRMoNsCTO2/ALkBneF/ec0ofMuuFq3ZSaKGSvDQsbEJvCfzmWCY+6mtD9PEdqvC+a7wGLSsJjNYkbKoJKRMSQmPK+NJZLX3ED7MEHobdEFHc1jLzA3xUwrw0o2jCVaaVHelXb1fdT0oDceXTAfNURms5ixskYmjA3DT+LiwLH21dWnyUHnscE/FY/DOd+eSMyCMkImiD8FL4IbYH+ZGnQZG/Kl4O6i6oE8c1XMljKIC8YY4f3ltWhvrK0mBu0TGyg1OGazmHEpI2Sb2Lb8m1iSuKH99j8Tg/aYNq6r1HAyy8oYmRTOMXcey0I3tPPvczcp6CKe5Wljf4lTg2MGxdzksqnMGZu+d8IyxTnt/ZSgt8VRndwEm9Sow1lihsVsKCNkQOyl6zAH3A22mhC0O57L0RmmBscMiplTNpAbY4Pvs3PR3lo7/y53E4J2O18RqeHJTCsbxmG+srih/XU60M54Nsq5DmeSucoMSRkjc8JfvBbnrbH/mQp02QZ9y1mnRnam4cVMKhvI4cASOML+PzUR6PxmUHwnTDVs1E1QpwbJrDNDF7OlTCNjub3nYrwb7C8Tgd664jmbne1yLsOZZYbFbCiXpSwY71suTvswDWhnG3xNlXOdGn7MQBmUsm1syCWPHithueuvn04CunAWDpH2L8rZGZQzSg2eGRUzp0wZm75PzBLEIfaXSXxyNnPOxw124Lg2hg09a9SpQTCTxQwSw0AmiQvKg8cyzBNLO5kCdDFuJBv2wA50Qaucy9QodoF60iAyQxczULaQkfChxULeEPswAehyrNueM6+x2KMuaJWzkRqIGRczrWzWMSOcsovxNmpbHR+6Gp+z8Y6Uvja6oFXOTuammC1lA9k2ToMWp51hJ8eHbsbn/N2KtnQ1bYCtoFHOJvMbgtkoZqTcIHcQFrwr7H+ODp0512NdLm2MePUmRccGU84uZkaZQCbt5P8NLu4MOz0ydAKci+e/sHQZz7gLVuX8C1nOf/DMlnJiIYfx+pA3X1odFxo7W9LXcNpotoJVOddNkGVGmaGZGWWB+Onh4WF3m693xir+4y775SeBu/jqx4U2nUvpNT5DsmOjSmczNWjmJjNAMScCMvjLFLw3796991jv3t0U5Bz3UaFtZ/RpNiKerXSuy7kM52puZjND57JWpjQOD/e3H7x8CfEPt/cPBxNbHROactYflMiOnmFs/FjHhjFs2OVcZTPDXCaGraxjgiS+ERfJrePk2NCkM9kGq9gAXVCXs5vZjAxWOUuKdyG+LvF3WZao47+OTXQuz0Tp2LDL2QxnmhlFhoF8eMjC2Ef4A1g+3ll0PxyOCi07W/FsdUGmnPNw5plp5YcdTAuJVlq89rsPR4T2cjamuio2uHLWPdBiTkAxY+XDPYiLdsKSd/l1/3M8aNE5HzeePfsexca/UGyY5YzCGTKzxVx2vt0NiUwT0o81urnfv787GrR4PVg4f/e9Ec84NphyrsKZY+aUBeOQR0lZ7a/Hgt7Izsa4wcVGUc5MOAvMrHJ7Yck7/8rHaobFfYrs/JxwtmLDLmczNWjmw/0HU9nH2ONxXVr79kjQkvNecoaxgdOZTg3NDIv5oe5+VCl76nqaV1/04TjQW8kZjc9GG/ytjg2+nJ3MhyYybGVB+NaxBO/sCz8eBXqf3Xdzd4PQ2WqDKDbscjbCmWR++oCLmUF2+JaP1DnE4dc7ys4wWWfPFexdznjcAPFMd0GUGs3cbDLf39DKlLEN61oUd/k1744CnQ/Q23BnHM91bAjlDJnLzKCL2UYOFea8G+yvx4AWNiq1M90GrXi2y9mDmVU2kHcdF8JOjwAtDNAu5yqeUWyYTbBKjXKzbUezrOw2dn6sgtT++wind/lg18L5FeVsDBt0OZfM721mQ1lAbvGxCoz9eXxoabC7dDnDeK5jA6UznRoyM1DuICx7P40OneSDXXtnY6ojyjmxmA+3gJlX7suY1E5HhxYGO39nEBuwC8Jy1sywBRrMnPJdj6v4gp9Hv2ERBo5LY67LL62M8dmKZ7mci7mZZWaUObDQDwkh7P3Y0MLAwTuDsa5ypmKDLOdqewKYYTH7KXf7UFa5DiNDC43wujh/djq/FZytcq56oMAsI3/utOBXGvlyVmiEsvPvhnMdzyg2UDkX4cwwU8Xcr7Gp/WVk6Dyg97LzC90HoXMz1tHxXMYGLucyNXhmXvlzz+vu7mlc6A3bCPONSnWfIjj/IThb5WymBsvsjRz6cU6w0lGht+yOsNwQ+jvX8czHRjnShTK3BXaCj/oATcI3wovG+Qc9P0PnZnyu2yAdG00TpFPDYnYps5IPYHlw70eFzgM6cW5U2jjz5Uww08XsRn7wWjT2YUzoDXsEfYWd6/PnUGeunGlmUbmFsOAdHtFdoPmArgaOauMtO9NtEJXzPS5nJ7OE/NBp6c+HqhGh19wEvUcDNLhPcTnjTQoaNohyhtnMM4vGX52L0U5GhGYn6GLgyAe7aqMCzpEEZzKe84cImHKmmX2RvwYu888fxoPOzvqZCfoSD3bhzjA2boly9mNmlL92WPqrqNGg+cnuddMIq403OhcF8zPjDOP5cMOWsy9zX8gI++t40FlwrJ2NEG1UwLmolzMTGz7MBPLXXtc/o0Gzkx1shH7Od6zzrauc5WIeSjlb6VjQe3ayQ42wGji8nPW4UcfGB0c5exbz1wGWGguanezoRggHaF/nJxTPdTnfys6msh8b/eoZ6Q+MBc0GxzVuhEHOYNyo4zmwnAOZHz2X/ScPI0GzwbE3GqG9USnPn93OOyo2dDnzzF7Kjy1Wx4huBQ2CY42eH32BdoSgEfo4s22QL2eWuV9jS1uNAw2CI3s/BNi1vK4CWjfCZuDAzteyM26DlnNr5sdeVruIbgGdgODIfubjefMZbyqgwcCB7q3g/Gw539CxwZazDzPH9iQu+s+k40DjrUr21oIVvLsyA5puhJLz001YOSNmf+SngGX8UTUK9NY449jXP43wUk/QTCP0ckbjhnbmytnJ3I2Y5B4Hes2ccVzBCRoGtKdzyju7ypln7g0ZYv8zCvSGub3Sk50V0LbzX7yz2QbF2AhjfupppWNAsyP0BT7iqAO6OrGDgx3rrLTzB8GZTA2XssOOeYEjvdQY0Nze+wpNdj/9bAY0GqBZ51vgbMazVM4OZn9e9p2Z8E+NAZ2f9m9dweEKaHhvpfsg7SyXM5MabuV2b8wcEZrrhBdospMD+m/gnDT77vbOEnMvxoZ2OgI01wlBcDgDmnZOg5zbMh96WC0jOgg6YTohExy/4R0hGuzqc37eGbRB/3IeWjnkRXcdoLnrq0smOJqA9hg4HijnwHLmmQ/9rRGg98y99zUbHHQj7MuZZR5OOeAVmR2gudHuBR8cVCNs5YxigypnjvnQ9xoeOh/t9szjBXqrYgUH1wiR8ztPZ3c5D8zcOjkCoJnR7i7vhHqrYk92dCOEzo9dnWnmwxBreGhutLsgguNXOjiAcznY4fNn25mIZyI2RmRunxz+0Gt6tMMjdB0c5GSHG2GzUbGd6bEuqJwHYm5f0N7QeUGzn1SpC5qYOIiAho0w+xIf/eqZcR6VeQxoZq9SdkJwOEpMHHJA3/biPA7zCNAbeq+y153Qnjio4LCcd/r8mXK24tlZzodBlxoamilo1Amrw1E+OFBA6wG6s3MX5qAfC9KhoD2hmYK+MzuhFRyOgAaDXbBzR+ZWPxZkcGivgg4NDnrgaO88iHHLH53QEpop6CtzT8gGBxPQH1s7t2ZOOy01MDRT0NVoR4zQ1sQBg4MfOCjnZtzooZzTrmtgaLGgmz1h3QmJM466oOuAZhphe+dRlDs5e0HTBV3sVYRO6AxosxGiDaFHPIeUc9rLGhiaKWi4VyE6IQ6OarJLwI7wpqVzeDmnfa2BoelTDmuvgjohGxxMQNODXS/OaToTaOaU4zU12nEjtB0cDx6NUHD2ZU7TiTh7QHcoaGPiSMSAJhthN+c0nRF0u4J2BcfHEZzTdFbQ9MUKU9BcJzSD494I6KoR3lGNkHcel3lg6PzqO/Ev6N/5gk7wEQcb0L04p1NzdkLTV9/OgpaD40YIDpezT2yk6eygE/qpRrGgm9EOjdAgOHbDOqfpDKHpzUqrgmaCQxzsWOfD3Jxd0PTu+8qjoK1O6AiOnpzTdJbQzGz3giton07oDo72zmk6U+g1V9DfygWNRzvQCcutChcc7AA9AedBoZnZzrugmz0hOBw1tiq3PsHh55xO2VmGpp/TvRMLWu9VyE543yKgp+A8LHTWCrfsTaGroM3Rrvjb5reEcnBM1HlQ6A1b0M/ym0LvguY7IQwOHNCBzmk6Z2i6Fb72KWhytMtGaJ/gWKSzBE23wmaz4l3QYE9YdsKQ4JiI86DQdHLozUp4QQudUHR+FJ3TdObQ9K4QzHbSDG0UdLMn7BIcR3QeEnpL7grRbGedclgFvWcLmgmOpToL0MWJf8J81K1qhfhixVHQek8YFhwTcB4UOv9s0Hq13hit8FvUCsFNITy2Iwt6RxW0FBzTcR4SumiFq/Pz1Wq99WuFYkErs6DdwbEoZx66GKIz6GxlZb03WiGc7TwL+pYa7ezgCAnoITxHhy6G6M26pK5fuqZbITvbcQX9GNoJx3LmbUaBrofopLK2WuFL0AqtixVihm72KnwnHNvZT2hgaLD93mfW1aBn7AqZgv7bt6CdwTGcsxp7nfGXsmC0227rj9fjVghnO7T77rWge3dWR1hnIdvvC2JX2LRCYrMSVNBhwTEvZR6aPLgrhmhqV8jPdp0KegBndbR1JswczHmSuStkZ7uE3hQez1mpqUHLySG3Qqqgd0ZBG6Od2QldAT0/Zg6aTQ52VwhaoX1T2HNBz5CZgw5PDrIV+hf00M5KTRI6ODlwK6xnu+ZiJaygHcExS2YG2i858BWW1Qr1bHfPFfQ4waHUZKHJR0iv4PabHKK5VnjjU9BfBypopaYLnb+Lu3VymLOdsFlxFvSCnEloMqL55NBDNN0KP4YXNBscc2WmocmIDkgO3Aods92QnVBNHJpMjkuf5KBaIZ7tAgq6q7NSE4emh7vmnCM0OW76K+gZO1PQZHJcE7sVMjnArhB8RLaXgp6zMwO9VcJjBn7JAa4KAwu6l06opg+dkBENb2Wrcw47OYgh2myF5Gal94JWagbQZETjW1lnciTkrrBbQc/bmYB2Dnfl3Ypncnz02Kz0XdBqHtDk24sv7eT41TjnQMlRD9HNrpBshcMUtJoHNB3R+fU3N9xJybFrmRwdClrNBFqKaLAt9EyOm4BW2E9Bq7lAkxH9WhjuqN0KTo4PwcmxPGcSeiue3JnDnSM5vFthLwWt5gNNR7Q83BknpGJyDFrQaj7QZERfg4i2hzv+nMMnOb72CK3mDn3limhwQgrPObiZw5EcSyxoC5rsheYUTQ939gnpyMmh5gRNPmiApmgd0f8LI5pIjoPHbuVUnE1ocrtyJ0Q0M9yJ5xzU00ndodWsoLleSEf0FY5oc7i7bZUcy3Q2ob0i+tIR0eZzM6MkxxKgi7NofNBhTdFERD84ksOzFS7D2YT22674RfTOnRy9FbSaGTTZC689p2gzotFRdOvkSBcJLW5XAiO6vMQK3a0staB9oB3bFTqiVUhEd00ONTtothea2xV8Fk1G9G0vEZ0uFnov9kJuu9IcdCT0/nvQ5FDzg/bYFzLbFWaK7poc6TKhs6HDa1/o0wuJiB4oOdT8oPvohZ2m6MPpQAsbcLAvDO2FdkSb28KlFzSGJocO64yU7oXmWTQ46GAi+qSSw4LeCkMHfUZKR/TjWBGt5gjtP3Q4eqG1XWkX0ekpQcOhg9iAc71wrIhWc4TeU0PHa+fQQfbCjwJ0n1P0LKF9pzvrSQNiX9imFy7Z2Q19AU/98UkHNXSge9nAXngy0Nx0J550eO0LXb2wbXKoJUG3Gjrue4jodMnQicd013XoOMnkQNA9TncfR+mFaoHQHtOdPHSceEQb0NXQsV6vN9XrSIkxunoajJju9ElH2NBxAhENobfNdFe8JHNtn915T3eOoaOnXqhmCq3H6HX2jswVgBbO7jxOOjyHjsMJQhf7ceZm1gt6N8rQMVtoeb+CD0npMXrU6U7NFbrFfsU1RvtNd6cQ0S2gfcbom+7T3bKht4FX4BAafnjlne9093ia0PanKtwbw2q/QhyShk13C49oCB22MdRX4GC/Ql8YCtcrEZqHpjaGfvuVUx46XNBX/P2K78YwTnc+0JcO6E8EdLExDBijT6IXYui1/JjSvxnojhvDU4Pen/tAu3bgLTaG7aDVbKG3LLT3UcdThPaAZh82eN4a2rkDf4zQBDRzpuR11HEXoWXob8aCPkToGlqfkjrPlN5F6BbQ4Dj6MkJPEJo9vHuI0BvHU+gROkLPCvp8GOh4HO0N/cP0oFWEjtAROkJH6NgM43gXoSN03ILHQ6UIHY9J48F/vMqKV1nxcjY+bnBC0PEBmvhIWBofcowPOcbHduOD6BE6frQiflhoYdDx42/xA53xI8rxI8rxQ/fzeI2Eiq+RGBU6vhhlyFf9BBx2xFf9dHl5lRLfARtfXhVfxxZfMBi7YXxlZnwJ7KlBx9caxxd1L+qN6PHV8wP+MIXtZpO9NXMdf5jCkD8eZJO/lzR/Cez5Kv54kCGh1+f1WsUfeDPkj3DKofN37WavkI4/wmnQH0qmX9IdfyhZ/DF784eOPzgy/ijUBUHHH+4bf1z18qDjD2AfA7qPbshsWVpmx+GEoK+M2yzPbniQQrrf7EhnB524brNQNySfRk9c50pDZEc6N2hy7EDdkNsb9jVJL7akDWi2GzZn//qRAzmk05CQPoGS9oE2u6FnSMPjjg7ZsRBpA5rshmxIX8kh7THg9dYO5wadeOwNvUP63pEdJ1XSBnTeDRPxo/f1lqV8LkwM6fKGdqzsSOcF7RXSvzhCmtyFe2fHMqVNaHHL4pqky+MONOC12LO0hk5nD30thPQbIqSp+yxXdiy9pE1ozy0LMUlTA97I2ZHOCZr6EFz5uJJzkrYHPGNz6JsdS5SmoDfk4+hiSNsDnnd29FrS6XygyZCGk/RLK6T5AY/KjmFLOp0NdEKHNJyk2QGPzA5y7ggu6dlLW9B5N9z7HHeUzytZ91lUdtwEZ0eHkk7nAk2GtDFJ+2fHx4B22FNJpzOBlkKaHfDY7LhvmR1dSjqdBzQd0i+EAY/KDnyh5dkO+yrpdBbQ9CR9KQx4YnbcMtkRXtIh0ulMoDfSmbRPdujzjgdxlB6qpKcnTUCTIZ3vwtkB7w/hvMMcpT1KepHSBDR93AEHPK/soEbpjiU9Z2kK2jnglZtDJjvys1I4SpvtsEtJh0mnU4cms2OPBryQ7PgoQgsl3TU8JiVNQW/J7LjwyQ59VqpH6WZ3KG1aBgmPKVFT0HlIb7tkR1A7JEt6edIkNBnSfHbo8w66Hd6jdshsWnzDI1g6nTA0PeB5Zkc5SsN2qN75lPTDQCU9EWoSmn7o4IrYs+CzUq4d7riSvhulpCdBTUP7ZQe+Z7HaofeEN4Z0Ok3o4OxwtEN3SYf0w1lK09AtsoNoh/WE13tJH5YDzWZHed7xo50dqB1SmxZU0uNLTzM6HNmh71nMUdpsh85NiwTdq/REoRMyO6qzUnOUttqhnvC6lbQQ04eFQNPZUVyGu9thy5JG/dAZHnM7X+Kg6eyA9yx8O6wnvN5KugfpyULTc8edMEozE55Y0qNJq+lC09nxAmcHbofEhIcvD8uSDgqPnqQnDE1nx5XZDt0TXl3SaJb+1EtJz+nZRxaafmKpGKWtduhX0ju2Hw4uPWnoLDvkdgh3h+6STs2SZsOjf2k1aejsvd3EPYtuh8bukNu0gJK+D+2HfUlPGzrLDqkdwt1hc/4vlzS6avEKj36k1cShw9shUdJf2JIOCI+O0lOH3qNROnuJZtUOiQkPXGkxJW3sWoTwEGKakT7M9irLGqWT7EWa1Zsd4ccsgkv68X238GglPX1onR3b/PWOa90Onz0PKelEl/TuvTFMm+HRv7SaPnTeDqvHDlbrTQIPS50lXc/S5ojX9EPv8PCTPswaek22QzTheZU0uBC/9wmPXqXnAL0nT5bghCeVdH6IZ494H/nwGERazQGaOVm6Ektaz9LkrkXvD7nwqGM6WPowX+gNuTv0L2mPfugV0+2l1Tygmd2h3rRwJY2vWsCIV+4Pg2PaV/owV2h6d9hsWqySNq9aqH74KIRHd+nDNJ1d0An5YGm9aRFLWu9azP2hOzzc0p5FPRvorB32VtKu8OhN+pDO5EF0jwlPLGlnP8ThESjtEx+H+UEz5//OkjZHPBweettSx7TVEDtKH9IZfIbFZ8LjSloY8WB4fBTCgx+nTWkX9aygmU0LU9L0iGeHR75tGV56XtDtSlr3Qzo8Ht4LMW0MeW2l1bygu5S0EB63RkwHSntQp3ODpjcteUnbJx58PzTDg5jx+NGjlbSaGzSzD98TJx5yP8ThQcS0n7QVH08zKGgvaKak0SFe8YyHHvGE8GgOTKuYdjZEa8rzK2o1P2impItDPHjVYvVDGB7OmO4k/TT1gvaDFkua64eu8EDTtCDtF9RPEy9oP2iupC+oEU/3Q3dM37SWdlGn84RmSvqufuSR6Yd4mEYxrQ89UEPsJP00f2i/km76IREeYMaDMW01xABpiTpVM4VmStratYSFhz6b7iZtU88WmitpuGuhw0NPHrS0NXpgaWv4cBb10ySdvaGZE4/9C6sfSuFBxLQ9erSSxtQzhmZOPIoRzw6P3/jwADHNjx4B0iS1mjF0XtKJqx82wzQODzumE9AQbWm6pnVQu4o6nTM0c9WSjXhNP0TDNBkedEyDIc+QJlqiT1GrWUNvyE8P1f2QmTzwmUcT04b0Q1dpTJ3OG5q5EG+OPFB4/EKHB56mn9A47SXNxYeWfpxmQYdA5xfiVD+8Rv2QmDz+4BpigHRAUf8zd2jmKd7mI3FceMCY7lWaoVazh06YXUuxP2TCw5zxYEPUQ161cbGkyeHDQf3P/KHZEe+KDY8qppmGmEjSYKD2L+qvUy3oMGhuxNPDtBEeVEzT0ipIWirqRUBv6GceufAAMW00RDzkdZPG1OkioNkRD4SHPjBtYhpO08LoQUmbLdFV1I9qGdB7ph9W4eEX07w0nD3MlkgXtUmdLgSa7YcoPFwxzUiDKe9GkJby41EtBZrth3V4eMX037z0O0P6kyRtUR+WA71l9of5tuXb78wZD8S0S/rASzdBzRS1plbLgWb3h/oOAMd0qPTTDSktF3VFfVgSNLc/LM886JiGO0Sn9AFKW/EhUX9VS4Iu+iE1TBcHpnrGAzHdNMRq9IAbF0r6w/uwoq6pD8uCZofp6sBUT9N2Q4TjNC/dDNS0NEudLgyaHab1jMc2REEanHsUTyFQ8WEUNaZO1MKg+fCgYppriLI0Gj6EoobU6eKg+fC4hNN0oHSCBupi+MDxgYrapk7U8qDt8NjomK6n6aohotEjQBq3RI+iThcIbYZHsq5fBFTFdLNvgaOHLO1oiU1Rc9Rf1BKh8bZlu87eubSpYxo3RLf0jpUugloqak19N/GCbg2db1vWzSl1/m6rDZymdUNsRo/6JM9but67iEWtRz21TOjiDmBTxUbmvN46GiIcp2XpRyCt48MqaoM6XSp0Hh75AzVFbKzWCT700A2xjbQrPgjqqRd0B+hyxtui2LAbYjN64I0LId3cjSdYWk8fEvXTgqG3xYy3QrFhN0Qg/atTmgxqdc8UNZw/1IKhqxkPxQa8BdCjhyit71ys+Kil9eaFo/7voqGLmE4SdoeIh7xy4xIm3VDvcFGb1NMv6G7QcMZT1mVtNXq0kzbjwyxqTP3fhUNXMc3dt8AhT29caulmnq5vbMHwIRc1zI+SOl06dBHTvPSz7/ylqZaIpcvxg6L+ohYPXU/T5JFpNeSJ0m8E6To+9PhB58en9ASgs5hmTky19A/1ZhxLNzcBesyDQU0W9e49Qf1ZnQB0EdOtpF8b0iCodVEnZlE/fbCp05OAzmOaaYj1kOeS/kOQxkWt8wNQ79RpQBcxHSwNT035lkgWdbVTbKgfTwU6P/RgGiLauOh52jifNoaPv3auoj7sAPWtOhlooSEGSDPxYRd1QV0cnxbUj6cDLTVEH2mjJTbxQRS1pq664vuZFHQ/0PktANcQyy2iJE0FtVXUBrVqqO9PCloaPSTp3yhpIz7qos7zA0d1Rv3uRp0WtDR6uKSboMbxgXoikx/q8HRq0IX0VpZupryXUNoKaiM+HNQnB50IQ54kjVsiiA9U1CA/ZkrdG3T+9NLZOnFJv0DSZktEcx5b1ID6FKHFIQ9K17dbUlCb1J8Z6pOELoY8VvoSSlst0YgPo6hZanWa0KK0kqRxfNBFTVCnpwotjdO19PeEdBXUbE+smiKM6v10XxgxBnQ+5EnS32Bp2BJhfJBFbebHfqovjBgFWtq4VNLPsDQXHzCpmfxITxlals7vXOAmkY8Pu6hN6ml/ZGV4aD9pK6hhfOCiJqP688Q/gzUGtEP6hSldBDWMD6qocVQX1Ht16tCydLV1gUH90790fEhFjamfInQiS18gaTM+zKLmqD+rCO2QLoYPLj5QURczdZUfuCvO4IHoMaBd0le2tNUTyaLW1HcqQntIV8PH9+acV/dEVNQk9ZcI7SWNWqK5eQFJzVB/+iuN0F6zR36aR8cHSmqQH3lUa+q5tcIhoeVzj/zziEgaFvUlWdSQOo3QhvRa+QS1XNQoPwrq+RX0oNC09HqNgxrGh1nUHHUSoQnpxPhPIE8uv7F7IirqLD/K+QNR/0dFaEXcuezRf0A13sQHXdRGftRZnURoSho+75F90Ba5l/HR9ESjqO38KKg/qAjNSOuwWFlP2bw2emI5fqD8MKiTCK3opxCg9J45OUVFXWwUQX4g6jcqQtN7E8dA3WxecFGD/MDUdxFa2I5LA3V9ymQUdZMfmPpKRWh5zJOuRLJDajx+gPnDoN5FaP+W6ChqlB8G9e8qQneTNoq6zg+T+jpCu4cPOajLotZNkaY+RGivlijeXVfjB84PTP2nitA+LdERH/lMbeSHQX2I0L0EdbVRZKnfqgjtF9T2cZ65dhc4PxD1lwgdENTch4qapljlh039SkXoPuNjj/IDUH+J0KHx4XhyrhyqTepfVYQOjA9nUas7gvpzhG4RH2vX76qiWlP/pCJ0aHwUm5dtIPXbCN1i8+LRE7OofvWNpv4fFaFbxYdXUecDSEX9NkIP2BM19Q8qQnfoiR5FXVG/jtCqy22iT1EXWb2P0J2L2of6TkXo7kW9TtTS19nR/wbF+OGTHxG68/jh2RQjdB8bxaXnx9k0/hpFU2TzY72O0P01RX7+2K5WEbrHoi7zY09d6saK7n3+IKJ6vzqPGT3E/GFG9WYJBT0t6DqqEXWyiIKeGnQ16sGuuIyCnh501RU19TIKeorQVVesqDfnqwg9BvVG/FRGhO61qiP0CNSrCD0OdYQeaQJZR+i4InSEjtBxRegIHVeEjtAROq4IHaHjitAROkLHNej6f3rYRLWW/cuSAAAAAElFTkSuQmCC",
+      "width": 360,
+      "height": 512
+    },
+    "arc-head": {
+      "type": "image",
+      "name": "Speed arc head",
+      "data": "data:image/png;base64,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",
+      "width": 240,
+      "height": 48
+    },
+    "car-top": {
+      "type": "image",
+      "name": "Car from above",
+      "data": "data:image/png;base64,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",
+      "width": 72,
+      "height": 112
+    }
+  },
+  "animations": {},
+  "components": [
+    {
+      "id": "bg",
+      "name": "Background",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 720,
+      "locked": true,
+      "props": {
+        "fill": "$background"
+      }
+    },
+    {
+      "id": "map",
+      "name": "Map window",
+      "type": "map",
+      "x": 124,
+      "y": 160,
+      "width": 460,
+      "height": 450,
+      "props": {
+        "fill": "$surface",
+        "radius": 32,
+        "stroke": {
+          "color": "$line",
+          "width": 2
+        },
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "arc-back",
+      "name": "Speed arc track, ticks and line",
+      "type": "image",
+      "x": 640,
+      "y": 128,
+      "width": 360,
+      "height": 512,
+      "locked": true,
+      "props": {
+        "asset": "arc-back",
+        "fit": "stretch"
+      }
+    },
+    {
+      "id": "speed-fill-1",
+      "name": "Speed fill 1",
+      "type": "gauge.arc",
+      "x": 670,
+      "y": 150,
+      "width": 480,
+      "height": 480,
+      "binding": {
+        "signal": "vehicle.speed",
+        "min": 0,
+        "max": 240,
+        "smoothing": 0.15
+      },
+      "props": {
+        "startAngle": 115,
+        "sweepAngle": 170,
+        "track": {
+          "show": false
+        },
+        "fill": {
+          "show": true,
+          "color": "$arc-edge",
+          "width": 4,
+          "mode": "solid",
+          "cap": "butt"
+        },
+        "ticks": {
+          "major": 0,
+          "minor": 0
+        },
+        "labels": {
+          "show": false
+        },
+        "needle": {
+          "show": false
+        },
+        "redline": {
+          "show": false
+        },
+        "valueText": {
+          "show": false
+        },
+        "glow": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "speed-fill-2",
+      "name": "Speed fill 2",
+      "type": "gauge.arc",
+      "x": 674,
+      "y": 154,
+      "width": 472,
+      "height": 472,
+      "binding": {
+        "signal": "vehicle.speed",
+        "min": 0,
+        "max": 240,
+        "smoothing": 0.15
+      },
+      "props": {
+        "startAngle": 115,
+        "sweepAngle": 170,
+        "track": {
+          "show": false
+        },
+        "fill": {
+          "show": true,
+          "color": "$arc-1",
+          "width": 11,
+          "mode": "solid",
+          "cap": "butt"
+        },
+        "ticks": {
+          "major": 0,
+          "minor": 0
+        },
+        "labels": {
+          "show": false
+        },
+        "needle": {
+          "show": false
+        },
+        "redline": {
+          "show": false
+        },
+        "valueText": {
+          "show": false
+        },
+        "glow": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "speed-fill-3",
+      "name": "Speed fill 3",
+      "type": "gauge.arc",
+      "x": 685,
+      "y": 165,
+      "width": 450,
+      "height": 450,
+      "binding": {
+        "signal": "vehicle.speed",
+        "min": 0,
+        "max": 240,
+        "smoothing": 0.15
+      },
+      "props": {
+        "startAngle": 115,
+        "sweepAngle": 170,
+        "track": {
+          "show": false
+        },
+        "fill": {
+          "show": true,
+          "color": "$arc-2",
+          "width": 13,
+          "mode": "solid",
+          "cap": "butt"
+        },
+        "ticks": {
+          "major": 0,
+          "minor": 0
+        },
+        "labels": {
+          "show": false
+        },
+        "needle": {
+          "show": false
+        },
+        "redline": {
+          "show": false
+        },
+        "valueText": {
+          "show": false
+        },
+        "glow": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "speed-fill-4",
+      "name": "Speed fill 4",
+      "type": "gauge.arc",
+      "x": 698,
+      "y": 178,
+      "width": 424,
+      "height": 424,
+      "binding": {
+        "signal": "vehicle.speed",
+        "min": 0,
+        "max": 240,
+        "smoothing": 0.15
+      },
+      "props": {
+        "startAngle": 115,
+        "sweepAngle": 170,
+        "track": {
+          "show": false
+        },
+        "fill": {
+          "show": true,
+          "color": "$arc-3",
+          "width": 13,
+          "mode": "solid",
+          "cap": "butt"
+        },
+        "ticks": {
+          "major": 0,
+          "minor": 0
+        },
+        "labels": {
+          "show": false
+        },
+        "needle": {
+          "show": false
+        },
+        "redline": {
+          "show": false
+        },
+        "valueText": {
+          "show": false
+        },
+        "glow": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "speed-fill-5",
+      "name": "Speed fill 5",
+      "type": "gauge.arc",
+      "x": 711,
+      "y": 191,
+      "width": 398,
+      "height": 398,
+      "binding": {
+        "signal": "vehicle.speed",
+        "min": 0,
+        "max": 240,
+        "smoothing": 0.15
+      },
+      "props": {
+        "startAngle": 115,
+        "sweepAngle": 170,
+        "track": {
+          "show": false
+        },
+        "fill": {
+          "show": true,
+          "color": "$arc-4",
+          "width": 13,
+          "mode": "solid",
+          "cap": "butt"
+        },
+        "ticks": {
+          "major": 0,
+          "minor": 0
+        },
+        "labels": {
+          "show": false
+        },
+        "needle": {
+          "show": false
+        },
+        "redline": {
+          "show": false
+        },
+        "valueText": {
+          "show": false
+        },
+        "glow": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "speed-head",
+      "name": "Speed arc head",
+      "type": "gauge.arc",
+      "x": 670,
+      "y": 150,
+      "width": 480,
+      "height": 480,
+      "binding": {
+        "signal": "vehicle.speed",
+        "min": 0,
+        "max": 240,
+        "smoothing": 0.15
+      },
+      "props": {
+        "startAngle": 115,
+        "sweepAngle": 170,
+        "track": {
+          "show": false
+        },
+        "fill": {
+          "show": false
+        },
+        "ticks": {
+          "major": 0,
+          "minor": 0
+        },
+        "labels": {
+          "show": false
+        },
+        "needle": {
+          "show": true,
+          "image": "arc-head",
+          "length": 1.0,
+          "tail": 0,
+          "width": 8,
+          "cap": {
+            "show": false
+          }
+        },
+        "redline": {
+          "show": false
+        },
+        "valueText": {
+          "show": false
+        },
+        "glow": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "speed-unit",
+      "name": "Speed unit",
+      "type": "text",
+      "x": 880,
+      "y": 294,
+      "width": 160,
+      "height": 30,
+      "binding": {
+        "signal": "vehicle.speed"
+      },
+      "props": {
+        "text": "{unit}",
+        "style": {
+          "size": 24,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "speed",
+      "name": "Speed",
+      "type": "value.digital",
+      "x": 740,
+      "y": 330,
+      "width": 400,
+      "height": 160,
+      "binding": {
+        "signal": "vehicle.speed",
+        "smoothing": 0.3
+      },
+      "props": {
+        "format": "0",
+        "unit": "kmh",
+        "showUnit": false,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "size": 150,
+          "weight": "light",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        },
+        "unitStyle": {
+          "size": 90,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        },
+        "tabular": true
+      }
+    },
+    {
+      "id": "fuel-head",
+      "name": "Fuel heading",
+      "type": "text",
+      "x": 1320,
+      "y": 122,
+      "width": 160,
+      "height": 30,
+      "props": {
+        "text": "FUEL",
+        "style": {
+          "size": 21,
+          "weight": "medium",
+          "color": "$text",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 1
+        }
+      }
+    },
+    {
+      "id": "fuel-card",
+      "name": "Fuel card",
+      "type": "rect",
+      "x": 1316,
+      "y": 156,
+      "width": 440,
+      "height": 98,
+      "props": {
+        "fill": "$surface",
+        "radius": 20
+      }
+    },
+    {
+      "id": "fuel-ring",
+      "name": "Fuel ring",
+      "type": "gauge.arc",
+      "x": 1336,
+      "y": 165,
+      "width": 80,
+      "height": 80,
+      "binding": {
+        "signal": "fuel.level",
+        "min": 0,
+        "max": 100,
+        "smoothing": 0.3
+      },
+      "props": {
+        "startAngle": 290,
+        "sweepAngle": 320,
+        "track": {
+          "show": true,
+          "color": "$track",
+          "width": 6
+        },
+        "fill": {
+          "show": true,
+          "color": "$fuel",
+          "width": 6,
+          "mode": "solid"
+        },
+        "ticks": {
+          "major": 0,
+          "minor": 0
+        },
+        "labels": {
+          "show": false
+        },
+        "needle": {
+          "show": false
+        },
+        "redline": {
+          "show": false
+        },
+        "valueText": {
+          "show": false
+        },
+        "glow": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "fuel-icon",
+      "name": "Fuel pump",
+      "type": "telltale",
+      "x": 1359,
+      "y": 188,
+      "width": 34,
+      "height": 34,
+      "props": {
+        "icon": "fuel",
+        "onColor": "$text",
+        "offColor": "$text",
+        "hideWhenOff": false
+      }
+    },
+    {
+      "id": "fuel",
+      "name": "Fuel percentage",
+      "type": "value.digital",
+      "x": 1438,
+      "y": 162,
+      "width": 200,
+      "height": 42,
+      "binding": {
+        "signal": "fuel.level",
+        "smoothing": 0.3
+      },
+      "props": {
+        "format": "0",
+        "unit": "percent",
+        "showUnit": true,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "size": 32,
+          "weight": "medium",
+          "color": "$fuel",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "unitStyle": {
+          "size": 18,
+          "weight": "regular",
+          "color": "$fuel",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "tabular": true
+      }
+    },
+    {
+      "id": "range",
+      "name": "Range",
+      "type": "value.digital",
+      "x": 1438,
+      "y": 206,
+      "width": 220,
+      "height": 42,
+      "binding": {
+        "signal": "vehicle.range",
+        "smoothing": 0.3
+      },
+      "props": {
+        "format": "0",
+        "unit": "km",
+        "showUnit": true,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "size": 32,
+          "weight": "medium",
+          "color": "$text",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "unitStyle": {
+          "size": 18,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "tabular": true
+      }
+    },
+    {
+      "id": "tyre-head",
+      "name": "Tyre pressure heading",
+      "type": "text",
+      "x": 1320,
+      "y": 466,
+      "width": 300,
+      "height": 30,
+      "props": {
+        "text": "TYRE PRESSURE",
+        "style": {
+          "size": 21,
+          "weight": "medium",
+          "color": "$text",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 1
+        }
+      }
+    },
+    {
+      "id": "tyre-card",
+      "name": "Tyre card",
+      "type": "rect",
+      "x": 1316,
+      "y": 500,
+      "width": 440,
+      "height": 126,
+      "props": {
+        "fill": "$surface",
+        "radius": 20
+      }
+    },
+    {
+      "id": "tyre-car",
+      "name": "Car from above",
+      "type": "image",
+      "x": 1500,
+      "y": 507,
+      "width": 72,
+      "height": 112,
+      "props": {
+        "asset": "car-top",
+        "fit": "stretch"
+      }
+    },
+    {
+      "id": "tyre-fl",
+      "name": "Tyre FL",
+      "type": "value.digital",
+      "x": 1328,
+      "y": 512,
+      "width": 156,
+      "height": 40,
+      "binding": {
+        "signal": "chassis.tyre.pressure.fl",
+        "smoothing": 0.3
+      },
+      "props": {
+        "format": "0.0",
+        "unit": "bar",
+        "showUnit": true,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "size": 30,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        },
+        "unitStyle": {
+          "size": 18,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        },
+        "tabular": true
+      }
+    },
+    {
+      "id": "tyre-fr",
+      "name": "Tyre FR",
+      "type": "value.digital",
+      "x": 1588,
+      "y": 512,
+      "width": 156,
+      "height": 40,
+      "binding": {
+        "signal": "chassis.tyre.pressure.fr",
+        "smoothing": 0.3
+      },
+      "props": {
+        "format": "0.0",
+        "unit": "bar",
+        "showUnit": true,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "size": 30,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        },
+        "unitStyle": {
+          "size": 18,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        },
+        "tabular": true
+      }
+    },
+    {
+      "id": "tyre-rl",
+      "name": "Tyre RL",
+      "type": "value.digital",
+      "x": 1328,
+      "y": 574,
+      "width": 156,
+      "height": 40,
+      "binding": {
+        "signal": "chassis.tyre.pressure.rl",
+        "smoothing": 0.3
+      },
+      "props": {
+        "format": "0.0",
+        "unit": "bar",
+        "showUnit": true,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "size": 30,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        },
+        "unitStyle": {
+          "size": 18,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        },
+        "tabular": true
+      }
+    },
+    {
+      "id": "tyre-rr",
+      "name": "Tyre RR",
+      "type": "value.digital",
+      "x": 1588,
+      "y": 574,
+      "width": 156,
+      "height": 40,
+      "binding": {
+        "signal": "chassis.tyre.pressure.rr",
+        "smoothing": 0.3
+      },
+      "props": {
+        "format": "0.0",
+        "unit": "bar",
+        "showUnit": true,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "size": 30,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        },
+        "unitStyle": {
+          "size": 18,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        },
+        "tabular": true
+      }
+    }
+  ],
+  "meta": {
+    "tags": ["community", "converted", "kurdbimmer"]
+  }
+}
