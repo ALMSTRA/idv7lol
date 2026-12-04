@@ -12,6 +12,15 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Changed
 
+- **Car app 0.2.33: the app kit as upstream has it at idrive7-apps fa3889a.** On a car whose HMI
+  has no controller gate, the app's screens now follow the iDrive knob, its press and its tilts
+  east and south from the car's own controller messages (north and west stay with the HMI, as
+  BMW's menu and BACK); the build asks for read access to that one field
+  (`FrontCCU.statusRotaryEncoderState`), as every kit app does upstream. The kit's demo feed no
+  longer runs a timer 20 times a second while the app shows the car's data, and the car-time
+  reading no longer lets go of another watch on the cluster's interface. The kit's own
+  translations are not taken over: the app keeps its own. Compiled as an offline preview and
+  checked on Node 8; **not tested in a vehicle**.
 - **Car app 0.2.32: the kit's new look and cluster-render 0.8.19's client.** The app kit as
   upstream has it at idrive7-apps fcee7de: tabs, buttons, choices and badges in normal case, the
   chosen one lit from below, and an app's touch areas sent again when the renderer connects. The

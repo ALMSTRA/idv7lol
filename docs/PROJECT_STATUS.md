@@ -60,8 +60,9 @@ npm-workspaces monorepo. `packages/*` are TypeScript libraries shared by the Stu
 data. `apps/idv7lol` is the CommonJS Node 8 app for the head unit; it loads
 `theme_<id>.js` modules (compiled themes: pieces with GLSL shaders, uniforms, palette colours and
 dynamics) and the `font_sans.wad` SDF atlas, and drives `cluster-render`'s `panel` target.
-`kit/` is the MIT app kit from cauliflowermossgrape/idrive7-apps (as of its commit fcee7de, car
-app 0.2.32: safe boot, Stop all, Settings history, the new look of tabs and buttons), vendored so the MGU Store can build the app
+`kit/` is the MIT app kit from cauliflowermossgrape/idrive7-apps (as of its commit fa3889a, car
+app 0.2.33: safe boot, Stop all, Settings history, the new look of tabs and buttons, the knob
+without a controller gate), vendored so the MGU Store can build the app
 on the unit. Details: `docs/architecture/ARCHITECTURE.md`, `RENDERER.md`.
 
 ## Images (added 2026-11-09)
