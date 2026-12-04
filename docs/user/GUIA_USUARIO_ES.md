@@ -173,5 +173,6 @@ detalles están en `docs/user/DEPLOYMENT.md`.
 
 Al agregar la fuente `ALMSTRA/idv7lol` en MGU Store sirven dos canales: **Releases**, el que el
 Store elige primero, que instala un paquete ya armado (todavía no probado en un auto), o **Branch**
-con `main`, que arma la app en el auto con el código más reciente (ya probado). El canal Tags no
-muestra idv7lol, porque ignora las versiones preliminares como `v0.2.0-beta.7`.
+con `main`, que arma la app en el auto con el código más reciente (ya probado). El canal Tags arma
+la versión con etiqueta más nueva (desde `v0.2.1`) y no se mueve hasta la siguiente; no se ha
+probado en un auto.

@@ -106,7 +106,7 @@ with read-only tokens.
 
 Tag `vX.Y.Z` only for documented, tested milestones. Attach the Studio installer from the CI
 artifact. The MGU Store reads the repository tree (`mgu-repo.json`) on a branch or tag. Its Tags
-channel skips tags with a pre-release suffix, so `v0.2.0-beta.7` is not offered there.
+channel skips tags with a pre-release suffix, so it offers `v0.2.1` and later, not the betas.
 
 ### Studio releases and the updater
 

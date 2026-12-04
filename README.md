@@ -64,12 +64,16 @@ far; see the status below.
 > Use it parked or on a closed course, keep the factory warnings visible, and read
 > [SECURITY.md](SECURITY.md) first.
 
-**Status: 0.2.0-beta.7, an experimental pre-release.** Tested on one car: on a 2021 X4 M
+**Status: 0.2.1, experimental.** Tested on one car: on a 2021 X4 M
 Competition (iDrive 7) the app installs and updates from the MGU Store, its themes draw on the
 cluster with live car data (fuel and range included), and switching it off brings the factory
 cluster back. Its owner reports that everything tried worked well. Other cars and themes loaded
 from a USB stick haven't been confirmed yet. Details in
 [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+
+**New in 0.2.1:** the first release without a beta suffix. Vitest 5 and fixed dev tools,
+the text fix from car app 0.2.34 in the Studio's car view, and the themes up to Rosso, Viaggio
+and Navi as templates.
 
 **New in beta 7:** the Studio has a **new view** that takes the work a step at a time (Template,
 Design, Simulate, Validate, To the car). It asks which one you want, and the classic view is still
@@ -292,8 +296,8 @@ needs root SSH access once; its README explains how.
 1. In the Store on the car, open **Settings**, then **Sources**, then **Add GitHub repository**,
    and enter `ALMSTRA/idv7lol`. The Store offers **Releases** first: that works (it reads the
    `catalog` release, a ready package), and so does **Branch** `main` (the Store builds the app on
-   the head unit from the latest code). Don't pick Tags: it skips pre-release tags like
-   `v0.2.0-beta.7`.
+   the head unit from the latest code). Tags builds the newest version tag (`v0.2.1` on) and
+   stays on it until the next one; not tried on a car.
 2. Open **idv7lol** in the list and press **Install**. The Store installs `cluster-render` first if
    it is missing, then builds idv7lol on the head unit. That takes about a minute.
 3. Restart the head unit if the Store asks for it.

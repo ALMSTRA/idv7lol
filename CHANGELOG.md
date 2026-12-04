@@ -10,6 +10,11 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-04
+
+The first release without a pre-release suffix. It gathers everything since beta 3, including
+what came out as betas 4 to 7.
+
 ### Changed
 
 - **Car app 0.2.33: the app kit as upstream has it at idrive7-apps fa3889a.** On a car whose HMI
