@@ -32,6 +32,12 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Fixed
 
+- **Texts no longer show a faint stroke after a lower-case "l" (car app 0.2.34).** The text
+  shader looked at each letter a little wider than its cell in the font atlas and caught the
+  left stem of the "m" stored next to the "l"; it now keeps to the letter's own cell. Every
+  theme that draws texts as effect layers had it, in the car and in the Studio's car view.
+  Tested locally (a test over the whole atlas, drawn with the car engine on a PC); **not tested
+  in a vehicle**.
 - The format check of the repository passes again: `apps/idv7lol/app.json` and `shaders.js`,
   which the theme build writes, are now written in the repository's format.
 

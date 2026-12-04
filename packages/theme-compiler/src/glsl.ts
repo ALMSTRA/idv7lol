@@ -39,6 +39,8 @@ const FONT = `
 uniform sampler2D u_font;
 uniform vec3 u_font_cells; // cols, cellW/cellH, rows
 float sdfAt(float code, vec2 g) {
+  // only the glyph's own cell: a wider look would take in its neighbours' ink
+  if (abs(g.x) > 0.5 * u_font_cells.y || g.y < 0.0 || g.y > 1.0) return 0.0;
   float row = floor(code / u_font_cells.x);
   float col = code - row * u_font_cells.x;
   vec2 uv = vec2((col + 0.5 + g.x / u_font_cells.y) / u_font_cells.x, (row + g.y) / u_font_cells.z);
