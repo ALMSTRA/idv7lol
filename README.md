@@ -71,9 +71,10 @@ cluster back. Its owner reports that everything tried worked well. Other cars an
 from a USB stick haven't been confirmed yet. Details in
 [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
-**New in 0.2.1:** the first release without a beta suffix. Vitest 5 and fixed dev tools,
-the text fix from car app 0.2.34 in the Studio's car view, and the themes up to Rosso, Viaggio
-and Navi as templates.
+**New in 0.2.1:** the first release without a beta suffix. The Studio previews a theme in the
+units a driver may pick (mph, miles, °F, psi), themes can hold a map window for the Waze, Android
+Auto or CarPlay map, and thirty-six more community templates come with it, up to Rosso, Viaggio
+and Navi. The car view draws texts with car app 0.2.34's fix (no stroke after an "l").
 
 **New in beta 7:** the Studio has a **new view** that takes the work a step at a time (Template,
 Design, Simulate, Validate, To the car). It asks which one you want, and the classic view is still
