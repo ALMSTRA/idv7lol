@@ -27,8 +27,9 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
   renderer's client is cluster-render 0.8.19's, copied as it is; its cut-outs (a window through
   every layer) are not used. Compiled as an offline preview and checked on Node 8; **not tested
   in a vehicle**.
-- Dependencies: Tauri 2.12.7 with its plugins and tools, Vite 8.4, lucide-react 1.82, Prettier
-  3.10, typescript-eslint 8.74, and `actions/upload-artifact` 7 in the build workflow.
+- Dependencies: Tauri 2.12.7 with its plugins and tools, Vite 8.4, lucide-react 1.85, Prettier
+  3.10, typescript-eslint 8.74, Vitest 5.1 (the old one's test runner had security advisories),
+  and `actions/upload-artifact` 7 in the build workflow.
 
 ### Fixed
 
