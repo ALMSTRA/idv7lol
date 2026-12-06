@@ -12,6 +12,11 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- **Eighteen more community templates**, hand conversions of other MGU projects: Vector, Rally,
+  Drag, Retro 80s, M, M view and Sport (bimmer-lab/apps), E36 and E36 EU (aidac/apps), Sport
+  (james10424/idrive7-custom), M Dials (FDX100/KB), M Cluster (Acmilangr365/idrive7-apps),
+  Performance and Three-dial with their Comfort versions (Vizualyse/idrive-apps), Cockpit+
+  (Hyperionism) and Cluster+ (chyiz). Validated and previewed locally; not tested in a vehicle.
 - **Car app 0.2.35.** A theme (or BMW original) per drive mode, after the mode holds 6 s and at
   most one change every 20 s; real pictures of the bundled themes in the Themes tab (drawn at
   build time, 43 KiB in all; the sketch where there is none); Try 10 s while parked; the page says

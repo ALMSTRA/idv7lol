@@ -1,0 +1,1660 @@
+{
+  "schemaVersion": 1,
+  "id": "bl-drag",
+  "name": "Drag",
+  "version": "0.1.0",
+  "author": "bimmer-lab (bimmer-lab/apps), converted to idv7lol",
+  "description": "Conversion to idv7lol of \"Drag\" from Cluster Themes by bimmer-lab (github.com/bimmer-lab/apps), MIT. A full-width green shift bar with its scale runs under the cowl. Boxes with header strips under it: the speed and the gear on the left, the fore-and-aft g big in the middle with the revs in its header and oil, water and fuel under it, boost and power right of the gear display.",
+  "license": "MIT",
+  "target": {
+    "platform": "idrive7-mgu",
+    "display": "kombi-id7-12.3",
+    "renderer": "cluster-render"
+  },
+  "vehicleProfile": "turbo-ice",
+  "layout": {
+    "width": 1920,
+    "height": 720,
+    "background": "$background",
+    "reservedZones": [
+      {
+        "x": 730,
+        "y": 0,
+        "width": 460,
+        "height": 128,
+        "id": "cowl",
+        "name": "Top cowl (factory telltales)",
+        "kind": "factory"
+      },
+      {
+        "x": 1410,
+        "y": 262,
+        "width": 252,
+        "height": 192,
+        "id": "gear-bracket",
+        "name": "Gear bracket (factory gear display)",
+        "kind": "factory"
+      },
+      {
+        "x": 1770,
+        "y": 170,
+        "width": 150,
+        "height": 95,
+        "id": "edrive-box",
+        "name": "eDrive status box (hybrids)",
+        "kind": "factory"
+      },
+      {
+        "x": 560,
+        "y": 652,
+        "width": 960,
+        "height": 68,
+        "id": "telltales-bottom",
+        "name": "Bottom telltale strip",
+        "kind": "factory"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "width": 394.5454545454545,
+        "height": 217,
+        "id": "glass-corner-left",
+        "name": "Glass corner (left)",
+        "kind": "keep-clear",
+        "polygon": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 394.5454545454545,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 217
+          }
+        ]
+      },
+      {
+        "x": 1525.4545454545455,
+        "y": 0,
+        "width": 394.5454545454545,
+        "height": 217,
+        "id": "glass-corner-right",
+        "name": "Glass corner (right)",
+        "kind": "keep-clear",
+        "polygon": [
+          {
+            "x": 1920,
+            "y": 0
+          },
+          {
+            "x": 1525.4545454545455,
+            "y": 0
+          },
+          {
+            "x": 1920,
+            "y": 217
+          }
+        ]
+      },
+      {
+        "x": 416,
+        "y": 120,
+        "width": 1088,
+        "height": 480,
+        "id": "stock-map-window",
+        "name": "Stock map window (slot 0x100)",
+        "kind": "info"
+      },
+      {
+        "x": 0,
+        "y": 646,
+        "width": 1920,
+        "height": 74,
+        "id": "bottom-strip",
+        "name": "Bottom strip: the car's own (the car app cuts layouts here)",
+        "kind": "info"
+      },
+      {
+        "x": 793,
+        "y": 289,
+        "width": 246,
+        "height": 92,
+        "id": "m-box-left",
+        "name": "M cars: cluster box (approx. ±10 px)",
+        "kind": "info"
+      },
+      {
+        "x": 1223,
+        "y": 328,
+        "width": 171,
+        "height": 78,
+        "id": "m-box-right",
+        "name": "M cars: cluster box (approx. ±10 px)",
+        "kind": "info"
+      },
+      {
+        "x": 740,
+        "y": 128,
+        "width": 440,
+        "height": 19,
+        "id": "driver-camera",
+        "name": "Driver camera notch (cars with it, to y ≈ 147)",
+        "kind": "info"
+      }
+    ]
+  },
+  "palettes": {
+    "drag": {
+      "name": "Drag",
+      "colors": {
+        "success": "#3ddc84",
+        "warning": "#ffb020",
+        "danger": "#ff3030",
+        "background": "#000000",
+        "surface": "#0c0c0c",
+        "text": "#f4f4f6",
+        "text-muted": "#9a9aa2",
+        "accent": "#52e070",
+        "head": "#e6e6ea",
+        "ink": "#111214",
+        "frame": "#9a9aa2",
+        "unlit": "#242424",
+        "track": "#242424"
+      }
+    }
+  },
+  "palette": {
+    "default": "drag",
+    "byDriveMode": {},
+    "allowManual": true
+  },
+  "fonts": {
+    "default": {
+      "family": "sans"
+    },
+    "cond": {
+      "family": "sans-condensed"
+    }
+  },
+  "textStyles": {},
+  "assets": {},
+  "animations": {},
+  "components": [
+    {
+      "id": "bg",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 720,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": true,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$background",
+        "radius": 0
+      }
+    },
+    {
+      "id": "revs-unlit",
+      "x": 150,
+      "y": 172,
+      "width": 1610,
+      "height": 52,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.rpm",
+        "min": 0,
+        "max": 1,
+        "scale": 0,
+        "offset": 1,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "zero"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": false,
+          "color": "$track",
+          "radius": 4
+        },
+        "fill": {
+          "color": "$unlit",
+          "radius": 0,
+          "mode": "segments",
+          "segments": 60,
+          "segmentGap": 5,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "revs",
+      "x": 150,
+      "y": 172,
+      "width": 1610,
+      "height": 52,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.rpm",
+        "min": 0,
+        "max": 7000,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.06,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": false,
+          "color": "$track",
+          "radius": 4
+        },
+        "fill": {
+          "color": "$accent",
+          "radius": 0,
+          "mode": "segments",
+          "segments": 60,
+          "segmentGap": 5,
+          "zones": [
+            {
+              "from": 6500,
+              "to": 7000,
+              "color": "$danger"
+            }
+          ]
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "scale-0",
+      "x": 150,
+      "y": 226,
+      "width": 30,
+      "height": 35,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "0",
+        "style": {
+          "font": "cond",
+          "size": 25,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "scale-1",
+      "x": 365,
+      "y": 226,
+      "width": 30,
+      "height": 35,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "1",
+        "style": {
+          "font": "cond",
+          "size": 25,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "scale-2",
+      "x": 595,
+      "y": 226,
+      "width": 30,
+      "height": 35,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "2",
+        "style": {
+          "font": "cond",
+          "size": 25,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "scale-3",
+      "x": 825,
+      "y": 226,
+      "width": 30,
+      "height": 35,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "3",
+        "style": {
+          "font": "cond",
+          "size": 25,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "scale-4",
+      "x": 1055,
+      "y": 226,
+      "width": 30,
+      "height": 35,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "4",
+        "style": {
+          "font": "cond",
+          "size": 25,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "scale-5",
+      "x": 1285,
+      "y": 226,
+      "width": 30,
+      "height": 35,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "5",
+        "style": {
+          "font": "cond",
+          "size": 25,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "scale-6",
+      "x": 1515,
+      "y": 226,
+      "width": 30,
+      "height": 35,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "6",
+        "style": {
+          "font": "cond",
+          "size": 25,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "scale-7",
+      "x": 1730,
+      "y": 226,
+      "width": 30,
+      "height": 35,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "7",
+        "style": {
+          "font": "cond",
+          "size": 25,
+          "weight": "medium",
+          "color": "$danger",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "speed-box",
+      "x": 150,
+      "y": 280,
+      "width": 390,
+      "height": 165,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$background",
+        "stroke": {
+          "color": "$frame",
+          "width": 2,
+          "cap": "butt"
+        },
+        "radius": 4
+      }
+    },
+    {
+      "id": "speed-box-head",
+      "x": 151,
+      "y": 281,
+      "width": 388,
+      "height": 34,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$head",
+        "radius": 3
+      }
+    },
+    {
+      "id": "speed-box-title",
+      "x": 166,
+      "y": 283,
+      "width": 195,
+      "height": 31,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "SPEED KM/H",
+        "style": {
+          "font": "cond",
+          "size": 22,
+          "weight": "medium",
+          "color": "$ink",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "speed",
+      "x": 170,
+      "y": 323,
+      "width": 340,
+      "height": 135,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "vehicle.speed",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0",
+        "showUnit": false,
+        "label": "",
+        "layout": "stacked",
+        "valueStyle": {
+          "font": "cond",
+          "size": 104,
+          "weight": "bold",
+          "color": "$text",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 24,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    },
+    {
+      "id": "gear-box",
+      "x": 150,
+      "y": 457,
+      "width": 390,
+      "height": 173,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$background",
+        "stroke": {
+          "color": "$frame",
+          "width": 2,
+          "cap": "butt"
+        },
+        "radius": 4
+      }
+    },
+    {
+      "id": "gear-box-head",
+      "x": 151,
+      "y": 458,
+      "width": 388,
+      "height": 34,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$head",
+        "radius": 3
+      }
+    },
+    {
+      "id": "gear-box-title",
+      "x": 166,
+      "y": 460,
+      "width": 195,
+      "height": 31,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "GEAR",
+        "style": {
+          "font": "cond",
+          "size": 22,
+          "weight": "medium",
+          "color": "$ink",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "drive-mode",
+      "x": 345,
+      "y": 460,
+      "width": 179,
+      "height": 31,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "drive.mode",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "hide"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value}",
+        "style": {
+          "font": "cond",
+          "size": 22,
+          "weight": "medium",
+          "color": "$ink",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "gear",
+      "x": 245,
+      "y": 512,
+      "width": 200,
+      "height": 101,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "transmission.gear",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "indicator.gear",
+      "props": {
+        "style": {
+          "font": "cond",
+          "size": 84,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "showMode": false,
+        "modeStyle": {
+          "font": "default",
+          "size": 36,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "modeSignal": "transmission.mode",
+        "mapping": {},
+        "radius": 0
+      }
+    },
+    {
+      "id": "g-box",
+      "x": 560,
+      "y": 280,
+      "width": 835,
+      "height": 270,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$background",
+        "stroke": {
+          "color": "$frame",
+          "width": 2,
+          "cap": "butt"
+        },
+        "radius": 4
+      }
+    },
+    {
+      "id": "g-box-head",
+      "x": 561,
+      "y": 281,
+      "width": 833,
+      "height": 34,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$accent",
+        "radius": 3
+      }
+    },
+    {
+      "id": "g-box-title",
+      "x": 576,
+      "y": 283,
+      "width": 418,
+      "height": 31,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "LONGITUDINAL G",
+        "style": {
+          "font": "cond",
+          "size": 22,
+          "weight": "medium",
+          "color": "$ink",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "rpm",
+      "x": 978,
+      "y": 283,
+      "width": 402,
+      "height": 31,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.rpm",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value} RPM",
+        "style": {
+          "font": "cond",
+          "size": 22,
+          "weight": "medium",
+          "color": "$ink",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "g",
+      "x": 660,
+      "y": 317,
+      "width": 560,
+      "height": 247,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "chassis.accel.lon",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0.00",
+        "showUnit": false,
+        "label": "",
+        "layout": "stacked",
+        "valueStyle": {
+          "font": "cond",
+          "size": 190,
+          "weight": "bold",
+          "color": "$text",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 24,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    },
+    {
+      "id": "g-unit",
+      "x": 1228,
+      "y": 479,
+      "width": 60,
+      "height": 42,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "G",
+        "style": {
+          "font": "cond",
+          "size": 30,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "oil",
+      "x": 560,
+      "y": 562,
+      "width": 270,
+      "height": 68,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$background",
+        "stroke": {
+          "color": "$frame",
+          "width": 2,
+          "cap": "butt"
+        },
+        "radius": 4
+      }
+    },
+    {
+      "id": "oil-name",
+      "x": 576,
+      "y": 582,
+      "width": 130,
+      "height": 31,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "OIL °C",
+        "style": {
+          "font": "cond",
+          "size": 22,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "oil-value",
+      "x": 670,
+      "y": 564,
+      "width": 144,
+      "height": 64,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.oil.temp",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value}°",
+        "style": {
+          "font": "cond",
+          "size": 46,
+          "weight": "bold",
+          "color": "$text",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "water",
+      "x": 842,
+      "y": 562,
+      "width": 270,
+      "height": 68,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$background",
+        "stroke": {
+          "color": "$frame",
+          "width": 2,
+          "cap": "butt"
+        },
+        "radius": 4
+      }
+    },
+    {
+      "id": "water-name",
+      "x": 858,
+      "y": 582,
+      "width": 130,
+      "height": 31,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "WATER °C",
+        "style": {
+          "font": "cond",
+          "size": 22,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "water-value",
+      "x": 952,
+      "y": 564,
+      "width": 144,
+      "height": 64,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.coolant.temp",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value}°",
+        "style": {
+          "font": "cond",
+          "size": 46,
+          "weight": "bold",
+          "color": "$text",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "fuel",
+      "x": 1125,
+      "y": 562,
+      "width": 270,
+      "height": 68,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$background",
+        "stroke": {
+          "color": "$frame",
+          "width": 2,
+          "cap": "butt"
+        },
+        "radius": 4
+      }
+    },
+    {
+      "id": "fuel-name",
+      "x": 1141,
+      "y": 582,
+      "width": 130,
+      "height": 31,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "FUEL %",
+        "style": {
+          "font": "cond",
+          "size": 22,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "fuel-value",
+      "x": 1235,
+      "y": 564,
+      "width": 144,
+      "height": 64,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "fuel.level",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value}",
+        "style": {
+          "font": "cond",
+          "size": 46,
+          "weight": "bold",
+          "color": "$text",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "boost-box",
+      "x": 1672,
+      "y": 280,
+      "width": 228,
+      "height": 165,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$background",
+        "stroke": {
+          "color": "$frame",
+          "width": 2,
+          "cap": "butt"
+        },
+        "radius": 4
+      }
+    },
+    {
+      "id": "boost-box-head",
+      "x": 1673,
+      "y": 281,
+      "width": 226,
+      "height": 34,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$accent",
+        "radius": 3
+      }
+    },
+    {
+      "id": "boost-box-title",
+      "x": 1688,
+      "y": 283,
+      "width": 114,
+      "height": 31,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "BOOST BAR",
+        "style": {
+          "font": "cond",
+          "size": 22,
+          "weight": "medium",
+          "color": "$ink",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "boost",
+      "x": 1682,
+      "y": 333,
+      "width": 198,
+      "height": 114,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.boost",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0.00",
+        "showUnit": false,
+        "label": "",
+        "layout": "stacked",
+        "valueStyle": {
+          "font": "cond",
+          "size": 88,
+          "weight": "bold",
+          "color": "$text",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 24,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    },
+    {
+      "id": "power-box",
+      "x": 1672,
+      "y": 457,
+      "width": 228,
+      "height": 173,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$background",
+        "stroke": {
+          "color": "$frame",
+          "width": 2,
+          "cap": "butt"
+        },
+        "radius": 4
+      }
+    },
+    {
+      "id": "power-box-head",
+      "x": 1673,
+      "y": 458,
+      "width": 226,
+      "height": 34,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$head",
+        "radius": 3
+      }
+    },
+    {
+      "id": "power-box-title",
+      "x": 1688,
+      "y": 460,
+      "width": 114,
+      "height": 31,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "POWER KW",
+        "style": {
+          "font": "cond",
+          "size": 22,
+          "weight": "medium",
+          "color": "$ink",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "power",
+      "x": 1682,
+      "y": 509,
+      "width": 198,
+      "height": 114,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.power",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0",
+        "showUnit": false,
+        "label": "",
+        "layout": "stacked",
+        "valueStyle": {
+          "font": "cond",
+          "size": 88,
+          "weight": "bold",
+          "color": "$text",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 24,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    }
+  ],
+  "options": [],
+  "meta": {
+    "tags": ["community", "converted"]
+  }
+}

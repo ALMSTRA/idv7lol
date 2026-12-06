@@ -1,0 +1,2286 @@
+{
+  "schemaVersion": 1,
+  "id": "ac-m-cluster",
+  "name": "M Cluster",
+  "version": "0.1.0",
+  "author": "Acmilangr365 (Acmilangr365/idrive7-apps), converted to idv7lol",
+  "description": "Conversion to idv7lol of \"M Cluster\" (apps/mcluster) from Acmilangr365/idrive7-apps by Acmilangr365, MIT. BMW’s M cluster layout with the widgets the app adds: angular speed and rev frames lit along their edges, the drive mode in large letters, a big gear, the consumption on the stock widget’s band, the trip, the plug-in battery gauge bottom right with its charge, and the electric range.",
+  "license": "MIT",
+  "target": {
+    "platform": "idrive7-mgu",
+    "display": "kombi-id7-12.3",
+    "renderer": "cluster-render"
+  },
+  "vehicleProfile": "phev",
+  "layout": {
+    "width": 1920,
+    "height": 720,
+    "background": "$background",
+    "reservedZones": [
+      {
+        "x": 730,
+        "y": 0,
+        "width": 460,
+        "height": 128,
+        "id": "cowl",
+        "name": "Top cowl (factory telltales)",
+        "kind": "factory"
+      },
+      {
+        "x": 1410,
+        "y": 262,
+        "width": 252,
+        "height": 192,
+        "id": "gear-bracket",
+        "name": "Gear bracket (factory gear display)",
+        "kind": "factory"
+      },
+      {
+        "x": 1770,
+        "y": 170,
+        "width": 150,
+        "height": 95,
+        "id": "edrive-box",
+        "name": "eDrive status box (hybrids)",
+        "kind": "factory"
+      },
+      {
+        "x": 560,
+        "y": 652,
+        "width": 960,
+        "height": 68,
+        "id": "telltales-bottom",
+        "name": "Bottom telltale strip",
+        "kind": "factory"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "width": 394.5454545454545,
+        "height": 217,
+        "id": "glass-corner-left",
+        "name": "Glass corner (left)",
+        "kind": "keep-clear",
+        "polygon": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 394.5454545454545,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 217
+          }
+        ]
+      },
+      {
+        "x": 1525.4545454545455,
+        "y": 0,
+        "width": 394.5454545454545,
+        "height": 217,
+        "id": "glass-corner-right",
+        "name": "Glass corner (right)",
+        "kind": "keep-clear",
+        "polygon": [
+          {
+            "x": 1920,
+            "y": 0
+          },
+          {
+            "x": 1525.4545454545455,
+            "y": 0
+          },
+          {
+            "x": 1920,
+            "y": 217
+          }
+        ]
+      },
+      {
+        "x": 416,
+        "y": 120,
+        "width": 1088,
+        "height": 480,
+        "id": "stock-map-window",
+        "name": "Stock map window (slot 0x100)",
+        "kind": "info"
+      },
+      {
+        "x": 0,
+        "y": 646,
+        "width": 1920,
+        "height": 74,
+        "id": "bottom-strip",
+        "name": "Bottom strip: the car's own (the car app cuts layouts here)",
+        "kind": "info"
+      },
+      {
+        "x": 793,
+        "y": 289,
+        "width": 246,
+        "height": 92,
+        "id": "m-box-left",
+        "name": "M cars: cluster box (approx. ±10 px)",
+        "kind": "info"
+      },
+      {
+        "x": 1223,
+        "y": 328,
+        "width": 171,
+        "height": 78,
+        "id": "m-box-right",
+        "name": "M cars: cluster box (approx. ±10 px)",
+        "kind": "info"
+      },
+      {
+        "x": 740,
+        "y": 128,
+        "width": 440,
+        "height": 19,
+        "id": "driver-camera",
+        "name": "Driver camera notch (cars with it, to y ≈ 147)",
+        "kind": "info"
+      }
+    ]
+  },
+  "palettes": {
+    "hybrid": {
+      "name": "Hybrid",
+      "colors": {
+        "background": "#000000",
+        "surface": "#101216",
+        "text": "#f2f5f7",
+        "text-muted": "#9aa2aa",
+        "accent": "#2bb8ea",
+        "track": "#24282d",
+        "success": "#2fd06f",
+        "warning": "#ffb020",
+        "danger": "#ff3b30",
+        "frame": "#3a3f46",
+        "edge": "#c8ced4",
+        "speed": "#f2f5f7",
+        "rev": "#ff7a1a",
+        "red": "#e0262a",
+        "band": "#969ca2"
+      }
+    },
+    "electric": {
+      "name": "Electric",
+      "colors": {
+        "background": "#000000",
+        "surface": "#101216",
+        "text": "#f2f5f7",
+        "text-muted": "#9aa2aa",
+        "accent": "#00aae6",
+        "track": "#1c2a33",
+        "success": "#2fd06f",
+        "warning": "#ffb020",
+        "danger": "#ff3b30",
+        "frame": "#2b3d4a",
+        "edge": "#9fd8f0",
+        "speed": "#2bb8ea",
+        "rev": "#2bb8ea",
+        "red": "#e0262a",
+        "band": "#7fc0dc"
+      }
+    },
+    "sport": {
+      "name": "Sport",
+      "colors": {
+        "background": "#000000",
+        "surface": "#101216",
+        "text": "#f2f5f7",
+        "text-muted": "#a8868a",
+        "accent": "#e0262a",
+        "track": "#2a1c1e",
+        "success": "#2fd06f",
+        "warning": "#ffb020",
+        "danger": "#ff3b30",
+        "frame": "#4a2a2c",
+        "edge": "#ffd9db",
+        "speed": "#ffd9db",
+        "rev": "#ff4a1a",
+        "red": "#ff2a2a",
+        "band": "#c8a0a4"
+      }
+    }
+  },
+  "palette": {
+    "default": "hybrid",
+    "byDriveMode": {
+      "SPORT": "sport",
+      "SPORT_PLUS": "sport"
+    },
+    "allowManual": true
+  },
+  "fonts": {
+    "default": {
+      "family": "sans"
+    },
+    "disp": {
+      "family": "display"
+    }
+  },
+  "textStyles": {},
+  "assets": {},
+  "animations": {},
+  "components": [
+    {
+      "id": "bg",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 720,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": true,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$background",
+        "radius": 0
+      }
+    },
+    {
+      "id": "speed-1",
+      "x": 68.4,
+      "y": 505.5,
+      "width": 193.1,
+      "height": 9,
+      "rotation": -111.25,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "binding": {
+        "signal": "vehicle.speed",
+        "min": 0,
+        "max": 60,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.08,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": "$speed",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "speed-2",
+      "x": 54.4,
+      "y": 330.5,
+      "width": 171.2,
+      "height": 9,
+      "rotation": -83.29,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "binding": {
+        "signal": "vehicle.speed",
+        "min": 60,
+        "max": 140,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.08,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": "$speed",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "speed-3",
+      "x": 137,
+      "y": 195.5,
+      "width": 205.9,
+      "height": 9,
+      "rotation": -29.05,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "binding": {
+        "signal": "vehicle.speed",
+        "min": 140,
+        "max": 200,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.08,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": "$speed",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "speed-4",
+      "x": 329.9,
+      "y": 140.5,
+      "width": 190.3,
+      "height": 9,
+      "rotation": -3.01,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "binding": {
+        "signal": "vehicle.speed",
+        "min": 200,
+        "max": 260,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.08,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": "$speed",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "speed-5",
+      "x": 520,
+      "y": 135.5,
+      "width": 180,
+      "height": 9,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "binding": {
+        "signal": "vehicle.speed",
+        "min": 260,
+        "max": 330,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.08,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": "$speed",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "rev-1",
+      "x": 1239.9,
+      "y": 139.5,
+      "width": 280.2,
+      "height": 11,
+      "rotation": -2.05,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "binding": {
+        "signal": "engine.rpm",
+        "min": 0,
+        "max": 3000,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.08,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": "$rev",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": [
+            {
+              "from": 6500,
+              "to": 8000,
+              "color": "$red"
+            }
+          ]
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "rev-2",
+      "x": 1516.6,
+      "y": 159.5,
+      "width": 186.8,
+      "height": 11,
+      "rotation": 15.52,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "binding": {
+        "signal": "engine.rpm",
+        "min": 3000,
+        "max": 5000,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.08,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": "$rev",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": [
+            {
+              "from": 6500,
+              "to": 8000,
+              "color": "$red"
+            }
+          ]
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "rev-3",
+      "x": 1670.3,
+      "y": 239.5,
+      "width": 131.5,
+      "height": 11,
+      "rotation": 56.79,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "binding": {
+        "signal": "engine.rpm",
+        "min": 5000,
+        "max": 6500,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.08,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": "$rev",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": [
+            {
+              "from": 6500,
+              "to": 8000,
+              "color": "$red"
+            }
+          ]
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "rev-4",
+      "x": 1715.4,
+      "y": 359.5,
+      "width": 131.2,
+      "height": 11,
+      "rotation": 82.12,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "binding": {
+        "signal": "engine.rpm",
+        "min": 6500,
+        "max": 8000,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.08,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": "$rev",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": [
+            {
+              "from": 6500,
+              "to": 8000,
+              "color": "$red"
+            }
+          ]
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "n-0",
+      "x": 213,
+      "y": 564,
+      "width": 70,
+      "height": 39.2,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "0",
+        "style": {
+          "font": "disp",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "n-60",
+      "x": 143,
+      "y": 400,
+      "width": 70,
+      "height": 39.2,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "60",
+        "style": {
+          "font": "disp",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "n-120",
+      "x": 158,
+      "y": 273,
+      "width": 70,
+      "height": 39.2,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "120",
+        "style": {
+          "font": "disp",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "n-180",
+      "x": 271,
+      "y": 198,
+      "width": 70,
+      "height": 39.2,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "180",
+        "style": {
+          "font": "disp",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "n-240",
+      "x": 422,
+      "y": 164,
+      "width": 70,
+      "height": 39.2,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "240",
+        "style": {
+          "font": "disp",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "n-300",
+      "x": 588,
+      "y": 160,
+      "width": 70,
+      "height": 39.2,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "300",
+        "style": {
+          "font": "disp",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "n-1",
+      "x": 1298,
+      "y": 166,
+      "width": 70,
+      "height": 42,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "1",
+        "style": {
+          "font": "disp",
+          "size": 30,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "n-2",
+      "x": 1392,
+      "y": 162,
+      "width": 70,
+      "height": 42,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "2",
+        "style": {
+          "font": "disp",
+          "size": 30,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "n-3",
+      "x": 1485,
+      "y": 159,
+      "width": 70,
+      "height": 42,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "3",
+        "style": {
+          "font": "disp",
+          "size": 30,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "n-4",
+      "x": 1545,
+      "y": 180,
+      "width": 70,
+      "height": 42,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "4",
+        "style": {
+          "font": "disp",
+          "size": 30,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "n-5",
+      "x": 1635,
+      "y": 205,
+      "width": 70,
+      "height": 42,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "5",
+        "style": {
+          "font": "disp",
+          "size": 30,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "n-6",
+      "x": 1665,
+      "y": 242,
+      "width": 70,
+      "height": 42,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "6",
+        "style": {
+          "font": "disp",
+          "size": 30,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "n-7",
+      "x": 1695,
+      "y": 322,
+      "width": 70,
+      "height": 42,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "7",
+        "style": {
+          "font": "disp",
+          "size": 30,
+          "weight": "bold",
+          "color": "$red",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "n-8",
+      "x": 1707,
+      "y": 409,
+      "width": 70,
+      "height": 42,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "8",
+        "style": {
+          "font": "disp",
+          "size": 30,
+          "weight": "bold",
+          "color": "$red",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "m-stripe-1",
+      "x": 960,
+      "y": 296,
+      "width": 12,
+      "height": 26,
+      "rotation": 18,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "#2bb8ea",
+        "radius": 0
+      }
+    },
+    {
+      "id": "m-stripe-2",
+      "x": 976,
+      "y": 296,
+      "width": 12,
+      "height": 26,
+      "rotation": 18,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "#2f3c8c",
+        "radius": 0
+      }
+    },
+    {
+      "id": "m-stripe-3",
+      "x": 992,
+      "y": 296,
+      "width": 12,
+      "height": 26,
+      "rotation": 18,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "#e0262a",
+        "radius": 0
+      }
+    },
+    {
+      "id": "drive-mode",
+      "x": 454,
+      "y": 272,
+      "width": 520,
+      "height": 56,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "drive.mode",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "hide"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value}",
+        "style": {
+          "font": "default",
+          "size": 40,
+          "weight": "bold",
+          "color": "$text",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "hybrid-mode",
+      "x": 456,
+      "y": 325,
+      "width": 520,
+      "height": 30.8,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "hybrid.mode",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "hide"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value}",
+        "style": {
+          "font": "default",
+          "size": 22,
+          "weight": "bold",
+          "color": "$accent",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 2,
+          "uppercase": true
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "gear",
+      "x": 832,
+      "y": 344,
+      "width": 368,
+      "height": 176,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "transmission.gear",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "indicator.gear",
+      "props": {
+        "style": {
+          "font": "disp",
+          "size": 150,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "showMode": false,
+        "modeStyle": {
+          "font": "default",
+          "size": 36,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "modeSignal": "transmission.mode",
+        "mapping": {},
+        "radius": 0
+      }
+    },
+    {
+      "id": "speed-figure",
+      "x": 900,
+      "y": 540,
+      "width": 232,
+      "height": 70,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "vehicle.speed",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0",
+        "showUnit": false,
+        "label": "",
+        "layout": "stacked",
+        "valueStyle": {
+          "font": "disp",
+          "size": 56,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 24,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    },
+    {
+      "id": "cons-band",
+      "x": 1388,
+      "y": 214,
+      "width": 18,
+      "height": 250,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "fuel.consumption.instant",
+        "min": 0,
+        "max": 20,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.1,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "vertical",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0,
+          "stroke": {
+            "color": "$edge",
+            "width": 2,
+            "cap": "butt"
+          }
+        },
+        "fill": {
+          "color": "$band",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": []
+        },
+        "ticks": {
+          "show": true,
+          "count": 4,
+          "color": "$edge",
+          "length": 6,
+          "width": 2,
+          "side": "before"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "cons",
+      "x": 1254,
+      "y": 292,
+      "width": 120,
+      "height": 75.6,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "fuel.consumption.instant",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value}",
+        "style": {
+          "font": "default",
+          "size": 54,
+          "weight": "regular",
+          "color": "$text",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0.0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "cons-unit",
+      "x": 1254,
+      "y": 357,
+      "width": 120,
+      "height": 30.8,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "l/100km",
+        "style": {
+          "font": "default",
+          "size": 22,
+          "weight": "regular",
+          "color": "$text",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "trip-car-roof",
+      "x": 1268,
+      "y": 480,
+      "width": 24,
+      "height": 8,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "line",
+      "props": {
+        "stroke": {
+          "color": "#40bee0",
+          "width": 2.5,
+          "cap": "round"
+        },
+        "direction": "diagonal-flip"
+      }
+    },
+    {
+      "id": "trip-car-base",
+      "x": 1262,
+      "y": 496,
+      "width": 66,
+      "height": 5,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "line",
+      "props": {
+        "stroke": {
+          "color": "#40bee0",
+          "width": 2.5,
+          "cap": "round"
+        },
+        "direction": "horizontal"
+      }
+    },
+    {
+      "id": "trip",
+      "x": 1319,
+      "y": 470,
+      "width": 140,
+      "height": 47.6,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "vehicle.trip.distance",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value}",
+        "style": {
+          "font": "default",
+          "size": 34,
+          "weight": "medium",
+          "color": "$text",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "trip-unit",
+      "x": 1464,
+      "y": 484,
+      "width": 40,
+      "height": 28,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "km",
+        "style": {
+          "font": "default",
+          "size": 20,
+          "weight": "medium",
+          "color": "$text",
+          "align": "left",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "charge-1",
+      "x": 1718.2,
+      "y": 610,
+      "width": 83.5,
+      "height": 12,
+      "rotation": -16.7,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "binding": {
+        "signal": "hybrid.battery.soc",
+        "min": 0,
+        "max": 25,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.08,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": false,
+          "color": "$track",
+          "radius": 4
+        },
+        "fill": {
+          "color": "$accent",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": true,
+          "color": "$accent",
+          "blur": 10
+        }
+      }
+    },
+    {
+      "id": "charge-2",
+      "x": 1789.1,
+      "y": 574,
+      "width": 63.8,
+      "height": 12,
+      "rotation": -48.81,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "binding": {
+        "signal": "hybrid.battery.soc",
+        "min": 25,
+        "max": 50,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.08,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": false,
+          "color": "$track",
+          "radius": 4
+        },
+        "fill": {
+          "color": "$accent",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": true,
+          "color": "$accent",
+          "blur": 10
+        }
+      }
+    },
+    {
+      "id": "charge-3",
+      "x": 1822.3,
+      "y": 522,
+      "width": 59.5,
+      "height": 12,
+      "rotation": -70.35,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "binding": {
+        "signal": "hybrid.battery.soc",
+        "min": 50,
+        "max": 75,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.08,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": false,
+          "color": "$track",
+          "radius": 4
+        },
+        "fill": {
+          "color": "$accent",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": true,
+          "color": "$accent",
+          "blur": 10
+        }
+      }
+    },
+    {
+      "id": "charge-4",
+      "x": 1848.9,
+      "y": 479,
+      "width": 30.3,
+      "height": 12,
+      "rotation": -82.41,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "center",
+      "binding": {
+        "signal": "hybrid.battery.soc",
+        "min": 75,
+        "max": 100,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.08,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": false,
+          "color": "$track",
+          "radius": 4
+        },
+        "fill": {
+          "color": "$accent",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": true,
+          "color": "$accent",
+          "blur": 10
+        }
+      }
+    },
+    {
+      "id": "charge",
+      "x": 1762,
+      "y": 502,
+      "width": 100,
+      "height": 44.8,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "hybrid.battery.soc",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value}%",
+        "style": {
+          "font": "default",
+          "size": 32,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "range",
+      "x": 1510,
+      "y": 590,
+      "width": 180,
+      "height": 44.8,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "hybrid.electric.range",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value} km",
+        "style": {
+          "font": "default",
+          "size": 32,
+          "weight": "bold",
+          "color": "#40bee0",
+          "align": "right",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    }
+  ],
+  "options": [],
+  "meta": {
+    "tags": ["community", "converted", "m-cluster"]
+  }
+}

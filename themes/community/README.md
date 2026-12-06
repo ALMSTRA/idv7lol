@@ -1,7 +1,7 @@
 # Community themes
 
-Layouts shared by people who use idv7lol, plus the converted Cluster Layouts and KurdBimmer
-Themes below. To share one,
+Layouts shared by people who use idv7lol, plus the converted Cluster Layouts, KurdBimmer
+Themes and other MGU projects below. To share one,
 see "Sharing a layout" in [CONTRIBUTING.md](../../CONTRIBUTING.md). Every folder here shows up in
 the Studio's welcome window as a template; each shared theme carries its author and licence.
 
@@ -27,7 +27,7 @@ Upstream's later versions are under PolyForm Noncommercial and nothing was taken
 
 ## KurdBimmer Themes conversions
 
-The twenty-four folders that start with `kb-` are hand conversions of the cluster themes in
+The other twenty-four folders that start with `kb-` (`kb-mdials` is listed further down) are hand conversions of the cluster themes in
 [FDX100/KB](https://github.com/FDX100/KB) (`apps/kurdbimmer_themes/`, KurdBimmer Themes 0.20.5,
 Luxe from 0.23.0, six more from 0.35.0 and Navi from 0.38.0, commit e675a4d), made by
 [FDX100](https://github.com/FDX100): Navi, Apex,
@@ -284,3 +284,26 @@ locally. Nothing here has been tested in a vehicle.
   battery power, gear, speed and charge (upstream shows boost and coolant on combustion cars).
 - The ring's glow and the needles' glow are omitted; the ring is a flat light-blue track.
 - The sport palette (warm ring, red-orange display) is new; upstream has one look.
+
+## Conversions from other MGU projects
+
+Hand conversions made on 5 December 2026 from the pictures, layout data and positions of these
+projects. Only arrangement, proportions, colours and readouts were taken over; no upstream shader,
+JavaScript, font or image is included, and no upstream code was run. BMW's own fonts are replaced
+by Barlow. Readings the car does not report to idv7lol (navigation, media, per-system drive setup,
+ACC gap, peak values, 0-100 timers) are left out or replaced; each theme's description says what
+it shows.
+
+| Folders                                                                              | Source                                                                                                                                                                                                         | Licence of the conversion |
+| ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `bl-vector`, `bl-rally`, `bl-drag`, `bl-retro80s`, `bl-m`, `bl-mview`, `bl-sport`    | [bimmer-lab/apps](https://github.com/bimmer-lab/apps) Cluster Themes, commit bfecc14, Copyright (c) 2026 bimmer-lab                                                                                            | MIT                       |
+| `ad-e36`, `ad-e36-eu`                                                                | [aidac/apps](https://github.com/aidac/apps), a fork of bimmer-lab/apps, commit 60c0e8a                                                                                                                         | MIT                       |
+| `jm-sport`                                                                           | [james10424/idrive7-custom](https://github.com/james10424/idrive7-custom) Custom Cluster, commit 6514d38                                                                                                       | MIT                       |
+| `kb-mdials`                                                                          | [FDX100/KB](https://github.com/FDX100/KB) (the M5 layout), commit e675a4d                                                                                                                                      | MIT                       |
+| `ac-m-cluster`                                                                       | [Acmilangr365/idrive7-apps](https://github.com/Acmilangr365/idrive7-apps) `apps/mcluster`, commit 9a290bd, Copyright (c) 2026 cauliflowermossgrape; rebuilt from the widget positions, upstream has no picture | MIT                       |
+| `vz-performance`, `vz-performance-comfort`, `vz-three-dial`, `vz-three-dial-comfort` | [Vizualyse/idrive-apps](https://github.com/Vizualyse/idrive-apps) Performance 1 and Three-dial 2 with their Comfort versions, commit 9766d42                                                                   | GPL-3.0-or-later          |
+| `hy-cockpit-plus`                                                                    | [Hyperionism/idrive7-cockpit-plus](https://github.com/Hyperionism/idrive7-cockpit-plus), commit bae7cef; an overlay upstream, redrawn as a whole panel                                                         | GPL-3.0-only              |
+| `cz-cluster-plus`                                                                    | [chyiz/idrive7-cluster-plus](https://github.com/chyiz/idrive7-cluster-plus), commit f61aaf1; an overlay upstream, redrawn as a whole panel                                                                     | GPL-3.0-only              |
+
+Several of these follow the look of BMW clusters (M stripes, M gear lettering, E36 faces). They are
+drawn with idv7lol's own shapes and fonts; no BMW logo or font file is included.
