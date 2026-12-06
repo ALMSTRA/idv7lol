@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "idv7lol-modern",
   "name": "IDV7LOL Modern",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "idv7lol contributors",
   "description": "Minimalist digital instrumentation: a thin rev bar along the top, a large speed readout, the gear beside it and a row of data cards. Clean lines and high legibility.",
   "license": "GPL-3.0-or-later",
