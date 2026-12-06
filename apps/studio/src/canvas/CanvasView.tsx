@@ -7,6 +7,7 @@ import {
   AlignStartHorizontal,
   AlignStartVertical,
   AlignVerticalDistributeCenter,
+  Bug,
   CarFront,
   Crosshair,
   Grid3x3,
@@ -24,7 +25,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CarPreview } from '../preview/CarPreview.js';
 import { usePiecesStore } from '../lib/savedPieces.js';
 import {
+  ThemeSchema,
   UNIT_SYSTEMS,
+  applyThemeOptions,
   convertThemeUnits,
   type Component,
   type Theme,
@@ -46,6 +49,7 @@ import { libraryEntry } from '../lib/componentLibrary.js';
 import { placeLibraryEntry } from '../lib/libraryActions.js';
 import { useCalibrateStore } from '../lib/calibrate.js';
 import { CalibrateBanner, drawCalibration } from './CalibrateBanner.js';
+import { drawDebugOverlay } from './debugOverlay.js';
 import { useT } from '../i18n/index.js';
 import { perf } from '../lib/perf.js';
 import { openCanvasMenu } from '../lib/contextMenus.js';
@@ -144,6 +148,18 @@ function inUnits(theme: Theme, units: UnitSystem): Theme {
   return unitsCache.shown;
 }
 
+/** The theme with the options the preview picked (OptionsPanel); the last one is kept. */
+let optionsCache: { source: Theme; choices: Record<string, string>; shown: Theme } | null = null;
+function withOptions(theme: Theme, choices: Record<string, string>): Theme {
+  if (!theme.options?.length) return theme;
+  if (!optionsCache || optionsCache.source !== theme || optionsCache.choices !== choices) {
+    const r = ThemeSchema.safeParse(applyThemeOptions(theme, choices));
+    // a value that does not parse yet (being edited) shows the theme as drawn
+    optionsCache = { source: theme, choices, shown: r.success ? r.data : theme };
+  }
+  return optionsCache.shown;
+}
+
 export function CanvasView(): JSX.Element {
   perf.canvasRenders += 1;
   const t = useT();
@@ -169,6 +185,7 @@ export function CanvasView(): JSX.Element {
       snap: s.snap,
       showRulers: s.showRulers,
       carPreview: s.carPreview,
+      debugOverlay: s.debugOverlay,
       toggle: s.toggle,
     })),
   );
@@ -241,7 +258,10 @@ export function CanvasView(): JSX.Element {
       const v = viewRef.current;
       const uiState = useUiStore.getState();
       // drawn in the units picked for the preview; the theme being edited stays as it is
-      const th = inUnits(themeRef.current, uiState.previewUnits);
+      const th = inUnits(
+        withOptions(themeRef.current, uiState.previewOptions),
+        uiState.previewUnits,
+      );
       engine.state.manualPalette = uiState.previewPalette;
 
       // Nothing to draw behind the full-window image editor.
@@ -278,6 +298,8 @@ export function CanvasView(): JSX.Element {
           showAlert: selectedAlert(th, useProjectStore.getState().selection),
         });
       }
+      if (uiState.debugOverlay)
+        drawDebugOverlay(ctx, th, selectionRef.current, engine.state, v.zoom);
       ctx.restore();
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -735,6 +757,13 @@ export function CanvasView(): JSX.Element {
           onClick={() => ui.toggle('carPreview')}
         >
           <CarFront size={15} />
+        </button>
+        <button
+          className={`icon ${ui.debugOverlay ? 'active' : ''}`}
+          title={t('canvas.debug')}
+          onClick={() => ui.toggle('debugOverlay')}
+        >
+          <Bug size={15} />
         </button>
         <span className="sep" style={{ width: 1, background: 'var(--border)', margin: '0 4px' }} />
         <button

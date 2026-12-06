@@ -5,6 +5,7 @@ import { useProjectStore } from '../store/project.js';
 import { useUiStore } from '../store/ui.js';
 import { useT } from '../i18n/index.js';
 import { MAX_PALETTE_NAME } from '../lib/limits.js';
+import { OptionsPanel } from './OptionsPanel.js';
 
 const MODES: DriveMode[] = ['ECO_PRO', 'COMFORT', 'SPORT', 'SPORT_PLUS', 'ADAPTIVE', 'TRACK'];
 
@@ -213,6 +214,7 @@ export function PalettePanel(): JSX.Element {
         </div>
       </div>
       <TextStylesSection />
+      <OptionsPanel />
     </div>
   );
 }

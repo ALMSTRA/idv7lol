@@ -16,6 +16,7 @@ import type {
 } from '@idv7lol/theme-schema';
 import { REQUIRED_PALETTE_TOKENS } from '@idv7lol/theme-schema';
 import { clamp, normalize, smoothStep } from './math.js';
+import { createPredictMemory, predictStep, type PredictMemory } from './predict.js';
 
 /** Result of evaluating a component's binding at a point in time. */
 export interface EvaluatedBinding {
@@ -51,6 +52,7 @@ interface SmoothState {
 export class EngineState {
   readonly bus: SignalBus;
   private readonly smooth = new Map<string, SmoothState>();
+  private readonly predictions = new Map<string, PredictMemory>();
   private readonly edges = new Map<string, boolean>();
   private readonly lastValues = new Map<string, unknown>();
   /** Manual palette override chosen by the user (null = automatic). */
@@ -73,6 +75,7 @@ export class EngineState {
 
   reset(now = this.now): void {
     this.smooth.clear();
+    this.predictions.clear();
     this.edges.clear();
     this.lastValues.clear();
     this.startedAt = now;
@@ -130,14 +133,15 @@ export class EngineState {
     let target = convertValue(targetRaw);
     if (binding.clamp) target = clamp(target, min, max);
 
-    let value = target;
+    let value = this.predicted(key, binding, target, sample, valid && !stale, min, max);
+    const aim = value;
     if (binding.smoothing > 0) {
       const s = this.smooth.get(key);
       if (!s) {
         this.smooth.set(key, { value: target, lastAt: this.now });
       } else {
         const dt = Math.max(0, (this.now - s.lastAt) / 1000);
-        s.value = smoothStep(s.value, target, binding.smoothing, dt);
+        s.value = smoothStep(s.value, aim, binding.smoothing, dt);
         s.lastAt = this.now;
         value = s.value;
       }
@@ -155,6 +159,37 @@ export class EngineState {
       stale,
       unit,
     };
+  }
+
+  /**
+   * The predictive-needle value for a binding with `predict` on (see
+   * predict.ts); otherwise the target as it is.
+   */
+  private predicted(
+    key: string,
+    binding: Binding,
+    target: number,
+    sample: SignalSample | undefined,
+    live: boolean,
+    min: number,
+    max: number,
+  ): number {
+    const p = binding.predict;
+    if (!p || !p.enabled) return target;
+    if (!live || !sample || typeof sample.value !== 'number') {
+      this.predictions.delete(key);
+      return target;
+    }
+    let mem = this.predictions.get(key);
+    if (!mem) {
+      mem = createPredictMemory();
+      this.predictions.set(key, mem);
+    }
+    const v = predictStep(mem, target, sample.at, this.now, {
+      maxLeadMs: p.maxLeadMs,
+      maxRate: p.maxRate,
+    });
+    return binding.clamp ? clamp(v, min, max) : v;
   }
 
   /** Evaluate a condition against the bus. Unknown signals are false. */

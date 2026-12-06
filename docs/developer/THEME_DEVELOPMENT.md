@@ -206,6 +206,36 @@ the compiler adds those pieces to the compiled theme (`convertThemeUnits`, theme
 
 **Preview units** in the Studio's Simulator panel shows the result.
 
+## Options inside a theme and readout slots
+
+`options` (theme-schema `options.ts`, additive: older themes parse unchanged) lists choices the
+driver makes in the car under **Settings → Theme options**, at most 8, each with up to 24 values:
+
+```json
+"options": [
+  { "id": "dials", "label": "Dial colour", "values": [
+      { "id": "palette", "label": "As the palette" },
+      { "id": "red", "label": "Red", "colors": { "accent": "#ff3355" } } ] },
+  { "id": "left-panel", "label": "First panel", "kind": "slot", "targets": ["card-oil"],
+    "values": [
+      { "id": "engine.oil.temp", "label": "Oil", "signal": "engine.oil.temp" },
+      { "id": "engine.boost", "label": "Boost", "signal": "engine.boost",
+        "set": [{ "component": "card-oil", "set": { "props.zones": [] } }] } ] }
+]
+```
+
+- A value sets palette colours (`colors`, in every palette) and component fields (`set`, dotted
+  paths such as `props.needle.color` or `opacity`). `default` (else the first value) is the theme
+  as the editor draws it.
+- A **slot** (`kind: "slot"`) names `targets` with a binding; each value is a signal they show,
+  with its range and unit from the catalog unless the value gives `binding`. A `value.digital`
+  target with a label takes the value's label (`relabel`).
+- The car swaps the pieces a value changes in place, so a value may not change which layers
+  exist: no `visible` (use `opacity: 0`), no `showUnit` that removes a layer, no other picture.
+  The validator reports it (`option.layers`). Slot values follow the driver's units too.
+- The Studio's Palettes rail has **Theme options** to define them and preview each value, in
+  the editor and in the car preview. Modern carries three as an example.
+
 ## Keeping out of the factory's way
 
 The 1920×720 panel sits above the factory gauges and below its telltales and pop-ups. Keep

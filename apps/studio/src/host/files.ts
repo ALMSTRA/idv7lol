@@ -46,6 +46,37 @@ export async function openThemeFile(): Promise<OpenedFile | null> {
   });
 }
 
+/** Pick a recorded drive (the simulator's recording JSON). */
+export async function openRecordingFile(): Promise<OpenedFile | null> {
+  if (isTauri) {
+    const { open } = await import('@tauri-apps/plugin-dialog');
+    const { readTextFile } = await import('@tauri-apps/plugin-fs');
+    const selected = await open({
+      multiple: false,
+      directory: false,
+      filters: [
+        { name: 'idv7lol recording', extensions: ['json'] },
+        { name: 'All files', extensions: ['*'] },
+      ],
+      title: 'Open recorded drive',
+    });
+    if (!selected || Array.isArray(selected)) return null;
+    return { path: selected, name: baseName(selected), text: await readTextFile(selected) };
+  }
+  return new Promise((resolve) => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json,application/json';
+    input.onchange = async () => {
+      const f = input.files?.[0];
+      if (!f) return resolve(null);
+      resolve({ path: null, name: f.name, text: await f.text() });
+    };
+    input.oncancel = () => resolve(null);
+    input.click();
+  });
+}
+
 export async function readTextAt(path: string): Promise<string> {
   if (!isTauri) throw new Error('readTextAt needs the desktop app');
   const { readTextFile } = await import('@tauri-apps/plugin-fs');

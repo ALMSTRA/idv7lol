@@ -7,7 +7,7 @@ import { simulator } from '../store/sim.js';
 import { useT } from '../i18n/index.js';
 import { compileForCar, loadBakedFont, type BakedFont } from '../lib/carCompile.js';
 import type { View } from '../canvas/view.js';
-import { carEngineClass, carStripY, carThemeInUnits, type CarEngine } from './carModules.js';
+import { carEngineClass, carStripY, carThemeShown, type CarEngine } from './carModules.js';
 import { useUiStore } from '../store/ui.js';
 import { WebGLClusterClient } from './webglClient.js';
 import type { ThemeEngine } from '@idv7lol/theme-engine';
@@ -31,6 +31,7 @@ export function CarPreview({
   const t = useT();
   const theme = useProjectStore((s) => s.theme);
   const previewUnits = useUiStore((s) => s.previewUnits);
+  const previewOptions = useUiStore((s) => s.previewOptions);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const live = useRef<{
     client: WebGLClusterClient;
@@ -121,7 +122,7 @@ export function CarPreview({
             l.engine = new Engine({
               client: l.client,
               log: { info: () => undefined, warn: (m: string) => console.warn('car engine:', m) },
-              theme: carThemeInUnits(compiled, previewUnits),
+              theme: carThemeShown(compiled, previewUnits, previewOptions),
               fonts,
               signals: {
                 // The simulator keeps its own clock; the preview treats every sample as fresh.
@@ -147,7 +148,7 @@ export function CarPreview({
               stripY: () => carStripY(),
             });
           } else {
-            l.engine.setTheme(carThemeInUnits(compiled, previewUnits), fonts);
+            l.engine.setTheme(carThemeShown(compiled, previewUnits, previewOptions), fonts);
           }
           const st = l.engine.status();
           setStatus(
@@ -166,7 +167,7 @@ export function CarPreview({
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [theme, editorEngine, previewUnits]);
+  }, [theme, editorEngine, previewUnits, previewOptions]);
 
   return (
     <>

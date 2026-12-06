@@ -497,6 +497,53 @@ function CommonSection({ comps, theme }: { comps: Component[]; theme: Theme }): 
   );
 }
 
+/** The predictive needle of a needle or bar binding (binding.predict; absent = off). */
+function PredictFields({
+  b,
+  set,
+}: {
+  b: Binding;
+  set: (patch: Partial<Binding>) => void;
+}): JSX.Element {
+  const t = useT();
+  const on = !!b.predict?.enabled;
+  const lead = b.predict?.maxLeadMs ?? 400;
+  return (
+    <>
+      <Field label={t('inspector.predict')}>
+        <label title={t('inspector.predictHint')}>
+          <input
+            type="checkbox"
+            checked={on}
+            onChange={(e) =>
+              set({
+                predict: e.target.checked
+                  ? { ...(b.predict ?? { maxLeadMs: 400 }), enabled: true }
+                  : undefined,
+              })
+            }
+          />
+        </label>
+      </Field>
+      {on && (
+        <Field label={t('inspector.predictLead')}>
+          <input
+            type="range"
+            min={50}
+            max={2000}
+            step={50}
+            value={lead}
+            onChange={(e) =>
+              set({ predict: { ...b.predict!, maxLeadMs: parseInt(e.target.value, 10) } })
+            }
+          />
+          <span style={{ flex: 'none', width: 36, textAlign: 'right' }}>{lead}</span>
+        </Field>
+      )}
+    </>
+  );
+}
+
 function BindingSection({ c, theme }: { c: Component; theme: Theme }): JSX.Element | null {
   const t = useT();
   const update = useProjectStore((s) => s.updateComponent);
@@ -581,6 +628,7 @@ function BindingSection({ c, theme }: { c: Component; theme: Theme }): JSX.Eleme
               {b.smoothing.toFixed(2)}
             </span>
           </Field>
+          {(c.type === 'gauge.arc' || c.type === 'gauge.bar') && <PredictFields b={b} set={set} />}
           <Field label={t('inspector.fallback')}>
             <Select
               value={b.fallback}

@@ -10,6 +10,18 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+### Added
+
+- **Theme options and readout slots.** A theme can offer choices inside itself (colours, component
+  fields, which reading goes in a panel). The Studio defines and previews them under Palettes >
+  Theme options, the compiler swaps each value into the layers the theme already has, and Modern
+  carries three as an example. Developed and tested locally.
+- **Studio tools.** A debug overlay on the canvas (boxes, ids, layers per piece, reserved zones,
+  live values of the selection); a predictive needle (`binding.predict`, opt-in) that carries
+  needles and bars on between slow readings, in the engine, the Studio preview and the car app;
+  open a recorded drive and replay it in the simulator with pause, speed and seek; a simulator
+  "car update" interval to preview slow data. Developed and tested locally.
+
 ## [0.2.1] - 2026-12-04
 
 The first release without a pre-release suffix. It gathers everything since beta 3, including

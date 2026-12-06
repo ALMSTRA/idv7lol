@@ -4,6 +4,7 @@ export * from './color.js';
 export * from './format.js';
 export * from './canvas.js';
 export * from './state.js';
+export * from './predict.js';
 export * from './animation.js';
 export * from './render-context.js';
 export * from './components/index.js';

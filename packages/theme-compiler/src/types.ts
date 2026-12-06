@@ -259,7 +259,38 @@ export interface CompiledTheme {
    * choice. Car apps before 0.2.18 ignore it.
    */
   units?: Partial<Record<'speed' | 'temperature' | 'pressure', Record<string, CompiledPiece>>>;
+  /**
+   * Options inside the theme and readout slots (theme-schema options.ts), as the car app swaps
+   * them (apps/idv7lol/options.js). The pieces, pictures and palette colours are the theme's with
+   * every option at its default. Car apps without options.js (0.2.34 and older) show the defaults.
+   */
+  options?: CompiledOption[];
   warnings: Finding[];
+}
+
+/** One value of a compiled option: what it changes against the theme with every default. */
+export interface CompiledOptionValue {
+  id: string;
+  label: string;
+  /** Slots: the signal it shows. */
+  signal?: string;
+  /** Pieces this value changes, by key (same shader and picture as the theme's). */
+  pieces?: Record<string, CompiledPiece>;
+  /** Pictures this value changes (place, opacity, turn), by key. */
+  images?: Record<string, CompiledImage>;
+  /** Palette id → token → colour for every token the option sets. */
+  palettes?: Record<string, Record<string, string>>;
+  /** Of `pieces`, the ones that differ in other units (as CompiledTheme.units). */
+  units?: Partial<Record<'speed' | 'temperature' | 'pressure', Record<string, CompiledPiece>>>;
+}
+
+export interface CompiledOption {
+  id: string;
+  label: string;
+  kind: 'choice' | 'slot';
+  /** The value the theme's own pieces show. */
+  default: string;
+  values: CompiledOptionValue[];
 }
 
 export interface BundleFile {

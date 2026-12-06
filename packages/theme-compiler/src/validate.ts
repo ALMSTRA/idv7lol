@@ -28,6 +28,7 @@ import {
   sameDimension,
 } from '@idv7lol/vehicle-signals';
 import { buildPieces } from './pieces.js';
+import { checkOptions, themeWithChoices } from './options.js';
 import { lintShader, SHADERS } from './glsl.js';
 import { missingGlyphs } from './font/glyphs.js';
 import type { Finding, ValidationReport } from './types.js';
@@ -133,8 +134,13 @@ export function validateTheme(doc: unknown): ValidationReport {
     for (const i of parsed.issues) out.error(`schema.${i.code}`, i.message, { path: i.path });
     return finish(out);
   }
+  // options inside the theme: each value checked; the rest of the checks see every default
+  const optionFindings = checkOptions(parsed.theme);
+  out.findings.push(...optionFindings);
+  const withDefaults = themeWithChoices(parsed.theme, {});
+  if (!withDefaults.ok) return finish(out);
   // texts that use a named style follow it; a name the theme lacks is reported
-  const theme = resolveTextStyles(parsed.theme);
+  const theme = resolveTextStyles(withDefaults.theme);
   for (const id of unknownTextStyles(theme))
     out.warning(
       'text.style-unknown',

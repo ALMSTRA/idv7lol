@@ -10,6 +10,20 @@ export const SignalIdSchema = z
   .regex(/^[a-z][a-z0-9]*(\.[a-z0-9]+)+$/, 'signal ids look like "engine.rpm"');
 
 /**
+ * Predictive needle: between two samples the value keeps moving at the rate
+ * the last two samples showed, for at most `maxLeadMs` (and no longer than
+ * the gap between those samples), then settles back to the last reading when
+ * no new sample arrives. Off unless present; meant for needles and bars fed
+ * by slow readings. `maxRate` (display units per second) caps the rate.
+ */
+export const PredictSchema = z.object({
+  enabled: z.boolean().default(true),
+  maxLeadMs: z.number().int().min(0).max(2000).default(400),
+  maxRate: z.number().positive().optional(),
+});
+export type Predict = z.infer<typeof PredictSchema>;
+
+/**
  * Connects a component to a vehicle signal.
  *
  * The raw catalog value is converted to `unit` (if given), then `scale` and
@@ -38,6 +52,8 @@ export const BindingSchema = z.object({
   staleAfterMs: z.number().int().positive().optional(),
   /** What a component shows while the signal is stale or unavailable. */
   fallback: z.enum(['dash', 'hide', 'last', 'zero']).default('dash'),
+  /** Extrapolate between slow samples (see PredictSchema). Absent = off. */
+  predict: PredictSchema.optional(),
 });
 export type Binding = z.infer<typeof BindingSchema>;
 export type BindingInput = z.input<typeof BindingSchema>;

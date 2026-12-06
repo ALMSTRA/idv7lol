@@ -89,6 +89,17 @@ export class Replayer {
     return this.time;
   }
 
+  get duration(): number {
+    return this.recording.durationMs;
+  }
+
+  /** Jump to `ms` (clamped to the recording) and write the values held there. */
+  seek(ms: number, bus: SignalBus, now: number): void {
+    this.cursor.clear();
+    this.time = Math.max(0, Math.min(this.recording.durationMs, ms));
+    this.writeAt(this.time, bus, now);
+  }
+
   /** Advance by dt ms and write every signal whose value changed. */
   advance(dtMs: number, bus: SignalBus, now: number): boolean {
     const dur = this.recording.durationMs;

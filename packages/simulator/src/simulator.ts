@@ -44,6 +44,13 @@ export class Simulator {
   private readonly wallClock: () => Date;
   /** Simulated seconds elapsed. */
   elapsed = 0;
+  /**
+   * Publish the signals at most this often, ms (0 = every tick), like a car
+   * that sends its readings slowly; previews the predictive needle.
+   */
+  sampleIntervalMs = 0;
+  private lastPublishAt = -Infinity;
+  private pendingReplayMs = 0;
 
   constructor(opts: SimulatorOptions = {}) {
     this.bus = new SignalBus();
@@ -119,6 +126,24 @@ export class Simulator {
   loadReplay(rec: Recording, loop = true): void {
     this.replayer = new Replayer(rec, loop);
     this.mode = 'replay';
+    this.pendingReplayMs = 0;
+  }
+
+  /** The recording being replayed, if any. */
+  get activeReplay(): Recording | null {
+    return this.replayer?.recording ?? null;
+  }
+
+  /** Replay position, ms. */
+  get replayPosition(): number {
+    return this.replayer?.position ?? 0;
+  }
+
+  /** Jump the replay to `ms`; the values held there are written at once. */
+  seekReplay(ms: number, now: number): void {
+    if (!this.replayer) return;
+    this.pendingReplayMs = 0;
+    this.replayer.seek(ms, this.bus, now);
   }
 
   toManual(): void {
@@ -160,7 +185,11 @@ export class Simulator {
     const dt = (dtMs / 1000) * this.speed;
 
     if (this.mode === 'replay' && this.replayer) {
-      this.replayer.advance(dtMs * this.speed, this.bus, now);
+      this.pendingReplayMs += dtMs * this.speed;
+      if (this.publishDue(now)) {
+        this.replayer.advance(this.pendingReplayMs, this.bus, now);
+        this.pendingReplayMs = 0;
+      }
       this.recorder.sample(this.bus, now);
       this.elapsed += dt;
       return dt;
@@ -190,9 +219,17 @@ export class Simulator {
     if (guard >= 60) this.accumulator = 0;
 
     this.elapsed += dt;
-    this.publisher.publish(this.bus, this.model, now, this.wallClock());
+    if (this.publishDue(now)) this.publisher.publish(this.bus, this.model, now, this.wallClock());
     this.recorder.sample(this.bus, now);
     return dt;
+  }
+
+  /** Whether the throttled publish (sampleIntervalMs) may write this tick. */
+  private publishDue(now: number): boolean {
+    if (this.sampleIntervalMs <= 0) return true;
+    if (now - this.lastPublishAt < this.sampleIntervalMs) return false;
+    this.lastPublishAt = now;
+    return true;
   }
 
   private applyFaults(faults: Record<string, boolean>, commLoss: boolean | undefined): void {

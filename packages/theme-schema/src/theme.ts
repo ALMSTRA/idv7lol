@@ -10,6 +10,7 @@ import {
 } from './primitives.js';
 import { AnimationClipSchema } from './animation.js';
 import { ComponentSchema } from './components.js';
+import { ThemeOptionsSchema } from './options.js';
 
 export const SCHEMA_VERSION = 1 as const;
 
@@ -170,6 +171,8 @@ export const ThemeSchema = z.object({
   assets: z.record(IdSchema, AssetSchema).prefault({}),
   animations: z.record(IdSchema, AnimationClipSchema).prefault({}),
   components: z.array(ComponentSchema),
+  /** Choices the driver makes inside this theme and readout slots (options.ts). */
+  options: ThemeOptionsSchema,
   meta: ThemeMetaSchema.prefault({}),
 });
 

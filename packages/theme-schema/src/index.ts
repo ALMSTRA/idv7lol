@@ -3,6 +3,7 @@ export * from './bindings.js';
 export * from './animation.js';
 export * from './components.js';
 export * from './theme.js';
+export * from './options.js';
 export * from './display-profiles.js';
 export * from './factory.js';
 export * from './parse.js';

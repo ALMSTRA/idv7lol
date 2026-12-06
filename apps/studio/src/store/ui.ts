@@ -60,12 +60,16 @@ interface UiState {
   gridSize: number;
   showRulers: boolean;
   showBounds: boolean;
+  /** Debug overlay on the canvas: boxes, ids, layers per piece, zones, live values (off by default). */
+  debugOverlay: boolean;
   /** Draw the canvas with the car's engine and shaders (WebGL) instead of the editor's renderer. */
   carPreview: boolean;
   /** Manual palette for the preview (null = automatic by driving mode). */
   previewPalette: string | null;
   /** The units the preview shows the theme in, as a driver may pick them in the car. */
   previewUnits: UnitSystem;
+  /** Options inside the theme as the preview shows them (option id → value id). */
+  previewOptions: Record<string, string>;
   welcomeOpen: boolean;
   /** Component whose picture is open in the image editor. */
   imageEditorFor: string | null;
@@ -93,12 +97,14 @@ interface UiState {
       | 'snap'
       | 'showRulers'
       | 'showBounds'
+      | 'debugOverlay'
       | 'carPreview',
   ): void;
   setRightTab(tab: RightTab): void;
   setBottomTab(tab: BottomTab): void;
   setPreviewPalette(id: string | null): void;
   setPreviewUnits(units: UnitSystem): void;
+  setPreviewOption(option: string, value: string): void;
   setWelcomeOpen(open: boolean): void;
   setImageEditorFor(id: string | null): void;
   setEditingText(id: string | null): void;
@@ -183,8 +189,10 @@ export const useUiStore = create<UiState>((set, get) => {
     showRulers: prefs.showRulers ?? true,
     carPreview: false,
     showBounds: false,
+    debugOverlay: false,
     previewPalette: null,
     previewUnits: 'metric',
+    previewOptions: {},
     welcomeOpen: true,
     imageEditorFor: null,
     editingText: null,
@@ -265,6 +273,8 @@ export const useUiStore = create<UiState>((set, get) => {
       }),
     setPreviewPalette: (previewPalette) => set({ previewPalette }),
     setPreviewUnits: (previewUnits) => set({ previewUnits }),
+    setPreviewOption: (option, value) =>
+      set((st) => ({ previewOptions: { ...st.previewOptions, [option]: value } })),
     setWelcomeOpen: (welcomeOpen) => set({ welcomeOpen }),
     setImageEditorFor: (imageEditorFor) => set({ imageEditorFor }),
     setEditingText: (editingText) => set({ editingText }),

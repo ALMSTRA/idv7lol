@@ -2,6 +2,7 @@ import {
   UNIT_GROUPS,
   convertThemeUnits,
   getDisplayProfile,
+  parseTheme,
   type Theme,
   type UnitChoice,
 } from '@idv7lol/theme-schema';
@@ -21,6 +22,7 @@ import { SHADERS } from './glsl.js';
 import { codeOf } from './font/glyphs.js';
 import { themePreview, type PreviewPicture } from './preview.js';
 import { validateTheme } from './validate.js';
+import { compileOptions } from './options.js';
 import type { BundleFile, CompileResult, CompiledPiece, CompiledTheme, Finding } from './types.js';
 
 export const COMPILER_VERSION = '0.1.0';
@@ -254,6 +256,14 @@ export function compileTheme(doc: unknown, opts: CompileOptions = {}): CompileRe
     }
   }
   if (Object.keys(units).length) compiled.units = units;
+
+  // Options inside the theme: what each value other than the default swaps in.
+  const raw = parseTheme(doc);
+  if (raw.ok && raw.theme.options.length) {
+    const opts = compileOptions(raw.theme, build, codeP);
+    compiled.options = opts.options;
+    compiled.signals = [...new Set([...compiled.signals, ...opts.signals])].sort();
+  }
 
   // The sketch again, now with the pictures as their components show them.
   if (Object.keys(pictures).length) {
