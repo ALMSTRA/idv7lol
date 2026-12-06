@@ -4,9 +4,10 @@
  * screen, and the four text pages (Status, Signals, Renderer, About) that are the whole of the
  * classic one. Drawing only: main.js owns the state, the buttons and the loop.
  *
- * Everything goes through the kit's canvas (rects, arcs, lines, text). There are no pictures:
- * where the Store's renderer draws the page it takes none, so a theme shows as its sketch, the
- * flat shapes the theme compiler leaves in `theme.preview` (theme-compiler preview.ts).
+ * Everything goes through the kit's canvas (rects, arcs, lines, text). There are no pixel images:
+ * where the Store's renderer draws the page it takes none. A bundled theme shows as its picture,
+ * drawn as boxes of one colour (thumbs.js); any other theme as its sketch, the flat shapes the
+ * theme compiler leaves in `theme.preview` (theme-compiler preview.ts).
  *
  * The caller may format application UI labels before drawing. Theme sketches and raw diagnostic
  * values use the original ASCII-compatible rendering path.
@@ -14,6 +15,7 @@
  * Node 8: CommonJS, ES2017, builtins only.
  */
 const { parseColor } = require('./engine');
+const thumbs = require('./thumbs');
 
 const W = 1600;
 const H = 520;
@@ -140,10 +142,30 @@ function paletteOf(theme, pid) {
 }
 
 /**
- * The sketch of `theme` in palette `pid`, w wide (16:6) with its top-left at x, y. Returns its
- * height. A theme without a sketch (an older USB package) shows its name on its background.
+ * The picture of a theme (`pic`: thumbs.js boxesOf, in its default palette), w wide with its
+ * top-left at x, y. With `layer` (the kit's gauges.layer) the boxes are recorded once as a layer
+ * the renderer keeps, and only placed after that. Returns its height.
  */
-function drawPreview(cv, theme, pid, x, y, w) {
+function drawPicture(cv, pic, x, y, w, layer) {
+  const h = Math.round((pic.h * w) / pic.w);
+  if (layer && cv.blit) {
+    const key = 'idv7lol-picture|' + (pic.key || pic.boxes.length) + '|' + w;
+    cv.blit(
+      layer(key, w, h, (c) => thumbs.draw(c, pic, 0, 0, w)),
+      x,
+      y,
+    );
+  } else thumbs.draw(cv, pic, x, y, w);
+  return h;
+}
+
+/**
+ * The picture (`pic`, see drawPicture) or else the sketch of `theme` in palette `pid`, w wide
+ * (16:6) with its top-left at x, y. Returns its height. A theme without either (an older USB
+ * package) shows its name on its background.
+ */
+function drawPreview(cv, theme, pid, x, y, w, pic, layer) {
+  if (pic) return drawPicture(cv, pic, x, y, w, layer);
   const k = w / 1920;
   const h = Math.round(720 * k);
   const pal = paletteOf(theme, pid);
@@ -247,15 +269,62 @@ function drawPreview(cv, theme, pid, x, y, w) {
 }
 
 /**
- * What the cluster is doing, in one word and one line. `s`: { showing, connected, failed, shown,
- * hold, demo, live, theme, palette }.
+ * What the cluster is doing, in one word and one line that says why nothing is drawn when
+ * nothing is. `s`: { showing, connected, failed, shown, hold, demo, live, theme, palette,
+ * stopAll, factory (the drive mode's name when BMW original is chosen for it), trying (the name
+ * of the theme on trial), tryLeft (s), loadError (a theme that could not be loaded, and why),
+ * waiting ({ mode, inS }: a drive mode about to count) }.
  */
 function stateOf(s) {
-  if (!s.showing)
+  if (s.stopAll)
+    return {
+      tone: 'off',
+      label: 'Stopped by Stop all',
+      detail: 'Stop all is on in the settings: the factory cluster shows until it ends.',
+    };
+  const on = stateNow(s);
+  if (s.trying && on.tone === 'on')
+    return {
+      tone: 'on',
+      label: 'Trying ' + ascii(s.trying) + ' (' + s.tryLeft + ' s)',
+      detail: 'Then the cluster goes back to how it was. Press Try 10 s again to end it now.',
+    };
+  if (s.trying)
+    return {
+      tone: on.tone,
+      label: on.label,
+      detail: 'Trying ' + ascii(s.trying) + ': ' + on.detail,
+    };
+  if (on.tone === 'on' && s.loadError)
+    return { tone: 'bad', label: 'Theme failed to load', detail: ascii(s.loadError) };
+  if (on.tone === 'on' && s.waiting)
+    return {
+      tone: 'on',
+      label: on.label,
+      detail:
+        on.detail + '  ·  ' + ascii(s.waiting.mode) + ' mode counts in ' + s.waiting.inS + ' s',
+    };
+  return on;
+}
+
+function stateNow(s) {
+  if (!s.showing && !s.trying)
     return {
       tone: 'off',
       label: 'Off',
-      detail: 'The factory cluster shows. Press Show to put the layout up.',
+      detail:
+        'Show on the cluster is off: the factory cluster shows. Press Show to put the layout up.',
+    };
+  if (s.factory && !s.trying)
+    return {
+      tone: 'off',
+      label: 'BMW original',
+      detail:
+        'BMW original is chosen for ' +
+        ascii(s.factory) +
+        ' mode: the factory cluster shows. Settings > Theme in ' +
+        ascii(s.factory) +
+        ' mode.',
     };
   if (!s.connected)
     return {
@@ -274,14 +343,23 @@ function stateOf(s) {
       return {
         tone: 'wait',
         label: 'Waiting for the car',
-        detail: 'The layout goes up once the car is switched on.',
+        detail:
+          s.hold === 'drop'
+            ? 'The car is switched off: the layout goes up once it is on.'
+            : 'The car is switching on: the layout goes up once it is ready.',
+      };
+    if (s.live)
+      return {
+        tone: 'wait',
+        label: 'Starting',
+        detail: 'Car data is live: the layout goes up in a moment.',
       };
     return {
       tone: 'wait',
       label: 'Waiting for car data',
       detail: s.demo
         ? 'Demo data is on: it never goes to the cluster by itself.'
-        : 'No live signals yet.',
+        : 'No live signals from the car yet, so nothing is drawn.',
     };
   }
   return {
@@ -346,11 +424,20 @@ function themeAt(x, y) {
   return inside(THEMES.prev) ? -1 : inside(THEMES.next) ? 1 : 0;
 }
 
+/** The Themes tab's "Try 10 s" button, under the next theme's sketch. */
+const TRY = { x: W - 40 - 300, y: 336, w: 300, h: 50 };
+
+/** Whether a point of the Themes tab is on its Try button. */
+function tryAt(x, y) {
+  return x >= TRY.x && x < TRY.x + TRY.w && y >= TRY.y && y < TRY.y + TRY.h;
+}
+
 /**
- * The Themes tab. `m`: { themes: [prev, current, next] as { theme, palette } (prev and next may
- * be null), state (stateOf), layers, paletteName, note, count, at, dx (the sketches follow a
- * finger this far, page px), go(d) (the neighbour's sketch is a place to press: the theme before
- * or after) }.
+ * The Themes tab. `m`: { themes: [prev, current, next] as { theme, palette, pic } (prev and next
+ * may be null; pic: the theme's picture, see drawPreview), layer (the kit's gauges.layer),
+ * state (stateOf), layers, paletteName, note, count, at, dx (the sketches follow a finger this
+ * far, page px), go(d) (the neighbour's sketch is a place to press: the theme before or after),
+ * tryLabel, tryOk (the Try button can be pressed), tryNote, tryIt() }.
  */
 function themesPage(cv, t, m) {
   const drawLabel = labels(m.format);
@@ -372,7 +459,7 @@ function themesPage(cv, t, m) {
     if (!it) return;
     const x = side[1] + dx;
     const coming = (dx > 0 && side[2] < 0) || (dx < 0 && side[2] > 0);
-    drawPreview(cv, it.theme, it.palette, x, sy, sw);
+    drawPreview(cv, it.theme, it.palette, x, sy, sw, it.pic, m.layer);
     cv.fillRect(x, sy, sw, sh, withAlpha(t.bg, coming ? 0.4 * (1 - pull) : 0.4));
     cv.strokeRoundRect(
       x,
@@ -395,7 +482,7 @@ function themesPage(cv, t, m) {
         4,
       );
   });
-  const ch = drawPreview(cv, cur.theme, cur.palette, cx, cy, cw);
+  const ch = drawPreview(cv, cur.theme, cur.palette, cx, cy, cw, cur.pic, m.layer);
   const on = m.state.tone === 'on';
   cv.strokeRoundRect(cx - 3, cy - 3, cw + 6, ch + 6, 6, on ? 3 : 1.5, on ? ACCENT : t.panelEdge);
   pill(cv, t, cx + 14, cy + 12, m.state.label, m.state.tone, m.format);
@@ -413,6 +500,28 @@ function themesPage(cv, t, m) {
     cv.circle(sx + subW + 26 + i * 28, cy + ch + 78, 9, kitColour(pal[tok], '#808080'));
   });
   drawLabel(cv, m.note || m.state.detail, W / 2, BOTTOM - 8, 16, t.dim, { align: 'center' });
+  if (m.tryLabel) {
+    const ok = !!m.tryOk;
+    cv.roundRect(
+      TRY.x,
+      TRY.y,
+      TRY.w,
+      TRY.h,
+      25,
+      ok ? withAlpha(ACCENT, 0.2) : withAlpha(t.bg, 0.6),
+    );
+    cv.strokeRoundRect(TRY.x, TRY.y, TRY.w, TRY.h, 25, 1.5, ok ? ACCENT : t.panelEdge);
+    drawLabel(cv, m.tryLabel, TRY.x + TRY.w / 2, TRY.y + 32, 20, ok ? t.text : t.dim, {
+      align: 'center',
+      font: 'bold',
+    });
+    if (m.tryNote)
+      drawLabel(cv, m.tryNote, TRY.x + TRY.w / 2, TRY.y + TRY.h + 24, 15, t.dim, {
+        align: 'center',
+      });
+    if (m.tryIt && cv.target && !dx)
+      cv.target(TRY.x, TRY.y, TRY.w, TRY.h, m.tryIt, 'theme-try', 25);
+  }
 }
 
 /** Where the Store tab draws: the theme on offer on the left, the phone's code on the right. */
@@ -507,7 +616,16 @@ function dataPage(cv, t, m) {
   const y0 = TOP + 12;
   // what is on the cluster
   card(cv, t, 40, y0, 480, BOTTOM - y0 - 12);
-  const ph = drawPreview(cv, m.theme.theme, m.theme.palette, 60, y0 + 20, 440);
+  const ph = drawPreview(
+    cv,
+    m.theme.theme,
+    m.theme.palette,
+    60,
+    y0 + 20,
+    440,
+    m.theme.pic,
+    m.layer,
+  );
   label(cv, m.theme.theme.name, 60, y0 + ph + 62, 30, t.text, { font: 'bold' });
   pill(cv, t, 60, y0 + ph + 78, m.state.label, m.state.tone, m.format);
   drawLabel(cv, 'DRIVE MODE', 60, y0 + ph + 150, 15, t.dim, { font: 'bold', spacing: 1.5 });
@@ -588,20 +706,24 @@ function statusPage(cv, t, m) {
     ['Fuel', m.fuel || '-'],
     ['Providers', m.providers || '-'],
     ['USB themes', m.usb],
-    [
-      'Safety',
-      'Experimental software. Factory warnings stay on top. Deactivate here or uninstall from the MGU Store to restore everything.',
-    ],
   ];
+  if (m.recording) lines.push(['Recording', m.recording]);
+  lines.push([
+    'Safety',
+    'Experimental software. Factory warnings stay on top. Deactivate here or uninstall from the MGU Store to restore everything.',
+  ]);
+  // 9 or 10 rows: far enough apart that the last stays clear of the footer at y 500
+  const gap = lines.length > 9 ? 36 : 40;
   lines.forEach((l, i) => {
-    // 9 rows: 40 px apart so the last stays clear of the footer at y 500
-    drawLabel(cv, l[0], 48, 140 + i * 40, 20, t.dim, { font: 'bold' });
+    drawLabel(cv, l[0], 48, 140 + i * gap, 20, t.dim, { font: 'bold' });
     drawLabel(
       cv,
       l[1],
       300,
-      140 + i * 40,
-      l[0] === 'Safety' || l[0] === 'USB themes' || l[0] === 'Providers' ? 16 : 19,
+      140 + i * gap,
+      l[0] === 'Safety' || l[0] === 'USB themes' || l[0] === 'Providers' || l[0] === 'Recording'
+        ? 16
+        : 19,
       i === 0 && m.state.tone !== 'off' ? toneColour(t, m.state.tone) : t.text,
     );
   });
@@ -677,6 +799,8 @@ module.exports = {
   BOTTOM,
   THEMES,
   themeAt,
+  TRY,
+  tryAt,
   MODERN_TABS,
   TEXT_TABS_FROM,
   CLASSIC_PAGES,
@@ -686,6 +810,7 @@ module.exports = {
   isNum,
   kitColour,
   drawPreview,
+  drawPicture,
   stateOf,
   themesPage,
   storePage,

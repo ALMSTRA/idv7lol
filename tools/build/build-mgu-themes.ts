@@ -6,8 +6,9 @@
  * The app kit ships only top-level files, so each theme becomes
  * apps/idv7lol/theme_<id>.js (a CommonJS module with the compiled theme) and
  * each font family apps/idv7lol/font_<family>.wad (R8 atlas) plus
- * font_<family>.js (metrics). themes_index.js lists them and app.json's
- * "clusterTheme" and "palette" settings are refreshed from the result.
+ * font_<family>.js (metrics), and a small picture of it for the app's theme picker
+ * thumb_<id>.wad (theme-compiler thumbnail.ts). themes_index.js lists them and app.json's
+ * "clusterTheme", "modeTheme…" and "palette" settings are refreshed from the result.
  */
 import {
   readFileSync,
@@ -17,9 +18,11 @@ import {
   unlinkSync,
   statSync,
 } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import * as prettier from 'prettier';
-import { compileThemeFile } from '../../packages/theme-compiler/src/node.js';
+import { parseThemeJson } from '../../packages/theme-schema/src/index.js';
+import { compileThemeFile, imagesFor } from '../../packages/theme-compiler/src/node.js';
+import { encodeThumbnail, renderThumbnail } from '../../packages/theme-compiler/src/thumbnail.js';
 import type { CompiledTheme } from '../../packages/theme-compiler/src/types.js';
 import { SHADERS } from '../../packages/theme-compiler/src/glsl.js';
 
@@ -71,7 +74,35 @@ if (THEME_DIRS.length !== BUNDLED.length) process.exitCode = 1;
 /** What this build writes, so that what an earlier one left of a theme no longer carried goes. */
 const written = new Set<string>();
 
-const index: Array<{ id: string; name: string; module: string; palettes: string[] }> = [];
+const index: Array<{
+  id: string;
+  name: string;
+  module: string;
+  palettes: string[];
+  thumb?: string;
+}> = [];
+let thumbBytes = 0;
+
+/**
+ * The theme's picture for the car app's theme picker (theme-compiler thumbnail.ts), written as
+ * thumb_<slug>.wad. Returns the file's name, or undefined (the app shows the sketch then).
+ */
+function writeThumbnail(file: string, slug: string): string | undefined {
+  try {
+    const parsed = parseThemeJson(readFileSync(file, 'utf8'));
+    if (!parsed.ok) return undefined;
+    const pic = renderThumbnail(parsed.theme, imagesFor(parsed.theme, dirname(resolve(file))));
+    const data = encodeThumbnail(pic.width, pic.height, pic.rgba);
+    const name = `thumb_${slug}.wad`;
+    writeFileSync(join(APP, name), data);
+    written.add(name);
+    thumbBytes += data.length;
+    return name;
+  } catch (e) {
+    console.error(`WARN ${file}: no picture for the theme picker (${String(e)}), the sketch shows`);
+    return undefined;
+  }
+}
 const fonts = new Set<string>();
 let failed = false;
 
@@ -121,7 +152,14 @@ for (const dir of THEME_DIRS) {
       written.add(imagesByPath.get(f.path)!);
     }
   }
-  index.push({ id: c.id, name: c.name, module, palettes: Object.keys(c.palettes) });
+  const thumb = writeThumbnail(file, slug);
+  index.push({
+    id: c.id,
+    name: c.name,
+    module,
+    palettes: Object.keys(c.palettes),
+    ...(thumb ? { thumb } : {}),
+  });
   console.log(
     `OK   ${file} → ${APP}/${module}.js (${c.layers} layers, ${result.report.warnings.length} warnings)`,
   );
@@ -166,6 +204,14 @@ if (existsSync(appJsonPath)) {
       ? DEFAULT_THEME
       : (index[0]?.id ?? '');
   }
+  // A theme per drive mode (apps/idv7lol/drive_themes.js): the Theme setting's, the factory
+  // cluster, or one of the bundled themes.
+  for (const s of app.settings.filter((x) => /^modeTheme[A-Z]/.test(x.key)))
+    s.options = [
+      ['theme', 'Same as Theme'],
+      ['factory', 'BMW original (factory cluster)'],
+      ...index.map((t) => [t.id, t.name]),
+    ];
   const paletteSetting = app.settings.find((s) => s.key === 'palette');
   if (paletteSetting) {
     const ids = [...new Set(index.flatMap((t) => t.palettes))];
@@ -185,6 +231,7 @@ if (!failed) {
   }
   const mb = (n: number) => (n / 1048576).toFixed(1);
   console.log(`${APP}: ${mb(bytes)} MiB unpacked, budget ${mb(DISK_BUDGET)} MiB`);
+  console.log(`theme pictures: ${(thumbBytes / 1024).toFixed(1)} KiB`);
   if (bytes > DISK_BUDGET) {
     console.error(`FAIL ${APP} takes ${mb(bytes)} MiB, over the budget: carry fewer themes`);
     failed = true;

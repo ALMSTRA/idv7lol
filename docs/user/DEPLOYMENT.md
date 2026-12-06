@@ -145,17 +145,19 @@ This is about installing the Store, not idv7lol: idv7lol itself doesn't flash or
    the new code), then installs idv7lol: on **Releases** the ready package, on **Branch** after
    building it from source on the unit (Python + Node, about a minute).
 3. Restart the head unit if the Store asks.
-4. Open the **idv7lol** app from the apps menu. Its tabs are **Themes** (a sketch of the theme on
-   show, with the one before and after), **Data** (speed, revs, gear, fuel, temperatures) and four
+4. Open the **idv7lol** app from the apps menu. Its tabs are **Themes** (a picture of the theme
+   chosen, with the one before and after, and **Try 10 s** while parked), **Data** (speed, revs, gear, fuel, temperatures) and four
    diagnostics pages: **Status**, **Signals**, **Renderer** and **About**. Tap a tab where the
    Store's renderer draws the page, or press **Page**. _Settings > App screen > Classic_ brings
    back the four text pages alone.
 5. Nothing is drawn on the cluster until you press **Show** (or set _Show on the cluster: On_ in
    the app's Settings). The layout appears only while car data is live. The page says which it
-   is: Off, Waiting for the car, Waiting for car data, Renderer not connected, Layout failed or On
-   the cluster.
+   is, and why nothing is drawn: Off, Stopped by Stop all, BMW original (chosen for the drive
+   mode), Waiting for the car, Waiting for car data, Renderer not connected, Layout failed, Theme
+   failed to load or On the cluster.
 6. Choose the theme and palette with **Theme** / **Palette** or in **Settings**. _Start-up
-   sweep_, _Clock offset from UTC_ and _Demo data_ are there too.
+   sweep_, _Clock offset from UTC_ and _Demo data_ are there too, and a theme (or BMW original)
+   for each drive mode.
 
 ## Checking that it worked
 

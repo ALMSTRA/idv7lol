@@ -27,10 +27,15 @@ const index = require('./themes_index');
 const SHADERS = require('./shaders');
 const { ThemeLibrary, UsbWatcher, PREFIX } = require('./usb_themes');
 const { unitGroups, applyUnits } = require('./units');
+const themeOptions = require('./options');
 const { Store } = require('./store');
 const net = require('./net');
 const STORE_KEYS = require('./store_keys');
 const qr = require('./kit/qr');
+const thumbs = require('./thumbs');
+const driveThemes = require('./drive_themes');
+const checkControl = require('./check_control');
+const { DriveRecorder } = require('./drive_recorder');
 
 const G = require('./kit/gauges');
 const { getLanguage, t: translate } = require('./kit/i18n');
@@ -92,7 +97,12 @@ mgu.run({
         Date.now(),
         Number(settings.get('utcOffset')) || 0,
       );
-    const vehicle = startVehicle(ctx, { redline: 7000 });
+    // BMW's Check Control pop-ups: their area is kept free while one shows (check_control.js)
+    const ccWindow = new checkControl.CheckControlWindow();
+    const vehicle = startVehicle(ctx, {
+      redline: 7000,
+      onCheckControl: (v) => ccWindow.feed(v, Date.now()),
+    });
 
     const library = new ThemeLibrary({ dataDir: ctx.dataDir || process.cwd(), log });
     const themeKeys = () => index.themes.map((t) => t.id).concat(library.list().map((t) => t.key));
@@ -119,6 +129,14 @@ mgu.run({
       log.warn('theme ' + settings.get(THEME) + ' failed, using the first bundled one: ' + e);
       current = loadTheme(index.themes[0].id);
     }
+    // A theme per drive mode and "Try 10 s" (drive_themes.js): followChoice() below loads what
+    // they say into `current`; with BMW original for the mode the layout stays off.
+    const modeFilter = new driveThemes.ModeFilter();
+    const preview = new driveThemes.Preview();
+    let choice = { key: current.key, mode: null, factory: false, from: 'theme' };
+    let loadError = ''; // why the theme wanted could not be loaded, for the page
+    let failedKey = null; // that theme: not tried again until a setting changes
+    let tryNote = ''; // why "Try 10 s" did nothing, or ended early
     let usbNote = '';
     // '' or why a theme from a stick could not be saved here (Status page)
     let storage = library.storage();
@@ -152,8 +170,16 @@ mgu.run({
       return kept[0] ? { speed: kept[0], consumption: kept[1] || null } : null;
     };
     const groups = () => unitGroups(settings.get('units') || 'auto', carUnits());
-    /** The theme on show in the driver's units (the theme's own pieces where it has no others). */
-    const themeShown = () => applyUnits(current.theme, groups());
+    /**
+     * The theme on show in the driver's units (the theme's own pieces where it has no others),
+     * with the options the driver chose inside it (options.js).
+     */
+    const themeShown = () =>
+      themeOptions.applyOptions(
+        applyUnits(current.theme, groups()),
+        themeOptions.choicesFor(settings, current.key, current.theme),
+        groups(),
+      );
 
     const client = new ClusterRender(APP_ID);
     const engine = new ClusterEngine({
@@ -163,7 +189,9 @@ mgu.run({
       theme: themeShown(),
       fonts: current.fonts,
       paletteId,
-      enabled: () => showing() && !stopAll,
+      // on with Show unless BMW original is chosen for the drive mode; a theme on trial always
+      enabled: () =>
+        !stopAll && (preview.active(Date.now()) !== null || (showing() && !choice.factory)),
       live: vehicle.live,
       signals: vehicle.store,
       loadImage: (img) => fs.readFileSync(path.join(current.imageDir, img.file)),
@@ -190,6 +218,144 @@ mgu.run({
     );
     client.connect();
     engine.start();
+    setupThemeOptions();
+    /**
+     * "Theme options" at the bottom of Settings, where the kit draws its own rows: the options of
+     * the theme on show (options.js). A change draws the layout again once, as units do.
+     */
+    function setupThemeOptions() {
+      if (!ctx.settingsRow) return;
+      const sheet = require('./kit/sheet');
+      const optionSettings = themeOptions.sheetSettings({
+        settings,
+        current: () => current,
+        changed: () => {
+          log.info(
+            'theme options: ' +
+              JSON.stringify(themeOptions.choicesFor(settings, current.key, current.theme)),
+          );
+          engine.setTheme(themeShown(), current.fonts);
+          redraw();
+        },
+      });
+      ctx.settingsRow({
+        label: 'Theme options',
+        value: () =>
+          themeOptions.summary(
+            current.theme,
+            themeOptions.choicesFor(settings, current.key, current.theme),
+          ),
+        open: () =>
+          themeOptions.optionsOf(current.theme).length
+            ? sheet.listSheet(optionSettings, 'Theme options')
+            : null,
+      });
+    }
+    /**
+     * A theme key the app has (bundled or from USB). Asked several times a second, so the USB
+     * themes' list (read from disk) is taken again at most every 5 s.
+     */
+    let usbKeys = null;
+    let usbKeysAt = 0;
+    const knownKey = (k) => {
+      if (typeof k !== 'string') return false;
+      if (index.themes.some((t) => t.id === k)) return true;
+      if (k.indexOf(PREFIX) !== 0) return false;
+      const now = Date.now();
+      if (!usbKeys || now - usbKeysAt > 5000 || now < usbKeysAt) {
+        usbKeys = library.list().map((t) => t.key);
+        usbKeysAt = now;
+      }
+      return usbKeys.indexOf(k) >= 0;
+    };
+    /** The Theme setting's theme: the one the Themes tab shows and steps from. */
+    const pickedKey = () => (knownKey(settings.get(THEME)) ? settings.get(THEME) : current.key);
+    /**
+     * The theme the cluster should have now: the one on trial, else the drive mode's (after its
+     * hysteresis), else the Theme setting's. Loaded into `current` when it differs; a theme that
+     * fails to load leaves the last one and says so on the page.
+     */
+    function followChoice() {
+      const now = Date.now();
+      const m = vehicle.store.get('drive.mode');
+      const mode = modeFilter.update(m && m.valid ? m.value : null, now);
+      choice = driveThemes.choose(settings, mode, pickedKey(), knownKey);
+      const trying = preview.active(now);
+      const want = trying !== null ? trying : choice.key;
+      if (want === null || want === current.key) {
+        if (want === current.key) loadError = '';
+        return;
+      }
+      if (want === failedKey) return;
+      try {
+        const next = loadTheme(want, library);
+        if (next.key !== want) throw new Error('not in the app');
+        current = next;
+        loadError = '';
+        engine.setTheme(themeShown(), current.fonts);
+        log.info(
+          'theme: ' +
+            current.theme.id +
+            (trying !== null
+              ? ' (on trial)'
+              : choice.from === 'mode'
+                ? ' (' + driveThemes.modeName(mode) + ' mode)'
+                : ''),
+        );
+      } catch (e) {
+        failedKey = want;
+        loadError =
+          want + ' could not be loaded (' + e.message + '); ' + current.theme.name + ' shows.';
+        log.warn('theme load failed: ' + want + ': ' + e);
+      }
+    }
+    /** "Try 10 s": the Themes tab's theme on the cluster for 10 s, only while parked. */
+    function tryTheme() {
+      const now = Date.now();
+      if (preview.active(now) !== null) {
+        preview.stop();
+        tryNote = '';
+      } else if (!driveThemes.parkedOf(vehicle.store)) {
+        tryNote = 'Try works only while parked: in P or with the parking brake on.';
+      } else {
+        preview.start(pickedKey(), now);
+        tryNote = '';
+        log.info('trying ' + pickedKey() + ' for 10 s');
+      }
+      followChoice();
+      return show();
+    }
+    // The cut-out over the Check Control pop-ups' area (cluster-render 0.8.15 or newer).
+    let cutOpen = false;
+    const followCheckControl = () => {
+      const want = settings.get('checkControl') !== 'off' && ccWindow.tick(Date.now());
+      if (want === cutOpen) return;
+      cutOpen = want;
+      client.cutout('panel', want ? checkControl.WINDOW : null, checkControl.CUTOUT_ID);
+      log.info(
+        'check control window ' +
+          (want ? 'open (' + ccWindow.why + ')' : 'closed') +
+          (client.cuts ? '' : '; this cluster-render takes no cut-outs'),
+      );
+    };
+    followChoice();
+    setInterval(() => {
+      // a car that stops being parked ends a trial at once
+      if (preview.active(Date.now()) !== null && !driveThemes.parkedOf(vehicle.store)) {
+        preview.stop();
+        tryNote = 'The trial ended: the car is no longer parked.';
+      }
+      followChoice();
+      followCheckControl();
+    }, 250);
+
+    // "Record drives": the signals to a recording the Studio replays (drive_recorder.js)
+    const recorder = new DriveRecorder({ dataDir: ctx.dataDir || process.cwd(), log });
+    const recordOn = () =>
+      settings.get('recordDrive') === 'on' && vehicle.live() && !vehicle.car.data().demo;
+    setInterval(() => recorder.tick(vehicle.store, Date.now(), recordOn()), 100);
+    setInterval(() => recorder.copyToSticks(), 30000);
+
     let unitsShown = groups().join(',');
     /** Draw the layout again when the units changed, and only then: a rebuild flashes the cluster. */
     const followUnits = () => {
@@ -236,23 +402,48 @@ mgu.run({
       }
       return sketches[key];
     };
-    const forgetUsbSketches = () =>
+    // The bundled themes' pictures (thumbs.js); a theme without one shows its sketch.
+    const pictures = thumbs.library(__dirname, log);
+    const pictureOf = (key) => {
+      const entry = index.themes.find((t) => t.id === key);
+      return entry && entry.thumb ? pictures.get(entry.thumb) : null;
+    };
+    const forgetUsbSketches = () => {
+      usbKeys = null; // the USB themes changed: knownKey reads them again
       Object.keys(sketches).forEach((k) => {
         if (k.indexOf(PREFIX) === 0) delete sketches[k];
       });
+    };
 
     const stateNow = () => {
       const st = engine.status();
       const vs = vehicle.status();
+      const now = Date.now();
+      const trying = preview.active(now);
+      const waiting = modeFilter.waiting(now);
+      const after = waiting
+        ? driveThemes.choose(settings, waiting.mode, pickedKey(), knownKey)
+        : null;
       return page.stateOf({
         showing: showing(),
         connected: st.connected,
         failed: st.failed,
         shown: st.shown,
         hold: vehicle.hold(),
+        live: vehicle.live(),
         demo: vs.demo,
         theme: current.theme.name,
         palette: st.palette,
+        stopAll,
+        factory: choice.factory ? driveThemes.modeName(choice.mode) : null,
+        trying: trying !== null ? current.theme.name : null,
+        tryLeft: preview.left(now),
+        loadError,
+        // a mode about to count that changes what the cluster shows
+        waiting:
+          after && (after.key !== choice.key || after.factory !== choice.factory)
+            ? { mode: driveThemes.modeName(waiting.mode), inS: Math.ceil(waiting.inMs / 1000) }
+            : null,
       });
     };
     const text = (id) => {
@@ -419,16 +610,11 @@ mgu.run({
     const last = { theme: settings.get(THEME), bottomStrip: settings.get('bottomStrip') };
     settings.onChange((k) => {
       redraw();
-      if (k === THEME) {
-        if (settings.get(THEME) === last.theme) return;
+      if (k === THEME || String(k).indexOf('modeTheme') === 0) {
+        // the theme follows the Theme setting, or the drive mode's (followChoice)
+        failedKey = null;
         last.theme = settings.get(THEME);
-        try {
-          current = loadTheme(settings.get(THEME), library);
-          engine.setTheme(themeShown(), current.fonts);
-          log.info('theme: ' + current.theme.id);
-        } catch (e) {
-          log.warn('theme load failed: ' + e);
-        }
+        followChoice();
       }
       if (k === 'bottomStrip') {
         if (settings.get('bottomStrip') === last.bottomStrip) return;
@@ -456,24 +642,47 @@ mgu.run({
       const pid = paletteId();
       const modern = !classic();
       if (modern && tab === 0) {
+        // the Theme setting's theme, which the cluster shows unless a drive mode chose another
         const keys = themeKeys();
-        const i = Math.max(0, keys.indexOf(current.key));
+        const picked = pickedKey();
+        const i = Math.max(0, keys.indexOf(picked));
         const side = (d) => {
           if (keys.length < 2 || (keys.length === 2 && d < 0)) return null;
-          const th = sketchOf(keys[(i + d + keys.length) % keys.length]);
-          return th ? { theme: th, palette: th.paletteSelection.default } : null;
+          const key = keys[(i + d + keys.length) % keys.length];
+          const th = sketchOf(key);
+          return th
+            ? { theme: th, palette: th.paletteSelection.default, pic: pictureOf(key) }
+            : null;
         };
+        const mid = sketchOf(picked) || current.theme;
+        const midPid = picked === current.key ? pid : mid.paletteSelection.default;
+        const trying = preview.active(Date.now()) !== null;
+        const elsewhere =
+          !trying && picked !== current.key && !choice.factory && choice.from === 'mode'
+            ? 'On the cluster in ' +
+              driveThemes.modeName(choice.mode) +
+              ' mode: ' +
+              current.theme.name +
+              ' (Settings > Theme in ' +
+              driveThemes.modeName(choice.mode) +
+              ' mode).'
+            : '';
         page.themesPage(cv, t, {
           format: formatLabel,
-          themes: [side(-1), { theme: current.theme, palette: pid }, side(1)],
+          themes: [side(-1), { theme: mid, palette: midPid, pic: pictureOf(picked) }, side(1)],
+          layer: G.layer,
           state,
-          layers: current.theme.layers,
-          paletteName: settings.get('palette') === 'auto' ? 'Auto (' + pid + ')' : pid,
-          note: usbNote,
+          layers: mid.layers,
+          paletteName: settings.get('palette') === 'auto' ? 'Auto (' + midPid + ')' : midPid,
+          note: tryNote || usbNote || elsewhere,
           count: keys.length,
           at: i + 1,
           dx: dragX,
           go: stepTheme,
+          tryLabel: trying ? 'End the trial (' + preview.left(Date.now()) + ' s)' : 'Try 10 s',
+          tryOk: trying || driveThemes.parkedOf(signals),
+          tryNote: trying || driveThemes.parkedOf(signals) ? '' : 'Only while parked',
+          tryIt: tryTheme,
         });
       } else if (modern && tab === STORE_TAB) {
         page.storePage(cv, t, storeModel());
@@ -482,7 +691,8 @@ mgu.run({
         const range = signals.number('vehicle.range');
         page.dataPage(cv, t, {
           format: formatLabel,
-          theme: { theme: current.theme, palette: pid },
+          layer: G.layer,
+          theme: { theme: current.theme, palette: pid, pic: pictureOf(current.key) },
           state,
           mode: text('drive.mode'),
           source: vs.demo ? 'Demo' : vehicle.live() ? 'Live' : 'Not live',
@@ -520,7 +730,9 @@ mgu.run({
             '  ·  refused ops: ' +
             st.refused +
             (st.map ? '  ·  map: ' + String(st.map).slice(0, 48) : '') +
-            (st.textLayers ? '  ·  text layers: ' + st.textLayers : ''),
+            (st.textLayers ? '  ·  text layers: ' + st.textLayers : '') +
+            (st.connected ? '  ·  cut-outs: ' + (client.cuts ? 'yes' : 'no') : '') +
+            (cutOpen ? ' (Check Control area free)' : ''),
           carLine:
             (vs.demo ? 'DEMO' : vehicle.live() ? 'live' : 'not live') +
             '  ·  ' +
@@ -537,9 +749,13 @@ mgu.run({
           modeLine:
             (text('drive.mode') || '-') +
             '  ·  shift programme ' +
-            (text('transmission.mode') || '-'),
+            (text('transmission.mode') || '-') +
+            '  ·  layout for it: ' +
+            (choice.factory ? 'BMW original' : current.theme.name),
           fuel: vs.fuel,
           providers: vs.providers,
+          recording:
+            settings.get('recordDrive') === 'on' || recorder.list().length ? recorder.status() : '',
           usb:
             library.list().length +
             ' installed  ·  ' +
@@ -618,6 +834,9 @@ mgu.run({
         ctx.theme().name,
         Math.round(dragX / 4),
         groups().join(','),
+        tryNote,
+        settings.get(THEME),
+        driveThemes.parkedOf(signals),
       ];
       const n = (id, step) => {
         const v = signals.number(id);
@@ -682,8 +901,9 @@ mgu.run({
     function stepTheme(d) {
       const ids = themeKeys();
       if (ids.length < 2) return show();
-      const i = Math.max(0, ids.indexOf(current.key));
+      const i = Math.max(0, ids.indexOf(pickedKey()));
       usbNote = '';
+      tryNote = '';
       settings.set(THEME, ids[(i + d + ids.length) % ids.length]);
       return show();
     }
@@ -718,6 +938,7 @@ mgu.run({
         touchDown = null;
         dragX = 0;
         if (Math.abs(dx) >= page.THEMES.swipe) stepTheme(dx < 0 ? 1 : -1);
+        else if (down.far < 30 && page.tryAt(x, y)) tryTheme();
         else if (down.far < 30 && page.themeAt(x, y)) stepTheme(page.themeAt(x, y));
         else show();
         return true;

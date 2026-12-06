@@ -335,6 +335,12 @@ function startVehicle(ctx, opts) {
         const u = carUnitsOf(v);
         if (u.speed) carUnits = u;
       },
+      // the cluster's list of Check Control messages: a pop-up's number while it shows
+      // (check_control.js; opts.onCheckControl gets it)
+      statusMenuCCMessage: (v) => {
+        seen('statusMenuCCMessage', v);
+        if (opts && opts.onCheckControl) opts.onCheckControl(v);
+      },
     },
     'de.bmw.body.Light': {
       StatusFunctionsIndicators: (v) => {

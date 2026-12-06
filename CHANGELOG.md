@@ -12,6 +12,14 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- **Car app 0.2.35.** A theme (or BMW original) per drive mode, after the mode holds 6 s and at
+  most one change every 20 s; real pictures of the bundled themes in the Themes tab (drawn at
+  build time, 43 KiB in all; the sketch where there is none); Try 10 s while parked; the page says
+  why nothing is drawn; BMW's Check Control pop-up area kept free through a cluster-render cut-out
+  while the cluster lists a new message (KombiIF `statusMenuCCMessage`, as james10424/idrive7-custom
+  found); Record drives writes the simulator's recording format and copies it to a USB stick;
+  the driver picks theme options under Settings > Theme options. Developed and tested locally;
+  not tested in a vehicle.
 - **Theme options and readout slots.** A theme can offer choices inside itself (colours, component
   fields, which reading goes in a panel). The Studio defines and previews them under Palettes >
   Theme options, the compiler swaps each value into the layers the theme already has, and Modern

@@ -2,7 +2,7 @@
   "id": "idv7lol",
   "title": "idv7lol",
   "description": "Your own layout on the whole instrument cluster: themes made with idv7lol Studio, drawn by the cluster itself",
-  "version": "0.2.34",
+  "version": "0.2.35",
   "maxDiskUsage": 52428800,
   "startType": "autostart",
   "mguInternet": true,
@@ -52,10 +52,11 @@
       "VehicleCondition": "s"
     },
     "de.bmw.infotainment.KombiIF": {
-      "_optional": "the fuel level, the fuel range, the odometer and the trip computer",
+      "_optional": "the fuel level, the fuel range, the odometer, the trip computer and the Check Control list (its pop-ups' area kept free)",
       "statusRangeTankStatus": "rs",
       "statusBordcomputerTravelData": "rs",
-      "statusBordcomputerAverage": "rs"
+      "statusBordcomputerAverage": "rs",
+      "statusMenuCCMessage": "rs"
     },
     "de.bmw.body.Light": {
       "_optional": "the turn signals, low and high beam and the rear fog light",
@@ -163,6 +164,162 @@
       ]
     },
     {
+      "key": "modeThemeComfort",
+      "label": "Theme in Comfort mode",
+      "type": "choice",
+      "default": "theme",
+      "options": [
+        ["theme", "Same as Theme"],
+        ["factory", "BMW original (factory cluster)"],
+        ["idv7lol-giallo", "IDV7LOL Giallo"],
+        ["idv7lol-lily-pad", "Lily Pad"],
+        ["idv7lol-map-view", "IDV7LOL Map View"],
+        ["idv7lol-modern", "IDV7LOL Modern"],
+        ["idv7lol-neon-drive", "Neon Drive"],
+        ["idv7lol-night-minimal", "Night Minimal"],
+        ["idv7lol-supercar-track", "Supercar Track"],
+        ["vdo-classic-m", "VDO Classic M"],
+        ["analog-sport", "Analog Sport"],
+        ["classic-m-cluster", "Classic Cluster"],
+        ["ct-aero", "Aero"],
+        ["ct-apex", "Apex II"],
+        ["digital-dash", "Digital Dash"],
+        ["gt3", "GT3"],
+        ["kb-live", "Live Cockpit"],
+        ["kb-neon", "Neon City"]
+      ]
+    },
+    {
+      "key": "modeThemeSport",
+      "label": "Theme in Sport mode",
+      "type": "choice",
+      "default": "theme",
+      "options": [
+        ["theme", "Same as Theme"],
+        ["factory", "BMW original (factory cluster)"],
+        ["idv7lol-giallo", "IDV7LOL Giallo"],
+        ["idv7lol-lily-pad", "Lily Pad"],
+        ["idv7lol-map-view", "IDV7LOL Map View"],
+        ["idv7lol-modern", "IDV7LOL Modern"],
+        ["idv7lol-neon-drive", "Neon Drive"],
+        ["idv7lol-night-minimal", "Night Minimal"],
+        ["idv7lol-supercar-track", "Supercar Track"],
+        ["vdo-classic-m", "VDO Classic M"],
+        ["analog-sport", "Analog Sport"],
+        ["classic-m-cluster", "Classic Cluster"],
+        ["ct-aero", "Aero"],
+        ["ct-apex", "Apex II"],
+        ["digital-dash", "Digital Dash"],
+        ["gt3", "GT3"],
+        ["kb-live", "Live Cockpit"],
+        ["kb-neon", "Neon City"]
+      ]
+    },
+    {
+      "key": "modeThemeSportPlus",
+      "label": "Theme in Sport+ mode",
+      "type": "choice",
+      "default": "theme",
+      "options": [
+        ["theme", "Same as Theme"],
+        ["factory", "BMW original (factory cluster)"],
+        ["idv7lol-giallo", "IDV7LOL Giallo"],
+        ["idv7lol-lily-pad", "Lily Pad"],
+        ["idv7lol-map-view", "IDV7LOL Map View"],
+        ["idv7lol-modern", "IDV7LOL Modern"],
+        ["idv7lol-neon-drive", "Neon Drive"],
+        ["idv7lol-night-minimal", "Night Minimal"],
+        ["idv7lol-supercar-track", "Supercar Track"],
+        ["vdo-classic-m", "VDO Classic M"],
+        ["analog-sport", "Analog Sport"],
+        ["classic-m-cluster", "Classic Cluster"],
+        ["ct-aero", "Aero"],
+        ["ct-apex", "Apex II"],
+        ["digital-dash", "Digital Dash"],
+        ["gt3", "GT3"],
+        ["kb-live", "Live Cockpit"],
+        ["kb-neon", "Neon City"]
+      ]
+    },
+    {
+      "key": "modeThemeEcoPro",
+      "label": "Theme in Eco Pro mode",
+      "type": "choice",
+      "default": "theme",
+      "options": [
+        ["theme", "Same as Theme"],
+        ["factory", "BMW original (factory cluster)"],
+        ["idv7lol-giallo", "IDV7LOL Giallo"],
+        ["idv7lol-lily-pad", "Lily Pad"],
+        ["idv7lol-map-view", "IDV7LOL Map View"],
+        ["idv7lol-modern", "IDV7LOL Modern"],
+        ["idv7lol-neon-drive", "Neon Drive"],
+        ["idv7lol-night-minimal", "Night Minimal"],
+        ["idv7lol-supercar-track", "Supercar Track"],
+        ["vdo-classic-m", "VDO Classic M"],
+        ["analog-sport", "Analog Sport"],
+        ["classic-m-cluster", "Classic Cluster"],
+        ["ct-aero", "Aero"],
+        ["ct-apex", "Apex II"],
+        ["digital-dash", "Digital Dash"],
+        ["gt3", "GT3"],
+        ["kb-live", "Live Cockpit"],
+        ["kb-neon", "Neon City"]
+      ]
+    },
+    {
+      "key": "modeThemeAdaptive",
+      "label": "Theme in Adaptive mode",
+      "type": "choice",
+      "default": "theme",
+      "options": [
+        ["theme", "Same as Theme"],
+        ["factory", "BMW original (factory cluster)"],
+        ["idv7lol-giallo", "IDV7LOL Giallo"],
+        ["idv7lol-lily-pad", "Lily Pad"],
+        ["idv7lol-map-view", "IDV7LOL Map View"],
+        ["idv7lol-modern", "IDV7LOL Modern"],
+        ["idv7lol-neon-drive", "Neon Drive"],
+        ["idv7lol-night-minimal", "Night Minimal"],
+        ["idv7lol-supercar-track", "Supercar Track"],
+        ["vdo-classic-m", "VDO Classic M"],
+        ["analog-sport", "Analog Sport"],
+        ["classic-m-cluster", "Classic Cluster"],
+        ["ct-aero", "Aero"],
+        ["ct-apex", "Apex II"],
+        ["digital-dash", "Digital Dash"],
+        ["gt3", "GT3"],
+        ["kb-live", "Live Cockpit"],
+        ["kb-neon", "Neon City"]
+      ]
+    },
+    {
+      "key": "modeThemeTrack",
+      "label": "Theme in Track mode",
+      "type": "choice",
+      "default": "theme",
+      "options": [
+        ["theme", "Same as Theme"],
+        ["factory", "BMW original (factory cluster)"],
+        ["idv7lol-giallo", "IDV7LOL Giallo"],
+        ["idv7lol-lily-pad", "Lily Pad"],
+        ["idv7lol-map-view", "IDV7LOL Map View"],
+        ["idv7lol-modern", "IDV7LOL Modern"],
+        ["idv7lol-neon-drive", "Neon Drive"],
+        ["idv7lol-night-minimal", "Night Minimal"],
+        ["idv7lol-supercar-track", "Supercar Track"],
+        ["vdo-classic-m", "VDO Classic M"],
+        ["analog-sport", "Analog Sport"],
+        ["classic-m-cluster", "Classic Cluster"],
+        ["ct-aero", "Aero"],
+        ["ct-apex", "Apex II"],
+        ["digital-dash", "Digital Dash"],
+        ["gt3", "GT3"],
+        ["kb-live", "Live Cockpit"],
+        ["kb-neon", "Neon City"]
+      ]
+    },
+    {
       "key": "interface",
       "label": "App screen",
       "type": "choice",
@@ -222,6 +379,26 @@
       "options": [
         ["on", "On"],
         ["off", "Off"]
+      ]
+    },
+    {
+      "key": "checkControl",
+      "label": "Check Control pop-ups",
+      "type": "choice",
+      "default": "on",
+      "options": [
+        ["on", "Keep their area free (cluster-render 0.8.15)"],
+        ["off", "Draw the layout there too"]
+      ]
+    },
+    {
+      "key": "recordDrive",
+      "label": "Record drives",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        ["off", "Off"],
+        ["on", "On (for the Studio; copied to USB idv7lol/recordings)"]
       ]
     },
     {

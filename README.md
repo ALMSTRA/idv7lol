@@ -188,13 +188,20 @@ the warning about the SSH unlock; read it first).
    after; the controller's knob stops on both sketches too. The **Theme** button under the page
    goes to the next one. **Palette** changes its colours where the theme has several.
 3. **Show it.** Press **Show**. The layout appears on the cluster while the car is sending data;
-   the page says where it stands: _Off_, _Waiting for the car_, _Waiting for car data_,
-   _Renderer not connected_, _Layout failed_ or _On the cluster_.
+   the page says where it stands and, when nothing is drawn, why: _Off_, _Stopped by Stop all_,
+   _BMW original_ (chosen for the drive mode), _Waiting for the car_ (switched off or starting),
+   _Waiting for car data_, _Renderer not connected_, _Layout failed_, _Theme failed to load_ or
+   _On the cluster_.
+   **Try 10 s** on the Themes tab, while parked (P or the parking brake on), puts the theme the
+   tab shows on the cluster for 10 seconds, then everything is as before.
 4. **Give the cluster back.** Press **Show** again: the factory cluster is back within a second.
    The car's own warnings and telltales stay on top the whole time.
 5. **Settings** (the button under the page):
    - _Units_: Auto follows the car (mph and miles when the car shows miles), or pick km/h, mph, or
      mph with °F and psi.
+   - _Theme in Comfort / Sport / Sport+ / Eco Pro / Adaptive / Track mode_: the Theme setting's
+     theme, another bundled theme, or _BMW original_ (the factory cluster in that mode). A new
+     mode counts once it has held 6 s, and the layout changes at most once every 20 s.
    - _App screen_: Modern (tabs) or Classic (text pages).
    - _Map in the theme_: a theme with a map window (Map View) shows the map that Waze, Android
      Auto or CarPlay draw on the cluster, through waze-on-cluster. Off keeps the window plain.
@@ -203,6 +210,11 @@ the warning about the SSH unlock; read it first).
      tested in a car yet: turn it off again if a text is missing or out of place.
    - _Bottom strip_: leave it on _The car's own_ unless you know your cluster takes a layout over
      it.
+   - _Check Control pop-ups_: on by default. While BMW's cluster lists a new Check Control
+     message, the layout leaves a window free at the bottom middle (cluster-render 0.8.15 or newer,
+     its cut-outs) so the pop-up shows through. Not tested in a car yet.
+   - _Record drives_: off by default. On, the car's signals go to a recording the Studio replays
+     (see `apps/idv7lol/README.md`), copied to a USB stick's `idv7lol/recordings` folder.
    - _Start-up sweep_, _Time zone_, _Fuel tank size_ and _Demo data_.
    - _QR log_: the log of the app as QR codes to photograph, for a bug report without SSH.
 6. **Your own themes.** Save a theme from the Studio to a USB stick (**To the car**), or download

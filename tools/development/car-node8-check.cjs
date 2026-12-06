@@ -29,6 +29,23 @@ load('fuel.js');
 load('etc2.js');
 load('tz.js');
 load('page.js');
+load('drive_themes.js');
+load('check_control.js');
+load('drive_recorder.js');
+// Every bundled theme's picture for the Themes tab, read and cut into boxes as the car does.
+const thumbs = load('thumbs.js');
+index.themes.forEach((t) => {
+  const pic = t.thumb
+    ? thumbs.boxesOf(thumbs.decode(fs.readFileSync(path.join(APP, t.thumb))))
+    : null;
+  console.log(
+    (pic ? 'ok   ' : 'FAIL ') +
+      t.id +
+      ' picture' +
+      (pic ? ' (' + pic.boxes.length + ' boxes)' : ': none'),
+  );
+  if (!pic) process.exitCode = 1;
+});
 // The kit's runtime goes into the app too (kit/tools/build.py). It needs the head unit's oap-sdk
 // to run, so here it is only compiled, which is enough to catch syntax this Node lacks.
 const vm = require('vm');
@@ -117,6 +134,26 @@ function check(name, theme) {
   });
 }
 
+const themeOptions = load('options.js');
+
+/** Each value of each option inside the theme (options.js), swapped in: as many layers again. */
+function checkOptions(name, theme) {
+  themeOptions.optionsOf(theme).forEach((o) => {
+    o.values.forEach((v) => {
+      if (v.id === o.default) return;
+      const choice = {};
+      choice[o.id] = v.id;
+      const shown = themeOptions.applyOptions(theme, choice, []);
+      if (shown.pieces.length !== theme.pieces.length) {
+        failures++;
+        console.log('FAIL ' + name + ' option ' + o.id + '=' + v.id + ': the layers changed');
+        return;
+      }
+      checkOne(name + ' option ' + o.id + '=' + v.id, shown);
+    });
+  });
+}
+
 function checkOne(name, theme, signals) {
   try {
     const client = new CountingClient();
@@ -149,6 +186,7 @@ console.log('Node ' + process.version + ', car app ' + spec.version);
 index.themes.forEach((t) => {
   const theme = load(t.module + '.js');
   check(t.id, theme);
+  checkOptions(t.id, theme);
   if (!Array.isArray(theme.preview) || !theme.preview.length)
     throw new Error(t.id + ' has no sketch for the app page');
   page.drawPreview(anyCanvas, theme, theme.paletteSelection.default, 0, 0, 820);

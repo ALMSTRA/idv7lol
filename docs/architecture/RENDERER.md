@@ -114,7 +114,10 @@ below needs 0.8.2. What the releases up to 0.6.9 fixed, which is why that was th
   required): uploads paced from the start, DCSM heartbeats on iDrive 7, and **cut-outs**
   (PROTOCOL.md "Cut-outs"): `cutout(target, rect, id)` opens a window through every layer of a
   target, at most 8 a target, so what the display draws below shows there; the hello's `cutout`
-  1 says the service takes them.
+  1 says the service takes them. Car app 0.2.35 opens one over BMW's Check Control pop-up
+  (`check_control.js`, rect 740, 570, 580, 150 from james10424/idrive7-custom) while the
+  cluster's message list (KombiIF `statusMenuCCMessage`) holds a new message. Not tested in a
+  vehicle.
 
 ## Text layers (car app 0.2.25, off by default)
 
