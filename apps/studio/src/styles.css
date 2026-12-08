@@ -536,6 +536,23 @@ input[type='checkbox'] {
 .field .row > button {
   flex: none;
 }
+/* Theme options in the narrow side panel: shrink, then wrap, so no button ends up outside it. */
+.theme-options {
+  grid-template-columns: minmax(0, 1fr);
+}
+.theme-options .row {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.theme-options .row > button,
+.theme-options .row > .badge,
+.theme-options .row > input[type='radio'] {
+  flex: none;
+}
+.theme-options .row > input[type='text'],
+.theme-options .row > select {
+  flex: 1 1 64px;
+}
 .field-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;

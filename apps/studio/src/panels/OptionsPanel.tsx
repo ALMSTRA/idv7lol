@@ -102,7 +102,7 @@ export function OptionsPanel(): JSX.Element {
   return (
     <div className="section">
       <div className="section-title">{t('themeOptions.title')}</div>
-      <div className="section-body">
+      <div className="section-body theme-options">
         <div className="hint" style={{ fontSize: 12, opacity: 0.8, marginBottom: 6 }}>
           {t('themeOptions.hint')}
         </div>
@@ -343,7 +343,7 @@ function OptionEditor({
                       v.set.map((q, i) => (i === pi ? { ...q, component: e.target.value } : q)),
                     )
                   }
-                  style={{ maxWidth: 110 }}
+                  style={{ flex: '1 1 100%' }}
                 >
                   {components.map((id) => (
                     <option key={id} value={id}>
@@ -366,7 +366,7 @@ function OptionEditor({
                       v.set.map((q, i) => (i === pi ? { ...q, set } : q)),
                     );
                   }}
-                  style={{ flex: 1, fontFamily: 'var(--font-mono)' }}
+                  style={{ flex: '1 1 72px', fontFamily: 'var(--font-mono)' }}
                 />
                 <input
                   type="text"
@@ -382,7 +382,7 @@ function OptionEditor({
                       ),
                     )
                   }
-                  style={{ width: 80, fontFamily: 'var(--font-mono)' }}
+                  style={{ flex: '0 1 56px', fontFamily: 'var(--font-mono)' }}
                 />
                 <button
                   className="icon ghost"
