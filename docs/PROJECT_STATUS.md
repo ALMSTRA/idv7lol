@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2026-12-04._ Version: **0.2.1** (experimental; the Store installs from the
+_Last updated: 2026-12-08._ Version: **0.2.1** (experimental; the Store installs from the
 `catalog` release or the `main` branch, see Compatibility).
 
 Status words: **developed** (code exists), **tested locally** (automated tests or PC preview),
@@ -125,6 +125,23 @@ in a vehicle.** To confirm in a car: that `mgu-uplink` lets the app out after an
 the unit accepts the site's certificate (with the clock off too), a download and an install, the
 bar's relabelled buttons, and that the store stops when the car moves.
 
+## Drive modes, theme options and recordings (added 2026-12-05, car app 0.2.35)
+
+A theme or BMW original per drive mode, theme pictures, Try 10 s, the reason nothing is drawn, the
+Check Control cut-out, Record drives, theme options with readout slots, and the predictive needle:
+**developed, tested locally, published; not tested in a vehicle.** To confirm in a car:
+
+- the Store installs 0.2.35 with the new field it reads (`KombiIF` `statusMenuCCMessage`);
+- each drive mode brings its theme, and BMW original gives the factory cluster back;
+- Try 10 s ends by itself, and at once when the car stops being parked;
+- the cut-out uncovers the whole Check Control pop-up and closes after it. Its place (740, 570,
+  580 x 150) comes from another project's photo, not from a measurement of ours;
+- a recorded drive reaches the USB stick and opens in the Studio.
+
+The eighteen community templates of the same date are validated and previewed, not tried on a car.
+bimmer-lab/apps reports 8 layers per connection and 32 in all for cluster-render, where
+`RENDERER.md` has 64 per app. Not checked yet.
+
 ## Pending (ordered)
 
 1. **More vehicle tests.** Install, drawing and turning off are confirmed on one car. Still to
@@ -142,7 +159,8 @@ bar's relabelled buttons, and that the store stops when the car moves.
 5. Car runtime: opacity animations (needs a `u_alpha` in shaders), conditional transform clips,
    image layers upload path, `budget` event handling (lower rates).
 6. Diagnostics: export report from Studio; QR/USB log export on the car (Cluster Layouts style).
-7. Release: v0.2.1 is out, the first without a beta suffix (Vitest 5, car app 0.2.34's text fix in
+7. Release: the Studio's debug overlay, theme options, predictive needle and recorded drives are
+   on `main` and wait for the release after v0.2.1. v0.2.1 is out, the first without a beta suffix (Vitest 5, car app 0.2.34's text fix in
    the Studio's car view, every theme up to Rosso, Viaggio and Navi); the Store's Tags channel can
    offer it. Before it, v0.2.0-beta.7: the Studio's new view in steps beside the classic one, and the
    desktop app updating itself from the releases (compiled; the update itself is untested until a

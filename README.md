@@ -8,7 +8,7 @@ Custom digital cluster layouts for BMW iDrive 7 (MGU) cars, plus an editor for W
 
 ### 🎉 Now in beta: [idv7lol.com](https://www.idv7lol.com)
 
-**Browse** 59 themes with a live preview, **download** any of them for the car (a USB stick, no
+**Browse** more than 80 themes with a live preview, **download** any of them for the car (a USB stick, no
 account needed), **sign in** to **upload** your own layouts and **vote** for the ones you like.
 
 **New: the [web editor](https://www.idv7lol.com/editor/).** idv7lol Studio in the browser, nothing
@@ -70,6 +70,19 @@ cluster with live car data (fuel and range included), and switching it off bring
 cluster back. Its owner reports that everything tried worked well. Other cars and themes loaded
 from a USB stick haven't been confirmed yet. Details in
 [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+
+**New since 0.2.1** (developed and tested locally, not tried on a car yet):
+
+- **Car app 0.2.35:** a theme, or BMW's own cluster, for each drive mode; real pictures of the
+  bundled themes in the picker; **Try 10 s** while parked; a line that says why nothing is drawn;
+  room for BMW's Check Control pop-ups; and recording a drive to replay it in the Studio.
+- **Theme options:** a theme can let the driver pick its colours, its background or which reading
+  goes in a panel. Modern has three to try.
+- **Editor:** a debug overlay, a predictive needle for slow readings, and replay of recorded
+  drives. They are in the [web editor](https://www.idv7lol.com/editor/) and in this repository;
+  the 0.2.1 desktop app doesn't have them, its next release will.
+- **Eighteen more community templates**, among them Vector, Rally, Drag, Retro 80s, E36, M Dials
+  and Performance: [where each comes from](themes/community/README.md#conversions-from-other-mgu-projects).
 
 **New in 0.2.1:** the first release without a beta suffix. The Studio previews a theme in the
 units a driver may pick (mph, miles, °F, psi), themes can hold a map window for the Waze, Android

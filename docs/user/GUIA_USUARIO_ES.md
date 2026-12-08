@@ -69,10 +69,17 @@ Los detalles están en `docs/user/INSTALL_MAC.md`.
 - Las **Paletas** son conjuntos de colores. Tokens obligatorios: `background`, `surface`, `text`,
   `text-muted`, `accent`, `track`, `success`, `warning`, `danger`. Puedes asignar una paleta a
   cada modo de manejo (ECO PRO, COMFORT, SPORT, SPORT+…) y en el auto la paleta cambia sola.
+- **Opciones del tema** (al final de Paletas; después de la 0.2.1): lo que el conductor podrá
+  elegir en los ajustes de la app del auto, como colores, fondo o qué dato va en cada casilla.
+- **Capa de depuración** (botón del insecto en la barra del lienzo; después de la 0.2.1): muestra
+  la caja, el id y las capas de cada componente, y los valores en vivo del que selecciones.
+- **Aguja predictiva** (en el Inspector, para agujas y barras; después de la 0.2.1): entre lecturas
+  lentas la aguja sigue al último ritmo y luego vuelve al dato real. Viene apagada.
 - El **Simulador** (abajo) corre un escenario o el control manual (acelerador, freno, palanca,
   modo de caja, marcha manual, modo de manejo, crucero, temperatura exterior, encendido,
   direccionales). En la tabla de señales, ✎ fuerza un valor y ⚡ hace que la señal falte, para
-  revisar los fallbacks. _Pérdida de comunicación_ congela todo.
+  revisar los fallbacks. _Pérdida de comunicación_ congela todo. **Abrir trayecto grabado**
+  (después de la 0.2.1) reproduce un manejo que grabó la app del auto.
 - La **Validación** corre sola mientras editas. Haz clic en un hallazgo para seleccionar el
   componente.
 - **Animación**: clips con duración, curva, repetición y pistas con fotogramas clave. En el auto,
@@ -136,6 +143,19 @@ Necesitas idv7lol 0.2.0 o más nuevo instalado en el auto.
 
 La app revisa cada tema antes de instalarlo y los paquetes no traen código gráfico propio. Caben
 hasta 20 temas. Esto todavía no se ha probado en un auto.
+
+## Novedades de la app del auto 0.2.35
+
+Todavía no se han probado en un auto.
+
+- **Un tema por modo de manejo.** En Settings eliges qué tema va con cada modo, o _BMW original_
+  para ver el tablero de fábrica. El modo debe durar 6 segundos, y hay al menos 20 entre cambios.
+- **Try 10 s**, en la pestaña Themes: prueba un tema 10 segundos con el auto estacionado.
+- **Theme options**, en Settings: las opciones que trae el tema. Modern tiene tres.
+- **Record drives**, en Settings, apagado de fábrica: graba los datos del auto y los copia a
+  `idv7lol/recordings/` en una USB que tenga la carpeta `idv7lol`.
+- **Check Control pop-ups**: deja libre el lugar de los avisos de BMW mientras se muestran.
+- Si no se dibuja nada, la pantalla de la app dice por qué.
 
 ## Compartir tu tema con la comunidad
 
