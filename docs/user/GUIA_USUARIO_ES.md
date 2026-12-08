@@ -69,17 +69,17 @@ Los detalles están en `docs/user/INSTALL_MAC.md`.
 - Las **Paletas** son conjuntos de colores. Tokens obligatorios: `background`, `surface`, `text`,
   `text-muted`, `accent`, `track`, `success`, `warning`, `danger`. Puedes asignar una paleta a
   cada modo de manejo (ECO PRO, COMFORT, SPORT, SPORT+…) y en el auto la paleta cambia sola.
-- **Opciones del tema** (al final de Paletas; después de la 0.2.1): lo que el conductor podrá
+- **Opciones del tema** (al final de Paletas; desde la 0.2.2): lo que el conductor podrá
   elegir en los ajustes de la app del auto, como colores, fondo o qué dato va en cada casilla.
-- **Capa de depuración** (botón del insecto en la barra del lienzo; después de la 0.2.1): muestra
+- **Capa de depuración** (botón del insecto en la barra del lienzo; desde la 0.2.2): muestra
   la caja, el id y las capas de cada componente, y los valores en vivo del que selecciones.
-- **Aguja predictiva** (en el Inspector, para agujas y barras; después de la 0.2.1): entre lecturas
+- **Aguja predictiva** (en el Inspector, para agujas y barras; desde la 0.2.2): entre lecturas
   lentas la aguja sigue al último ritmo y luego vuelve al dato real. Viene apagada.
 - El **Simulador** (abajo) corre un escenario o el control manual (acelerador, freno, palanca,
   modo de caja, marcha manual, modo de manejo, crucero, temperatura exterior, encendido,
   direccionales). En la tabla de señales, ✎ fuerza un valor y ⚡ hace que la señal falte, para
   revisar los fallbacks. _Pérdida de comunicación_ congela todo. **Abrir trayecto grabado**
-  (después de la 0.2.1) reproduce un manejo que grabó la app del auto.
+  (desde la 0.2.2) reproduce un manejo que grabó la app del auto.
 - La **Validación** corre sola mientras editas. Haz clic en un hallazgo para seleccionar el
   componente.
 - **Animación**: clips con duración, curva, repetición y pistas con fotogramas clave. En el auto,

@@ -64,14 +64,14 @@ far; see the status below.
 > Use it parked or on a closed course, keep the factory warnings visible, and read
 > [SECURITY.md](SECURITY.md) first.
 
-**Status: 0.2.1, experimental.** Tested on one car: on a 2021 X4 M
+**Status: 0.2.2, experimental.** Tested on one car: on a 2021 X4 M
 Competition (iDrive 7) the app installs and updates from the MGU Store, its themes draw on the
 cluster with live car data (fuel and range included), and switching it off brings the factory
 cluster back. Its owner reports that everything tried worked well. Other cars and themes loaded
 from a USB stick haven't been confirmed yet. Details in
 [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
-**New since 0.2.1** (developed and tested locally, not tried on a car yet):
+**New in 0.2.2** (developed and tested locally, not tried on a car yet):
 
 - **Car app 0.2.35:** a theme, or BMW's own cluster, for each drive mode; real pictures of the
   bundled themes in the picker; **Try 10 s** while parked; a line that says why nothing is drawn;
@@ -79,8 +79,7 @@ from a USB stick haven't been confirmed yet. Details in
 - **Theme options:** a theme can let the driver pick its colours, its background or which reading
   goes in a panel. Modern has three to try.
 - **Editor:** a debug overlay, a predictive needle for slow readings, and replay of recorded
-  drives. They are in the [web editor](https://www.idv7lol.com/editor/) and in this repository;
-  the 0.2.1 desktop app doesn't have them, its next release will.
+  drives, in the desktop app and in the [web editor](https://www.idv7lol.com/editor/).
 - **Eighteen more community templates**, among them Vector, Rally, Drag, Retro 80s, E36, M Dials
   and Performance: [where each comes from](themes/community/README.md#conversions-from-other-mgu-projects).
 

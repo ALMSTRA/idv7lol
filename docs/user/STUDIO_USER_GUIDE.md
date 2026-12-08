@@ -109,7 +109,7 @@ needle** adds a circular gauge that is only a needle, sized and turned to match 
 - red, _keep clear_: the slanted glass corners; nothing there is visible.
 - blue, _info_: the stock map window, informational only.
 
-**Debug overlay** (bug button in the canvas toolbar, after 0.2.1) draws every component's box, id
+**Debug overlay** (bug button in the canvas toolbar, since 0.2.2) draws every component's box, id
 and layer cost, the reserved zones, the theme's total layers, and the live values of the selected
 component. It is never part of the theme.
 
@@ -125,7 +125,7 @@ it or put it on the car, so it doesn't replace a template with the same id.
   softly the value follows the car) and what to show when the signal is unavailable (dashes,
   hide, keep last, zero). Catalog range and availability are shown; a warning appears if the
   theme's vehicle profile does not provide the signal.
-- Predictive needle (needle and bar gauges, after 0.2.1; off by default): between slow readings
+- Predictive needle (needle and bar gauges, since 0.2.2; off by default): between slow readings
   the needle carries on at the last rate, then settles back. _Max lead (ms)_ limits how far ahead.
 - Properties: everything the component type offers (arc angles, ticks, labels, needle,
   redline, bars, zones, text styles, panels…). Colours are palette tokens (`$accent`, `$text`…)
@@ -150,7 +150,7 @@ the default palette and which palette each driving mode uses (ECO PRO, COMFORT, 
 SPORT+…); the car switches automatically when it reports the mode. Text tokens show their
 contrast ratio against the background.
 
-**Theme options** (bottom of the Palettes panel, after 0.2.1) are choices the driver gets in the
+**Theme options** (bottom of the Palettes panel, since 0.2.2) are choices the driver gets in the
 car app's Settings. A _choice_ changes colours or component fields; a _slot_ changes which reading
 a component shows. Pick a value there to preview it. The fields are in
 [THEME_DEVELOPMENT.md](../developer/THEME_DEVELOPMENT.md).
@@ -165,7 +165,7 @@ a component shows. Pick a value there to preview it. The fields are in
   value of your own; ⚡ drops it (unavailable), so you can check fallbacks. _Communication loss_
   freezes everything; _latency_ ages every sample.
 - Record / replay runs; export PNG from the top bar.
-- **Open recorded drive** (after 0.2.1) plays a drive the car app recorded (Settings > _Record
+- **Open recorded drive** (since 0.2.2) plays a drive the car app recorded (Settings > _Record
   drives_, copied to `idv7lol/recordings/` on a USB stick), with pause, speed and a seek bar.
   _Car update (ms)_ sends readings only that often, to see a theme with slow data.
 

@@ -10,6 +10,13 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-08
+
+### Fixed
+
+- **The Theme options panel fits the Studio's side panel.** Its rows were wider than the panel, so
+  the buttons to delete a value or add a change were cut off. Checked in the running Studio.
+
 ### Added
 
 - **Eighteen more community templates**, hand conversions of other MGU projects: Vector, Rally,

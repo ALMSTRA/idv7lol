@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2026-12-08._ Version: **0.2.1** (experimental; the Store installs from the
+_Last updated: 2026-12-08._ Version: **0.2.2** (experimental; the Store installs from the
 `catalog` release or the `main` branch, see Compatibility).
 
 Status words: **developed** (code exists), **tested locally** (automated tests or PC preview),
@@ -159,8 +159,8 @@ bimmer-lab/apps reports 8 layers per connection and 32 in all for cluster-render
 5. Car runtime: opacity animations (needs a `u_alpha` in shaders), conditional transform clips,
    image layers upload path, `budget` event handling (lower rates).
 6. Diagnostics: export report from Studio; QR/USB log export on the car (Cluster Layouts style).
-7. Release: the Studio's debug overlay, theme options, predictive needle and recorded drives are
-   on `main` and wait for the release after v0.2.1. v0.2.1 is out, the first without a beta suffix (Vitest 5, car app 0.2.34's text fix in
+7. Release: v0.2.2 brings the Studio's debug overlay, theme options, predictive needle and recorded
+   drives, and the eighteen templates from other MGU projects. Before it, v0.2.1, the first without a beta suffix (Vitest 5, car app 0.2.34's text fix in
    the Studio's car view, every theme up to Rosso, Viaggio and Navi); the Store's Tags channel can
    offer it. Before it, v0.2.0-beta.7: the Studio's new view in steps beside the classic one, and the
    desktop app updating itself from the releases (compiled; the update itself is untested until a
