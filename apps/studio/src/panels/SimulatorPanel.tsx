@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { SCENARIOS } from '@idv7lol/simulator';
-import { PROFILES, SIGNALS, getSignal } from '@idv7lol/vehicle-signals';
+import { PROFILES, SIGNALS, getProfile, getSignal } from '@idv7lol/vehicle-signals';
 import { collectSignals } from '@idv7lol/theme-engine';
 import { useProjectStore } from '../store/project.js';
 import { simulator, useSimStore } from '../store/sim.js';
@@ -154,6 +154,19 @@ export function SimulatorPanel(): JSX.Element {
             ))}
           </select>
         </div>
+        {simulator.publisher.profile.id !== theme.vehicleProfile && (
+          <div className="hint">
+            {t('sim.profileHint', {
+              name: profileName(
+                lang,
+                getProfile(theme.vehicleProfile) ?? {
+                  id: theme.vehicleProfile,
+                  name: theme.vehicleProfile,
+                },
+              ),
+            })}
+          </div>
+        )}
         <div className="sim-row">
           <span>{t('sim.palette')}</span>
           <select

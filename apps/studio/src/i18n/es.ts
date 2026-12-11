@@ -182,6 +182,9 @@ export const es: Dictionary = {
     themeIdHint: 'Minúsculas, números y guiones, empezando por una letra.',
     author: 'Autor',
     authorHint: 'Tu nombre o apodo, para los créditos',
+    carProfile: 'Auto para el que se hace',
+    carProfileHint:
+      'El validador avisa de señales que este tipo de auto no envía. El perfil del simulador solo cambia la vista previa.',
     version: 'Versión',
     versionHint: 'Una versión como 1.0.0.',
     license: 'Licencia',
@@ -234,7 +237,7 @@ export const es: Dictionary = {
     addZone: 'Añadir zona',
     notes: 'Notas',
     signalInfo: 'Catálogo: {min}–{max} {unit}, {availability}',
-    notInProfile: 'No disponible en el perfil de vehículo actual',
+    notInProfile: 'No disponible en el perfil de vehículo del tema (cámbialo en Detalles del tema)',
     layersCost: '{n} capa(s) del renderer en el auto',
   },
   layers: {
@@ -294,6 +297,7 @@ export const es: Dictionary = {
     cruise: 'Velocidad de crucero',
     outside: 'Temp. exterior',
     profile: 'Perfil de vehículo',
+    profileHint: 'Solo cambia la vista previa. El tema está hecho para: {name}.',
     signals: 'Señales',
     override: 'Forzar',
     drop: 'Perder',

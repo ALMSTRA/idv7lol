@@ -12,11 +12,17 @@ import type {
   Theme,
   Zone,
 } from '@idv7lol/theme-schema';
-import { getProfile, getSignal, profileHasSignal, unitSymbol } from '@idv7lol/vehicle-signals';
+import {
+  PROFILES,
+  getProfile,
+  getSignal,
+  profileHasSignal,
+  unitSymbol,
+} from '@idv7lol/vehicle-signals';
 import { buildPieces } from '@idv7lol/theme-compiler';
 import { findComponent, resolveColor } from '@idv7lol/theme-engine';
 import { useProjectStore, useThemeForPanels } from '../store/project.js';
-import { fieldLabel, useT } from '../i18n/index.js';
+import { fieldLabel, profileName, useT } from '../i18n/index.js';
 import { MAX_COMPONENT_NAME, MAX_NOTES } from '../lib/limits.js';
 import { useUiStore } from '../store/ui.js';
 import { importAssetOnly, replaceImage } from '../lib/imageActions.js';
@@ -180,6 +186,7 @@ function CheckedText({
 /** Name, author and licence of the theme, shown when nothing is selected. */
 function ThemeDetails({ theme }: { theme: Theme }): JSX.Element {
   const t = useT();
+  const lang = useUiStore((s) => s.lang);
   const live = (patch: Partial<Theme>) =>
     useProjectStore.getState().setTheme({ ...useProjectStore.getState().theme, ...patch }, false);
   const begin = () => useProjectStore.getState().beginTxn();
@@ -216,6 +223,23 @@ function ThemeDetails({ theme }: { theme: Theme }): JSX.Element {
           onBlur={record}
         />
       </Field>
+      <Field label={t('inspector.carProfile')}>
+        <select
+          value={theme.vehicleProfile}
+          title={t('inspector.carProfileHint')}
+          onChange={(e) => commit({ vehicleProfile: e.target.value })}
+        >
+          {!getProfile(theme.vehicleProfile) && (
+            <option value={theme.vehicleProfile}>{theme.vehicleProfile}</option>
+          )}
+          {PROFILES.map((p) => (
+            <option key={p.id} value={p.id}>
+              {profileName(lang, p)}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <div className="hint">{t('inspector.carProfileHint')}</div>
       <Field label={t('inspector.version')}>
         <CheckedText
           value={theme.version}

@@ -183,6 +183,9 @@ export const ja: Dictionary = {
     themeIdHint: '英小文字・数字・ハイフンのみ。先頭は英字にしてください。',
     author: '作成者',
     authorHint: 'クレジットに表示する名前またはニックネーム',
+    carProfile: '対象の車両',
+    carProfileHint:
+      'この種類の車が送らない信号はバリデーターが警告します。シミュレーターのプロファイルはプレビューだけを変えます。',
     version: 'バージョン',
     versionHint: '1.0.0 のような形式。',
     license: 'ライセンス',
@@ -235,7 +238,7 @@ export const ja: Dictionary = {
     addZone: 'ゾーンを追加',
     notes: 'メモ',
     signalInfo: 'カタログ: {min}–{max} {unit}、{availability}',
-    notInProfile: '現在の車両プロファイルでは利用できません',
+    notInProfile: 'このテーマの車両プロファイルでは利用できません（テーマの詳細で変更できます）',
     layersCost: '車両でのレンダラーレイヤー: {n}',
   },
   layers: {
@@ -294,6 +297,7 @@ export const ja: Dictionary = {
     cruise: 'クルーズ設定速度',
     outside: '外気温',
     profile: '車両プロファイル',
+    profileHint: '変わるのはプレビューだけです。テーマの対象: {name}。',
     signals: '信号',
     override: '上書き',
     drop: '途絶',

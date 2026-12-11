@@ -179,6 +179,9 @@ export const en = {
     themeIdHint: 'Lowercase letters, digits and dashes, starting with a letter.',
     author: 'Author',
     authorHint: 'Your name or nickname, for the credits',
+    carProfile: 'Car it is made for',
+    carProfileHint:
+      "The validator warns about signals this kind of car does not send. The simulator's profile only changes the preview.",
     version: 'Version',
     versionHint: 'A version like 1.0.0.',
     license: 'Licence',
@@ -226,7 +229,7 @@ export const en = {
     addZone: 'Add zone',
     notes: 'Notes',
     signalInfo: 'Catalog: {min}–{max} {unit}, {availability}',
-    notInProfile: 'Not available on the current vehicle profile',
+    notInProfile: "Not available on this theme's vehicle profile (change it in Theme details)",
     layersCost: '{n} renderer layer(s) on the car',
   },
   layers: {
@@ -286,6 +289,7 @@ export const en = {
     cruise: 'Cruise set speed',
     outside: 'Outside temp.',
     profile: 'Vehicle profile',
+    profileHint: 'Only the preview changes. The theme is made for: {name}.',
     signals: 'Signals',
     override: 'Override',
     drop: 'Drop',

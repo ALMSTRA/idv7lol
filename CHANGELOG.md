@@ -10,6 +10,13 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+### Fixed
+
+- Studio: a theme's vehicle profile can now be changed in Theme details ("Car it is made for").
+  Before, it could only be edited in theme.json, so switching the simulator to Plug-in hybrid
+  kept a "Signal … is not available on vehicle profile" warning that looked impossible to
+  clear. The simulator now says when its profile differs from the theme's (tested locally).
+
 ## [0.2.2] - 2026-12-08
 
 ### Fixed
