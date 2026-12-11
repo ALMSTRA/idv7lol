@@ -116,7 +116,9 @@ component. It is never part of the theme.
 ## Inspector (right)
 
 Appears for the selected component. With nothing selected it shows **Theme details**: name, id,
-author, version, licence and description of the theme. Give a theme your own id before you share
+author, the car it is made for (its vehicle profile, since 0.2.3), version, licence and description
+of the theme. The profile decides which signals the validator expects: pick Plug-in hybrid for a
+theme that shows the hybrid battery. The simulator's profile only changes the preview. Give a theme your own id before you share
 it or put it on the car, so it doesn't replace a template with the same id.
 
 - Component: name, position, size, rotation and anchor, opacity, visible, locked, and the

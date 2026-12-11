@@ -160,8 +160,9 @@ Todavía no se han probado en un auto.
 ## Compartir tu tema con la comunidad
 
 No necesitas un auto para diseñar ni para compartir. Haz clic en una parte vacía del lienzo y
-llena **Datos del tema** en el Inspector: nombre, un id propio, tu nombre como autor y una
-descripción. Luego **Archivo > Compartir con la comunidad…** revisa que no haya errores, guarda el
+llena **Datos del tema** en el Inspector: nombre, un id propio, tu nombre como autor, el
+auto para el que se hace (desde la 0.2.3; elige Híbrido enchufable si muestra la batería híbrida)
+y una descripción. Luego **Archivo > Compartir con la comunidad…** revisa que no haya errores, guarda el
 tema (`<id>.idv7theme.json`) y una imagen (`<id>.png`) en la carpeta que elijas y abre el
 formulario de GitHub en el navegador. Adjunta ahí los dos archivos. El Studio no sube nada por su
 cuenta.

@@ -64,12 +64,15 @@ far; see the status below.
 > Use it parked or on a closed course, keep the factory warnings visible, and read
 > [SECURITY.md](SECURITY.md) first.
 
-**Status: 0.2.2, experimental.** Tested on one car: on a 2021 X4 M
+**Status: 0.2.3, experimental.** Tested on one car: on a 2021 X4 M
 Competition (iDrive 7) the app installs and updates from the MGU Store, its themes draw on the
 cluster with live car data (fuel and range included), and switching it off brings the factory
 cluster back. Its owner reports that everything tried worked well. Other cars and themes loaded
 from a USB stick haven't been confirmed yet. Details in
 [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+
+**New in 0.2.3:** the Studio lets you pick the car a theme is made for in Theme details (before,
+only in theme.json), so a hybrid reading no longer leaves a warning you could not clear.
 
 **New in 0.2.2** (developed and tested locally, not tried on a car yet):
 

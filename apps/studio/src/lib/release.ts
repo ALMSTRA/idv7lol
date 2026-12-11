@@ -1,5 +1,5 @@
 /** The release this build belongs to: the tag on GitHub without its `v`. Set when a release is cut. */
-export const RELEASE = '0.2.2';
+export const RELEASE = '0.2.3';
 
 const RELEASES_API = 'https://api.github.com/repos/ALMSTRA/idv7lol/releases?per_page=30';
 const RELEASES_PAGE = 'https://github.com/ALMSTRA/idv7lol/releases/';

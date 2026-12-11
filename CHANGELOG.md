@@ -10,6 +10,8 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-11
+
 ### Fixed
 
 - Studio: a theme's vehicle profile can now be changed in Theme details ("Car it is made for").
