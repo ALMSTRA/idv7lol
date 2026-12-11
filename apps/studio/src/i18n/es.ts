@@ -237,7 +237,7 @@ export const es: Dictionary = {
     addZone: 'Añadir zona',
     notes: 'Notas',
     signalInfo: 'Catálogo: {min}–{max} {unit}, {availability}',
-    notInProfile: 'No disponible en el perfil de vehículo del tema (cámbialo en Detalles del tema)',
+    notInProfile: 'No disponible en el perfil de vehículo del tema (cámbialo en Datos del tema)',
     layersCost: '{n} capa(s) del renderer en el auto',
   },
   layers: {

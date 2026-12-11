@@ -228,7 +228,7 @@ export const zh: Dictionary = {
     addZone: '添加区间',
     notes: '备注',
     signalInfo: '目录：{min}–{max} {unit}，{availability}',
-    notInProfile: '此主题的车辆配置中不可用（可在主题详情中更改）',
+    notInProfile: '此主题的车辆配置中不可用（可在主题信息中更改）',
     layersCost: '在车上占用 {n} 个渲染图层',
   },
   layers: {
