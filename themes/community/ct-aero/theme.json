@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "ct-aero",
   "name": "Aero",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Community",
   "description": "A full-width silver rev rail on deep navy over a big orange gear and the speed, boost and oil temperature rails on the left, tyre pressures round the car and a fuel column on the right.",
   "license": "MIT",
@@ -117,14 +117,15 @@
         "background": "#02050a",
         "surface": "#0c1420",
         "text": "#f0f1f4",
-        "text-muted": "#aaaeb8",
+        "text-muted": "#f0f1f4",
         "accent": "#ff7a1a",
         "track": "#2c2c32",
         "success": "#2ec74d",
         "warning": "#ffb020",
         "danger": "#eb2a28",
-        "sub": "#9698a0",
-        "num": "#848a96",
+        "sub": "#f0f1f4",
+        "num": "#d6dae2",
+        "num-red": "#eb3430",
         "cool": "#4696ff",
         "fuel": "#2ec74d",
         "navy": "#0d1726",
@@ -546,7 +547,7 @@
             "weight": "medium",
             "align": "center",
             "baseline": "middle",
-            "color": "$danger"
+            "color": "$num-red"
           }
         },
         "marker": {

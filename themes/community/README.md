@@ -92,7 +92,7 @@ What differs from upstream, all of them but Navi (see its own bullet):
 
 ## Cluster Themes conversions
 
-The nine folders that start with `ct-` (Apex II, Veloce, Circuit, Aero, Vetro, Hexa, Giallo, Rosso and Viaggio) are hand
+Nine folders that start with `ct-` (Notte and Pista are further down), Apex II, Veloce, Circuit, Aero, Vetro, Hexa, Giallo, Rosso and Viaggio, are hand
 conversions of cluster themes of Cluster Themes in
 [jsbaughman/apps](https://github.com/jsbaughman/apps), a fork of bimmer-lab/apps: the first five
 from 0.26.0 (commit a7d7168, 24 November 2026), Hexa from 0.30.2 (commit 6d4e7fc, 28 November
@@ -307,3 +307,41 @@ it shows.
 
 Several of these follow the look of BMW clusters (M stripes, M gear lettering, E36 faces). They are
 drawn with idv7lol's own shapes and fonts; no BMW logo or font file is included.
+
+## Themes added on 15 December 2026
+
+Forty-one themes, kept as close to their originals as this format allows. Unlike the conversions
+above, most of these **include their project's artwork**: its own pictures, or pictures drawn again
+from its shaders and layout numbers. No upstream code was run. Each theme's `author`, `license` and
+`description` say whose it is and what changed; the MIT notice is in
+[LICENSES/MIT-community-themes.txt](../../LICENSES/MIT-community-themes.txt).
+
+| Folders                                                                                                | Source                                                                                                                                                                                                                                                       | Licence      |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| `g12-arrowhead-serif`, `g12-chicane`, `g12-code-rain`                                                  | [Raslin777/Cluster-Github-Themes](https://github.com/Raslin777/Cluster-Github-Themes), commit b8ae796, already in idv7lol's format: copied with no change                                                                                                    | CC-BY-4.0    |
+| `ct-notte`, `ct-pista`                                                                                 | [jsbaughman/apps](https://github.com/jsbaughman/apps) Cluster Themes, commit da7b579                                                                                                                                                                         | MIT          |
+| `zg-apex`, `zg-concours`, `zg-corsa`, `zg-dark-moon`, `zg-ember`, `zg-horizon`, `zg-vfd`, `zg-vintage` | [vucko-adv/apps](https://github.com/vucko-adv/apps) Zeiger, commit 18b9c59                                                                                                                                                                                   | MIT          |
+| `aa-apex`, `aa-artifact`, `aa-bumerang`, `aa-curved`, `aa-lame`                                        | [alexarghir98/AAR](https://github.com/alexarghir98/AAR) Cluster Themes, commit 4c7fa7c                                                                                                                                                                       | MIT          |
+| `wu-id8sport`, `wu-mclassic`, `wu-runway`, `wu-shak`                                                   | [Wusijied/apps](https://github.com/Wusijied/apps) Cluster Themes, commit 2884d85; the first two after [sargsyanvlad/neskuchno](https://github.com/sargsyanvlad/neskuchno), Shak after [ShakHybridLab/apps](https://github.com/ShakHybridLab/apps) (both MIT) | GPL-3.0-only |
+| `mr-five`, `mr-hyper`, `mr-roadster`, `mr-supercar`                                                    | [MatchMyRide/idrive7-cluster-themes](https://github.com/MatchMyRide/idrive7-cluster-themes), commit 5b70bc5                                                                                                                                                  | MIT          |
+| `ji-highway`, `ji-s58-race`                                                                            | [Jitters0/JittersCluster](https://github.com/Jitters0/JittersCluster), commit 4603a1d                                                                                                                                                                        | MIT          |
+| `sc-artura`, `sc-artura-sport`                                                                         | [supercrossed/artura-cluster](https://github.com/supercrossed/artura-cluster), commit 7347a9a                                                                                                                                                                | MIT          |
+| `sa-our-m4`                                                                                            | [samagotia/idrive7](https://github.com/samagotia/idrive7) F8X, commit effcb87                                                                                                                                                                                | MIT          |
+| `tj-e39-m5`                                                                                            | [markoni1408/mgu-e39-m5-cluster](https://github.com/markoni1408/mgu-e39-m5-cluster) by Marko DEV, as kept in [tjmodsss/tjm-apps](https://github.com/tjmodsss/tjm-apps), commit 397d1c5                                                                       | MIT          |
+| `kt-fighter`, `kt-glass`, `kt-neon`, `kt-sixpack`                                                      | [kittu5523/id7-cluster](https://github.com/kittu5523/id7-cluster) Kluster, commit 1331262                                                                                                                                                                    | MIT          |
+| `yu-chrome`, `yu-karte`, `yu-klassik`, `yu-lambo`, `yu-synthwave`                                      | [useryusuf869/apps](https://github.com/useryusuf869/apps) Yusuf Dash, commit 7c8e49d                                                                                                                                                                         | MIT          |
+
+What changed to make them work here, in all but the three `g12-*`:
+
+- Live numbers and texts are in Barlow, the car app's font. Numerals and words that are part of a
+  picture keep the original lettering, so they do not follow the units or the language setting.
+- A reading that would sit on the gear bracket, the eDrive box, the cowl or the glass corners was
+  moved by as little as clears it. Dials and artwork that cross those zones upstream still do, which
+  the validator reports as warnings.
+- What the signal catalog does not have is left out: what is playing, turn directions, the weather,
+  tyre temperatures, average speed, peak marks. So are shader animations (flashes, start-up shows).
+- BMW and M emblems and model badges are left out. So are photos whose source gives no licence:
+  Ember uses its project's own Sunrise backdrop.
+- `zg-corsa`, `zg-ember` and `yu-chrome` have a speed limit sign the car app has no reading for yet.
+
+None of them has been tested in a vehicle.

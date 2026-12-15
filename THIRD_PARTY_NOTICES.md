@@ -43,7 +43,7 @@ Copyright (c) 2026 FDX100 (the KurdBimmer themes and changes), MIT. Their arrang
 colours and readouts were carried over; no upstream code, shader, font or image was copied. The
 conversions stay under the MIT licence. See `themes/community/README.md`.
 
-The nine `themes/community/ct-*` themes are hand conversions of the cluster themes of Cluster
+Nine of the `themes/community/ct-*` themes (all but Notte and Pista) are hand conversions of the cluster themes of Cluster
 Themes 0.26.0 (Hexa: 0.30.2, Giallo: 0.31.5, Rosso and Viaggio: 0.33.2) in [jsbaughman/apps](https://github.com/jsbaughman/apps), a fork of bimmer-lab/apps,
 Copyright (c) 2026 bimmer-lab, MIT. Their arrangement, proportions, colours and readouts were
 carried over; no upstream code, shader, font or image was copied (the backdrop pictures of Hexa,
@@ -57,6 +57,20 @@ Vizualyse/idrive-apps (GPL-3.0-or-later), Hyperionism/idrive7-cockpit-plus and
 chyiz/idrive7-cluster-plus (GPL-3.0-only). Their arrangement, proportions, colours and readouts
 were carried over; no upstream code, shader, font or image was copied. Each conversion keeps its
 source's licence; sources and commits are listed in `themes/community/README.md`.
+
+Forty-one community themes added on 15 December 2026 (`g12-*`, `zg-*`, `aa-*`, `wu-*`, `mr-*`,
+`ji-*`, `sc-*`, `sa-*`, `tj-*`, `kt-*`, `yu-*`, `ct-notte` and `ct-pista`) **do include artwork** of
+their projects, as pictures inside `theme.json`. They keep their source's licence, named in each
+file: MIT (notice and copyright holders in `LICENSES/MIT-community-themes.txt`), GPL-3.0-only for
+`wu-*`, and Creative Commons Attribution 4.0 International
+(https://creativecommons.org/licenses/by/4.0/) for the three `g12-*` themes by Raslin777, which are
+unchanged. Sources and commits are in `themes/community/README.md`. Some of those pictures show
+lettering in fonts under the SIL Open Font License 1.1 (text in `LICENSES/OFL-1.1-Barlow.txt`):
+Barlow, Krona One (Copyright (c) 2011 by Sorkin Type Co), Michroma (Copyright 2011 The Michroma
+Project Authors), Saira (Copyright 2016 The Saira Project Authors), Orbitron (Copyright 2018 The
+Orbitron Project Authors), Outfit (Copyright 2021 The Outfit Project Authors), Exo 2 (Copyright 2013
+The Exo 2 Project Authors) and Liberation Sans (Copyright (c) 2012 Red Hat, Inc.). The fonts
+themselves are not included.
 
 Runtime dependencies of the Studio and tooling (React, Vite, Tauri, zod, zustand, …) are
 listed with their licences in the generated `apps/studio/src-tauri/THIRD_PARTY.txt` and

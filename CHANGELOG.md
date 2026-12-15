@@ -12,6 +12,13 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- Forty-one community themes by other authors, as close to their originals as the format allows, most
+  with their own artwork: Notte and Pista; Zeiger's Apex, Concours, Corsa, Dark Moon, Ember Sunrise,
+  Horizon, VFD and Vintage; AAR's Apex, Artifact, Bumerang, Curved and Lame; ID8 Sport, M Neskuchno,
+  Runway and Shak; Five, Hyper, Roadster and Supercar; S58 Race and Highway; Artura Comfort and
+  Sport; F8X; E39 M5 Classic; Neon, Six Pack, Glass Cockpit and Fighter HUD; Synthwave, Chrom,
+  Klassik, Karte and Lambo; Arrowhead Serif, Chicane and Code Rain. Sources, licences and changes are
+  in `themes/community/README.md`. Validated and drawn, not tested in a vehicle.
 - Car app 0.2.36: nothing is asked of the car over diagnostics once it has been locked and left, or
   the head unit switched off, for a minute, so the car can go to sleep (the app kit's sleep guard, from
   cauliflowermossgrape/idrive7-apps cf4f92f). The car's state is also read from its second copy,
@@ -23,6 +30,7 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Changed
 
+- Aero 0.1.1 has its source's current text and redline colours.
 - Studio: the template list loads each community theme when its card comes into view, and its still
   shows the theme's pictures (tested locally).
 - Car app: cluster-render's client from 0.9.7. Nothing newer than 0.8.7 is required.
