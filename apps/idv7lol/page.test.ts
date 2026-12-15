@@ -90,6 +90,10 @@ describe('the app page', () => {
       tone: 'bad',
       label: 'Renderer not connected',
     });
+    expect(page.stateOf({ ...base, quarantine: 'kombi restarts' })).toMatchObject({
+      tone: 'bad',
+      label: 'Stopped by the renderer',
+    });
     expect(page.stateOf({ ...base, failed: true }).label).toBe('Layout failed');
     expect(page.stateOf({ ...base, shown: false }).label).toBe('Waiting for car data');
     expect(page.stateOf({ ...base, shown: false, hold: 'drop' }).label).toBe('Waiting for the car');

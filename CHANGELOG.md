@@ -10,6 +10,19 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+### Added
+
+- Car app 0.2.36: nothing is asked of the car over diagnostics once it has been locked and left, or
+  the head unit switched off, for a minute, so the car can go to sleep (the app kit's sleep guard, from
+  cauliflowermossgrape/idrive7-apps cf4f92f). The car's state is also read from its second copy,
+  the only one some cars send (tested locally).
+- Car app: the page says "Stopped by the renderer" when cluster-render 0.9.0 or newer keeps the
+  layout off the cluster because it restarted with it on (tested locally).
+
+### Changed
+
+- Car app: cluster-render's client from 0.9.7. Nothing newer than 0.8.7 is required.
+
 ## [0.2.3] - 2026-12-11
 
 ### Fixed

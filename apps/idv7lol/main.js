@@ -211,6 +211,11 @@ mgu.run({
       log.info('cluster-render connected: ' + client.backend + ' ' + client.targets),
     );
     client.on('disconnected', () => log.warn('cluster-render disconnected'));
+    // cluster-render 0.9.0: an app whose layers keep making the cluster restart is kept off it until
+    // the next ignition cycle; '' = the connection that said so is gone.
+    client.on('quarantine', (reason) => {
+      if (reason) log.warn('cluster-render keeps the layout off the cluster: ' + reason);
+    });
     client.on('budget', (cap, max, reason) =>
       log.info(
         'upload budget ' + cap + ' / ' + max + ' KB/s' + (reason ? ' (' + reason + ')' : ''),
@@ -427,6 +432,7 @@ mgu.run({
       return page.stateOf({
         showing: showing(),
         connected: st.connected,
+        quarantine: st.quarantine,
         failed: st.failed,
         shown: st.shown,
         hold: vehicle.hold(),
@@ -777,6 +783,7 @@ mgu.run({
             }),
           raw: Object.keys(vs.raw).map((k) => k + ': ' + vs.raw[k]),
           connected: st.connected,
+          quarantine: st.quarantine,
           lines: (engine.rendererStatus || 'open this page with the layout showing')
             .split('\n')
             .filter((l) => !/effect of idv7lol/.test(l)),

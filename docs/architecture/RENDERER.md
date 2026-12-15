@@ -118,6 +118,21 @@ below needs 0.8.2. What the releases up to 0.6.9 fixed, which is why that was th
   (`check_control.js`, rect 740, 570, 580, 150 from james10424/idrive7-custom) while the
   cluster's message list (KombiIF `statusMenuCCMessage`) holds a new message. Not tested in a
   vehicle.
+- 0.8.20 to 0.9.7 (the client idv7lol carries is 0.9.7's since car app 0.2.36; not required).
+  0.9.0 changes two things a layout feels on iDrive 7:
+  - **shader pacing**: the cluster gets new app shaders in bursts of up to 16 and the rest a few at
+    a time, so a theme with many different pieces can appear in parts, for a second or so, instead
+    of stalling the cluster;
+  - **quarantine**: an app whose layers keep making the cluster restart is kept off it until the
+    next ignition cycle and gets a `quarantine` event with the reason. The client then sends
+    nothing. The car app shows it on its page as "Stopped by the renderer".
+
+  0.9.4 shows BMW's own map again when the cluster hid its slot after a head-unit restart.
+
+Reported elsewhere, cause unknown: james10424/idrive7-custom logged the cluster leaving the car's
+network during a drive (once 7 min 44 s in) and staying without app layers until it restarted.
+That project added a button that restarts the cluster over diagnostics (UDS ECUReset). idv7lol has
+none and won't: it would be a command to an ECU. Switching the car off and on does the same.
 
 ## Text layers (car app 0.2.25, off by default)
 

@@ -381,6 +381,7 @@ class ClusterEngine {
       layers: this.pieces.length + this.images.length,
       refused: this.refused,
       connected: !!this.cr.ready,
+      quarantine: this.cr.quarantine || '',
       backend: this.cr.backend || '',
       targets: this.cr.targets || '',
       target: this.targetState || 'unknown',

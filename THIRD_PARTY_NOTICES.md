@@ -15,9 +15,10 @@ The licence texts that must travel with those parts are in `LICENSES/` (the SIL 
 for Barlow, the MIT licence of the app kit); the car app's package carries them in its `NOTICE`
 with the GPL in its `LICENSE`, and the Studio's installers carry `LICENSE`,
 `THIRD_PARTY_NOTICES.md` and `LICENSES/`. The MPL-2.0 client keeps its header, which names the
-licence and where its source is. Two lines of the vendored kit differ from upstream:
+licence and where its source is. Three places of the vendored kit differ from upstream:
 `kit/tools/build.py` takes an interface's methods and broadcasts as a list or a single name, and
-writes the app's `license` from `app.json` into its package instead of `UNLICENSED`.
+writes the app's `license` from `app.json` into its package instead of `UNLICENSED`;
+`kit/runtime/car.js` keeps the car's state known while either of its two copies has a value.
 
 The Studio's interface icons come from [Lucide](https://lucide.dev) (ISC licence), through the
 `lucide-react` package.

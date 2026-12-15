@@ -2,7 +2,7 @@
   "id": "idv7lol",
   "title": "idv7lol",
   "description": "Your own layout on the whole instrument cluster: themes made with idv7lol Studio, drawn by the cluster itself",
-  "version": "0.2.35",
+  "version": "0.2.36",
   "maxDiskUsage": 52428800,
   "startType": "autostart",
   "mguInternet": true,
@@ -48,8 +48,9 @@
       "basicDataSet": "s"
     },
     "de.bmw.infrastructure.VehicleCondition": {
-      "_optional": "the car's state, so the engine unit is asked for the fuel percentage only while the car is on",
-      "VehicleCondition": "s"
+      "_optional": "the car's state, so the engine unit is asked for the fuel percentage only while the car is on, and nothing is asked once it is locked and left",
+      "VehicleCondition": "s",
+      "vehicleConditionNoCrc": "s"
     },
     "de.bmw.infotainment.KombiIF": {
       "_optional": "the fuel level, the fuel range, the odometer, the trip computer and the Check Control list (its pop-ups' area kept free)",
