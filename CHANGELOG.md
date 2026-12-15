@@ -21,6 +21,8 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Changed
 
+- Studio: the template list loads each community theme when its card comes into view, and its still
+  shows the theme's pictures (tested locally).
 - Car app: cluster-render's client from 0.9.7. Nothing newer than 0.8.7 is required.
 
 ## [0.2.3] - 2026-12-11

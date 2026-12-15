@@ -55,12 +55,6 @@ export const TEMPLATES: Template[] = [
   { id: 'night-minimal', doc: nightMinimal },
   { id: 'rally-dash', doc: rallyDash },
   { id: 'minimal', doc: minimal },
-  ...Object.entries(
-    import.meta.glob<unknown>('../../../../themes/community/*/theme.json', {
-      eager: true,
-      import: 'default',
-    }),
-  ).map(([path, doc]) => ({ id: `community/${path.split('/').at(-2)!}`, doc })),
 ]
   .map(({ id, doc }) => template(id, doc))
   .filter((t): t is Template => t !== null);
@@ -78,10 +72,29 @@ const LARGE: { id: string; themeId: string; doc: () => Promise<unknown> }[] = [
   },
 ];
 
-/** Theme ids of every template, the large ones included before they are loaded. */
+/**
+ * The community themes, each one its own file that loads when its card comes into view: together
+ * they are many megabytes of pictures. A folder has the name of its theme's id (templates.test.ts).
+ */
+export const COMMUNITY: { id: string; load: () => Promise<Template | null> }[] = Object.entries(
+  import.meta.glob<unknown>('../../../../themes/community/*/theme.json', { import: 'default' }),
+).map(([path, doc]) => {
+  const id = path.split('/').at(-2)!;
+  let loaded: Promise<Template | null> | null = null;
+  return {
+    id,
+    load: () =>
+      (loaded ??= doc()
+        .then((d) => template(`community/${id}`, d))
+        .catch(() => null)),
+  };
+});
+
+/** Theme ids of every template, the ones not loaded yet included. */
 export const TEMPLATE_THEME_IDS: ReadonlySet<string> = new Set([
   ...TEMPLATES.map((t) => t.theme.id),
   ...LARGE.map((t) => t.themeId),
+  ...COMMUNITY.map((t) => t.id),
 ]);
 
 let large: Promise<Template[]> | null = null;
