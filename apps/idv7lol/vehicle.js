@@ -505,6 +505,8 @@ function startVehicle(ctx, opts) {
     if (typeof d.coolant === 'number') store.set('engine.coolant.temp', d.coolant, t);
     if (typeof d.oil === 'number') store.set('engine.oil.temp', d.oil, t);
     if (typeof d.torque === 'number') store.set('engine.torque', d.torque, t);
+    const power = powerKw(d.torque, d.rpm);
+    if (power !== null) store.set('engine.power', power, t);
     const gear = GEAR_TEXT(d.gear, d.stage);
     if (gear) store.set('transmission.gear', gear, t);
     store.set('engine.running', typeof d.rpm === 'number' && d.rpm > 300, t);
@@ -622,6 +624,12 @@ function startVehicle(ctx, opts) {
   };
 }
 
+/** Engine power in kW: torque (Nm) times angular speed; 0 while the engine drags (torque below 0). */
+function powerKw(torque, rpm) {
+  if (typeof torque !== 'number' || typeof rpm !== 'number') return null;
+  return Math.max(0, (torque * rpm * Math.PI) / 30000);
+}
+
 /**
  * Whether the layout must keep off the cluster for the car's state (VehicleCondition, kit/car.js):
  * 'drop' while the car is off (5 or lower: parked, standby, someone in it with the ignition off)
@@ -642,4 +650,4 @@ function holdFor(d) {
   return null;
 }
 
-module.exports = { startVehicle, startFuel, holdFor, SignalStore, driveModeOf, GEAR_TEXT };
+module.exports = { startVehicle, startFuel, holdFor, powerKw, SignalStore, driveModeOf, GEAR_TEXT };

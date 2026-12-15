@@ -52,6 +52,18 @@ describe("the car's state in its two copies (kit/car.js)", () => {
   });
 });
 
+describe('engine power (vehicle.js powerKw)', () => {
+  const { powerKw } = require('./vehicle.js') as {
+    powerKw: (torque?: number, rpm?: number) => number | null;
+  };
+  it('is torque times speed, 0 on the overrun, and nothing without both', () => {
+    expect(powerKw(500, 5000)).toBeCloseTo(261.8, 1);
+    expect(powerKw(-40, 3000)).toBe(0);
+    expect(powerKw(500, undefined)).toBeNull();
+    expect(powerKw(undefined, 900)).toBeNull();
+  });
+});
+
 describe('the sleep guard of the diagnostic link (kit/diag.js)', () => {
   const { Diag } = require('../../kit/runtime/diag.js') as {
     Diag: new (signals: unknown, log: unknown) => { init(): Promise<unknown>; parked(): boolean };
