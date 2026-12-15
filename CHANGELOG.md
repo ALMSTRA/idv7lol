@@ -10,6 +10,8 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-15
+
 ### Added
 
 - Forty-one community themes by other authors, as close to their originals as the format allows, most

@@ -64,12 +64,20 @@ far; see the status below.
 > Use it parked or on a closed course, keep the factory warnings visible, and read
 > [SECURITY.md](SECURITY.md) first.
 
-**Status: 0.2.3, experimental.** Tested on one car: on a 2021 X4 M
+**Status: 0.2.4, experimental.** Tested on one car: on a 2021 X4 M
 Competition (iDrive 7) the app installs and updates from the MGU Store, its themes draw on the
 cluster with live car data (fuel and range included), and switching it off brings the factory
 cluster back. Its owner reports that everything tried worked well. Other cars and themes loaded
 from a USB stick haven't been confirmed yet. Details in
 [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+
+**New in 0.2.4** (developed and tested locally, not tried on a car yet):
+
+- **Forty-one more community templates** by other authors, most with their own artwork: Notte,
+  Pista, Concours, Corsa, Dark Moon, Vintage, Supercar, Artura, E39 M5 Classic, Synthwave, Glass
+  Cockpit and more. [Where each comes from](themes/community/README.md#themes-added-on-15-december-2026).
+- **Car app 0.2.36:** it stops asking the car for readings once you have locked it and left, so the
+  car can go to sleep; shows the engine's power; and says so when the renderer keeps a layout off.
 
 **New in 0.2.3:** the Studio lets you pick the car a theme is made for in Theme details (before,
 only in theme.json), so a hybrid reading no longer leaves a warning you could not clear.
@@ -423,6 +431,9 @@ It is built on top of other people's open-source work. Thank you to all of them.
 - **[FDX100/KB](https://github.com/FDX100/KB)**: KurdBimmer Themes, by
   [FDX100](https://github.com/FDX100). Twenty-four of its cluster themes are included as free templates,
   converted to idv7lol's format (MIT, see [themes/community/README.md](themes/community/README.md)).
+- The authors of the other community themes, among them vucko-adv, jsbaughman, alexarghir98, Wusijied,
+  MatchMyRide, Jitters0, supercrossed, samagotia, Marko DEV, kittu5523, useryusuf869 and Raslin777:
+  each theme carries its author and licence, and the same page links every project.
 - **[cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps)**:
   the app kit and GPU renderer. The kit is included in `kit/` under the MIT licence.
 - **[robertnisipeanu/idrive-apps](https://github.com/robertnisipeanu/idrive-apps)**:
