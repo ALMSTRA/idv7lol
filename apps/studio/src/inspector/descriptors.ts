@@ -287,7 +287,6 @@ export const DESCRIPTORS: Record<Exclude<ComponentType, 'group'>, SectionDescrip
           kind: 'select',
           options: opt(['stacked', 'inline', 'label-left']),
         },
-        { path: 'tabular', label: 'Tabular digits', kind: 'bool' },
         { path: 'zones', label: 'Colour zones', kind: 'zones' },
       ],
     },

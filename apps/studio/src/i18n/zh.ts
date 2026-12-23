@@ -708,7 +708,6 @@ export const ZH_FIELD_LABELS: Record<string, string> = {
   Styles: '样式',
   Sweep: '扫掠角',
   Symmetric: '对称',
-  'Tabular digits': '等宽数字',
   Tail: '尾部',
   Telltale: '指示灯',
   Text: '文本',

@@ -406,7 +406,7 @@ export const DigitalValuePropsSchema = z.object({
   stroke: StrokeSchema.optional(),
   radius: z.number().min(0).default(0),
   padding: z.number().min(0).default(0),
-  /** Keep the width constant with tabular digits (recommended for speed). */
+  /** Not applied: the preview and the car both space digits as the font does. Kept because themes carry it. */
   tabular: z.boolean().default(true),
 });
 

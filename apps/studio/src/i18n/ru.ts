@@ -730,7 +730,6 @@ export const RU_FIELD_LABELS: Record<string, string> = {
   Styles: 'Стили',
   Sweep: 'Охват',
   Symmetric: 'Симметрично',
-  'Tabular digits': 'Моноширинные цифры',
   Tail: 'Хвост',
   Telltale: 'Сигнальная лампа',
   Text: 'Текст',

@@ -729,7 +729,6 @@ export const JA_FIELD_LABELS: Record<string, string> = {
   Styles: 'スタイル',
   Sweep: '振れ角',
   Symmetric: '対称',
-  'Tabular digits': '等幅数字',
   Tail: 'テール',
   Telltale: '警告灯',
   Text: 'テキスト',

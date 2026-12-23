@@ -103,7 +103,7 @@ show, value, color, width }`, `glow`. Car: bar (1) + ticks/labels (1).
 
 `format`, `unit`, `showUnit`, `label`, `layout` (`stacked inline label-left`), `valueStyle`,
 `unitStyle`, `labelStyle`, `zones` (value colour), `background`, `stroke`, `radius`, `padding`,
-`tabular`. Car: 1 (value, unit inline as secondary glyphs) to 4 layers (label, value, unit,
+`tabular` (accepted, not applied). Car: 1 (value, unit inline as secondary glyphs) to 4 layers (label, value, unit,
 panel).
 
 ### `indicator.gear`

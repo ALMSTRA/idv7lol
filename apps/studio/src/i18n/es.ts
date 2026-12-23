@@ -728,7 +728,6 @@ export const ES_FIELD_LABELS: Record<string, string> = {
   Styles: 'Estilos',
   Sweep: 'Recorrido',
   Symmetric: 'Simétrico',
-  'Tabular digits': 'Dígitos de ancho fijo',
   Tail: 'Cola',
   Telltale: 'Testigo',
   Text: 'Texto',
