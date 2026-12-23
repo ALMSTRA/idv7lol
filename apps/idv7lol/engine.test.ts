@@ -44,6 +44,7 @@ const { layoutLine, formatNumber } = require('./text.js') as {
     tracking: number,
     scale2: number,
     tabular: boolean,
+    spread?: boolean,
   ) => LineLayout;
   formatNumber: (v: number, fmt?: string) => string;
 };
@@ -147,6 +148,25 @@ function setup(opts: { enabled?: boolean; live?: boolean; theme?: CompiledTheme 
   };
   return { engine, client, store, state, feed, advance, time: () => now };
 }
+
+describe('a data panel row', () => {
+  it('puts the label at the left edge and the value with its unit at the right', () => {
+    const parts = [
+      { text: 'Oil', secondary: true },
+      { text: '92' },
+      { text: '°C', secondary: true },
+    ];
+    const line = (boxW: number, spread: boolean) =>
+      layoutLine(parts, baked.metrics, boxW, 1, 0, 0.6, false, spread).centres.slice(0, 7);
+    const together = line(8, false);
+    const apart = line(8, true);
+    expect(apart[0]).toBeLessThan(0.3);
+    // the value and the unit stay where they were
+    apart.slice(3).forEach((x, i) => expect(x).toBeCloseTo(together[3 + i]!, 2));
+    // with no room to spare it is the same line
+    expect(line(1.5, true)).toEqual(line(1.5, false));
+  });
+});
 
 describe('MGU engine', () => {
   // A needle bound with the "last" fallback has no value once its signal is stale. That went on

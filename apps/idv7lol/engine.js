@@ -1337,11 +1337,20 @@ class ClusterEngine {
     }
   }
 
-  _sendLine(st, parts, align, tracking, scale2, force) {
+  _sendLine(st, parts, align, tracking, scale2, force, spread) {
     if (st.text) return this._sendTextLayer(st, parts, align, tracking, force);
     const m = this._metrics(st.piece);
     if (!m) return;
-    const line = layoutLine(parts, m, st.piece.w / st.piece.h, align, tracking, scale2 || 1, false);
+    const line = layoutLine(
+      parts,
+      m,
+      st.piece.w / st.piece.h,
+      align,
+      tracking,
+      scale2 || 1,
+      false,
+      spread,
+    );
     const key = JSON.stringify([line.codes, line.centres]);
     if (!force && key === st.lastText) return;
     st.lastText = key;
@@ -1441,8 +1450,10 @@ class ClusterEngine {
       parts,
       d.align,
       d.tracking,
-      d.secondary ? d.secondary.scale : undefined,
+      // the size the shader draws the second colour's glyphs at, with a unit or with only a label
+      d.secondary ? d.secondary.scale : (st.piece.statics.u_scale2 || [1])[0],
       force,
+      d.spread,
     );
     if (d.zones && d.zones.length) {
       let color = st.piece.colors.u_color;

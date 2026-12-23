@@ -84,6 +84,8 @@ export type Dynamic =
       /** Secondary text appended with the secondary colour (e.g. a unit). */
       secondary?: { text: string; scale: number };
       zones?: Zone[];
+      /** The first run goes to the left edge and the rest to the right: a data panel's row. */
+      spread?: boolean;
     }
   | {
       kind: 'shiftlights';

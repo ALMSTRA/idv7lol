@@ -93,9 +93,9 @@ function formatClock(hours, minutes, seconds, opts) {
 /**
  * Lay out a line for the TEXT shader. parts = [{ text, secondary }], metrics
  * = the font's metrics (chars, adv[]), boxW = layer width in glyph heights,
- * align 0 / 0.5 / 1. Returns { codes[32], centres[32], width }.
+ * align 0 / 0.5 / 1; spread: the first part at the left edge, the others at the right. Returns { codes[32], centres[32], width }.
  */
-function layoutLine(parts, metrics, boxW, align, tracking, scale2, tabular) {
+function layoutLine(parts, metrics, boxW, align, tracking, scale2, tabular, spread) {
   tracking = tracking || 0;
   scale2 = scale2 || 1;
   const gap = 0.12;
@@ -103,7 +103,7 @@ function layoutLine(parts, metrics, boxW, align, tracking, scale2, tabular) {
   let digitAdv = 0;
   if (tabular) for (let d = 0; d <= 9; d++) digitAdv = Math.max(digitAdv, metrics.adv[d] || 0);
   parts.forEach((part, pi) => {
-    if (pi > 0 && part.text) glyphs.push({ code: -1, adv: gap, secondary: false });
+    if (pi > 0 && part.text) glyphs.push({ code: -1, adv: gap, secondary: false, gap: true });
     const s = part.secondary ? scale2 : 1;
     for (const ch of String(part.text)) {
       const code = codeOf(metrics.chars, ch);
@@ -129,6 +129,13 @@ function layoutLine(parts, metrics, boxW, align, tracking, scale2, tabular) {
   if (total > boxW && tr > 0) {
     tr = 0;
     total = glyphs.reduce((a, g) => a + g.adv, 0);
+  }
+  if (spread && total < boxW) {
+    const between = glyphs.find((g) => g.gap);
+    if (between) {
+      between.adv += boxW - total;
+      total = boxW;
+    }
   }
   let compress = 1;
   if (total > boxW && total > 0) compress = Math.max(0.85, boxW / total);

@@ -1290,6 +1290,7 @@ function buildStatusPanel(ctx: Ctx, f: FlatComponent): void {
           template: `\u0001${row.label}\u0002{value}`,
           format: row.format,
           align: 1,
+          spread: true,
           tracking: 0,
           uppercase: false,
           ...(unit ? { secondary: { text: unit, scale: scale2 } } : {}),
