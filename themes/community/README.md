@@ -320,7 +320,7 @@ from its shaders and layout numbers. No upstream code was run. Each theme's `aut
 | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
 | `g12-arrowhead-serif`, `g12-chicane`, `g12-code-rain`                                                  | [Raslin777/Cluster-Github-Themes](https://github.com/Raslin777/Cluster-Github-Themes), commit b8ae796, already in idv7lol's format: copied with no change                                                                                                    | CC-BY-4.0    |
 | `ct-notte`, `ct-pista`                                                                                 | [jsbaughman/apps](https://github.com/jsbaughman/apps) Cluster Themes, commit da7b579                                                                                                                                                                         | MIT          |
-| `zg-apex`, `zg-concours`, `zg-corsa`, `zg-dark-moon`, `zg-ember`, `zg-horizon`, `zg-vfd`, `zg-vintage` | [vucko-adv/apps](https://github.com/vucko-adv/apps) Zeiger, commit 18b9c59                                                                                                                                                                                   | MIT          |
+| `zg-apex`, `zg-concours`, `zg-corsa`, `zg-dark-moon`, `zg-ember`, `zg-horizon`, `zg-vfd`, `zg-vintage` | [vucko-adv/apps](https://github.com/vucko-adv/apps) Zeiger, commit 18b9c59; `zg-apex`, `zg-vfd` and `zg-vintage` f84d08b                                                                                                                                     | MIT          |
 | `aa-apex`, `aa-artifact`, `aa-bumerang`, `aa-curved`, `aa-lame`                                        | [alexarghir98/AAR](https://github.com/alexarghir98/AAR) Cluster Themes, commit 4c7fa7c                                                                                                                                                                       | MIT          |
 | `wu-id8sport`, `wu-mclassic`, `wu-runway`, `wu-shak`                                                   | [Wusijied/apps](https://github.com/Wusijied/apps) Cluster Themes, commit 2884d85; the first two after [sargsyanvlad/neskuchno](https://github.com/sargsyanvlad/neskuchno), Shak after [ShakHybridLab/apps](https://github.com/ShakHybridLab/apps) (both MIT) | GPL-3.0-only |
 | `mr-five`, `mr-hyper`, `mr-roadster`, `mr-supercar`                                                    | [MatchMyRide/idrive7-cluster-themes](https://github.com/MatchMyRide/idrive7-cluster-themes), commit 5b70bc5                                                                                                                                                  | MIT          |
@@ -342,6 +342,32 @@ What changed to make them work here, in all but the three `g12-*`:
   tyre temperatures, average speed, peak marks. So are shader animations (flashes, start-up shows).
 - BMW and M emblems and model badges are left out. So are photos whose source gives no licence:
   Ember uses its project's own Sunrise backdrop.
-- `zg-corsa`, `zg-ember` and `yu-chrome` have a speed limit sign the car app has no reading for yet.
+- The speed limit sign of `zg-*` and `yu-chrome` needs car app 0.2.37 and a car that reads signs.
+
+None of them has been tested in a vehicle.
+
+## Themes added on 22 December 2026
+
+Nine themes made the same way, with their project's artwork.
+
+| Folders                           | Source                                                                                                                   | Licence      |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| `sc-720s`, `sc-senna`, `sc-750s`  | [supercrossed/artura-cluster](https://github.com/supercrossed/artura-cluster), commit 8927d26                            | MIT          |
+| `sz-horology`, `sz-horology-dark` | [SzymonStach19/horology-cluster](https://github.com/SzymonStach19/horology-cluster) by Adam (pinguinooo), commit 0847e97 | MIT          |
+| `wu-cavallino`, `wu-sportnav`     | [Wusijied/apps](https://github.com/Wusijied/apps) Cluster Themes, commit 14e5495                                         | GPL-3.0-only |
+| `jm-phantom`, `jm-grand-national` | [james10424/idrive7-custom](https://github.com/james10424/idrive7-custom), commit 0f598af                                | MIT          |
+
+What changed, besides the points above:
+
+- The three Artura looks have no tyre temperatures, turn arrows or trip time (no signal), and one palette
+  each. The power bar and the drive mode moved up, out of the car's bottom strip.
+- Horology shows the electric motor's power in kW instead of a percentage. Its background covers
+  the car's gear window at the bottom (x 1374 to 1480), which its author keeps clear because a black
+  box showed there; the car app leaves the bottom strip to the car unless told otherwise.
+- Sport Nav has a map window where the original draws streets of its own.
+- Cavallino leaves out the average speed and the media and map pages.
+- Phantom has no reading of the car's peak power: its power reserve takes 285 kW as full.
+- Grand National's speed scale is in mph, as in the original. Its door and brake lamps are left out, so
+  nothing looks like a factory warning.
 
 None of them has been tested in a vehicle.

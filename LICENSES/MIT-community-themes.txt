@@ -6,6 +6,8 @@ Copyright (c) 2026 vucko-adv
 Copyright (c) 2026 AAR (AAR Cluster Themes: the Curved theme and the fork's changes)
 Copyright (c) 2026 FDX100 (the KurdBimmer themes and changes)
 Copyright (c) 2026 supercrossed
+Copyright (c) 2026 Adam (pinguinooo) (Horology)
+Copyright (c) 2026 James Zhao (Phantom, Grand National)
 Copyright (c) 2026 kittu5523
 Copyright (c) 2026 Neskuchno authors
 Copyright (c) 2026 shakzer (changes and additions)
