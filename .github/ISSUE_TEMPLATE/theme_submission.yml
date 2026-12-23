@@ -14,7 +14,10 @@ body:
     id: files
     attributes:
       label: Theme file and picture
-      description: Drag the theme file and the `.png` here.
+      description: >-
+        Drag the `.idv7theme.json` file and the `.png` here and wait until each one shows as a link.
+        The name alone isn't enough: without the file the theme can't be added.
+      placeholder: Drop the two files here
     validations:
       required: true
   - type: textarea
