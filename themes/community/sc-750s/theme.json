@@ -1,0 +1,3116 @@
+{
+  "schemaVersion": 1,
+  "id": "sc-750s",
+  "name": "Artura 750S",
+  "version": "0.1.0",
+  "author": "supercrossed",
+  "description": "The 750S look of Artura Cluster (github.com/supercrossed/artura-cluster, commit 8927d26), MIT: a white block that grows over the rev numbers, three shift lights, a very large gear on a tray, a thin speed, a trip panel and four plain bars. Left out: trip time and average speed (no signal), turn arrows. Oil and water have an even scale. Small captions are baked in Saira (OFL).",
+  "license": "MIT",
+  "target": {
+    "platform": "idrive7-mgu",
+    "display": "kombi-id7-12.3",
+    "renderer": "cluster-render"
+  },
+  "vehicleProfile": "turbo-ice",
+  "layout": {
+    "width": 1920,
+    "height": 720,
+    "background": "$background",
+    "reservedZones": [
+      {
+        "x": 730,
+        "y": 0,
+        "width": 460,
+        "height": 128,
+        "id": "cowl",
+        "name": "Top cowl (factory telltales)",
+        "kind": "factory"
+      },
+      {
+        "x": 1410,
+        "y": 262,
+        "width": 252,
+        "height": 192,
+        "id": "gear-bracket",
+        "name": "Gear bracket (factory gear display)",
+        "kind": "factory"
+      },
+      {
+        "x": 1770,
+        "y": 170,
+        "width": 150,
+        "height": 95,
+        "id": "edrive-box",
+        "name": "eDrive status box (hybrids)",
+        "kind": "factory"
+      },
+      {
+        "x": 560,
+        "y": 652,
+        "width": 960,
+        "height": 68,
+        "id": "telltales-bottom",
+        "name": "Bottom telltale strip",
+        "kind": "factory"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "width": 394.5454545454545,
+        "height": 217,
+        "id": "glass-corner-left",
+        "name": "Glass corner (left)",
+        "kind": "keep-clear",
+        "polygon": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 394.5454545454545,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 217
+          }
+        ]
+      },
+      {
+        "x": 1525.4545454545455,
+        "y": 0,
+        "width": 394.5454545454545,
+        "height": 217,
+        "id": "glass-corner-right",
+        "name": "Glass corner (right)",
+        "kind": "keep-clear",
+        "polygon": [
+          {
+            "x": 1920,
+            "y": 0
+          },
+          {
+            "x": 1525.4545454545455,
+            "y": 0
+          },
+          {
+            "x": 1920,
+            "y": 217
+          }
+        ]
+      },
+      {
+        "x": 416,
+        "y": 120,
+        "width": 1088,
+        "height": 480,
+        "id": "stock-map-window",
+        "name": "Stock map window (slot 0x100)",
+        "kind": "info"
+      },
+      {
+        "x": 0,
+        "y": 646,
+        "width": 1920,
+        "height": 74,
+        "id": "bottom-strip",
+        "name": "Bottom strip: the car's own (the car app cuts layouts here)",
+        "kind": "info"
+      },
+      {
+        "x": 793,
+        "y": 289,
+        "width": 246,
+        "height": 92,
+        "id": "m-box-left",
+        "name": "M cars: cluster box (approx. ±10 px)",
+        "kind": "info"
+      },
+      {
+        "x": 1223,
+        "y": 328,
+        "width": 171,
+        "height": 78,
+        "id": "m-box-right",
+        "name": "M cars: cluster box (approx. ±10 px)",
+        "kind": "info"
+      },
+      {
+        "x": 740,
+        "y": 128,
+        "width": 440,
+        "height": 19,
+        "id": "driver-camera",
+        "name": "Driver camera notch (cars with it, to y ≈ 147)",
+        "kind": "info"
+      }
+    ]
+  },
+  "palettes": {
+    "silver": {
+      "name": "Silver & orange",
+      "colors": {
+        "background": "#000000",
+        "surface": "#101114",
+        "text": "#f4f6f8",
+        "text-muted": "#9c9d9f",
+        "track": "#1c1c1c",
+        "success": "#40dc68",
+        "warning": "#ffd000",
+        "danger": "#ff2e26",
+        "speed": "#f4f6f8",
+        "cold": "#4fb4ff",
+        "line": "#70747a",
+        "accent": "#ff8a1e",
+        "tail": "#788290",
+        "head": "#f0faff",
+        "gear": "#ff961e",
+        "bar": "#d6e0ec",
+        "bar-low": "#858b92"
+      }
+    }
+  },
+  "palette": {
+    "default": "silver",
+    "byDriveMode": {},
+    "allowManual": true
+  },
+  "fonts": {
+    "default": {
+      "family": "sans"
+    },
+    "wide": {
+      "family": "display"
+    }
+  },
+  "textStyles": {},
+  "assets": {
+    "s5-scale": {
+      "type": "image",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA8wAAABACAYAAADPsv5QAAAFf0lEQVR42u3dz4skZxkH8O8sa1LUlrDgBlcjxBDsTZDtBImBKEPEg+QwkJNB0Ig57SGnPUT2HwiIOXgQIR6UhA0BA4IYMJKIikkwl0hnJHFclPxyFwMLGWNRqWx2tz10DTbL/OhhMlO705/Ppemap963qt56aJ55u/pNAAAAAAAAAGDX1U17qG7aU3XTHu+h78W6aU/2dN4n6qZdmrOxXqqb9kRPfZ+sm3axh36Pd/f3ITktp+W0nJbTclpOy+m+jUc5NB7l1HiU4z30vTge5WRP531iPMpc5fR4OFgaDwcneur75Hg4WOyh3+Pj4eDUeDi4qnL6wA73P5zk5iRHejj2Tye5tW7aooe+jyW5cc7+P3Jjd957/WFYJLm1G++9dqS7vw/P0TjLaTktp+W0nJbTclpOb5jT41Hk9D7O6fFwIKc/5oIZAAAA9iUFMwAAACiYAQAAQMEMAAAACmYAAABQMAMAAICCGQAAABTMAAAAoGAGAACA/VowryZ5I8n5Ho793SQrVVm0PfT99yRn5+xeOdud957qxnelG++9dr67v1fnaJzltJyW03JaTstpOS2nN8zphTsip/dxTi8sn5HTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwuwWXAAAAtmc8yh9chTnw3cFe9PK1dbY9urB85vsb3n/DwQ+TPDxD29rZQTtJckAWAAAAXDUUuVdJsaxgBgAAUCxrR8EMAACgWNbObMWyghkAAECxrB0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANi+BZcAgGtB3bSnr9h0Iclykseqsvhwk7gPk7yc5PGqLC5eEbNSlcUjU/seTPLTJNclea0qix/s4HjvTvJAkren26mb9nNJHkxyU9dP053Hz6uyaHcrDgDYvoMuAQDXkHeT/L77/Lo9yZ1JFpP8bpO4YZJ7kry5TtygbtqyKoume39bV3TutLj/Rlcsr+d7SQZJnkuymuRYkruTnEvyq12MAwC26YBLAMA15HxVFr+pyuLXSX68VvRuEfeTTeIOJPni1Pvbk4w/huMcJ3lqg7/dnOStqixOV2XxTCYz2mvbdzMOAFAwAzAn3u9eyy3iVrvXQ1dsPzdVJK8ZJvlbtp5B/nrdtKfrpr2ve3+0bton6qZ9KEmqsni+KotnN9j9uiT1dHPd6/W7HAcAKJgBmBNrX52+uEXc9VPPPE97L8lbawVz3bQ3JPlMkldn6PuPSd5JslQ37SeTfDPJpSS/2O5JVGUx7iMOAFAwA7C/fKJu2iN10x5Ncm+37V8zxp1dJ26U5HDdtDdNzTSPZihKLyd5MkmR5KEkdyV5tiqL84YIAOJHvwCgB4MkP5p63yR5cYa41UxmhdcrmO/riuUvZPLs87m6aWeZyX29btq/JPlSkv8kecbwAICCGQD68k6SXyb5VCa/Qr1SlcW/N4lLkg+S/KMqiwvrxP0zyX+TfDnJZ5O8sM3jWXsuusjkq9/tdpd1rJt2YQ/jAID4SjYA+9P7VVm8UpXFc5ksEzWsm7bcJO6Vqixe36BYXnvedznJ5zN5JvrVzL501F2ZLOH0Qlcs3z/jrheSVNOHkf+vF72bcQBAzDADMB9eSvLtTNZi/tMO2hkl+WqSj5K8NmOxfDDJtzJZ7/lnmcwwL9ZN+3xVFm9usfsbSY7VTftAJj88dtvU9t2MAwBihhmA+fBykstJvrLDdv7atbOy0Uz0Ou5NckOSp6uyuJTk6UzWXv7ODPs+nuRMknsymZW+Jcmfk/x2l+MAAAAAAAAAAAAAAAAAAAAAgB79D/hLo32DsVIlAAAAAElFTkSuQmCC",
+      "width": 972,
+      "height": 64,
+      "license": "MIT, Copyright (c) 2026 supercrossed; captions in Saira (SIL OFL 1.1)"
+    },
+    "s5-slant": {
+      "type": "image",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAA2CAYAAADQzyn5AAABEUlEQVR42sXTLTMHURiH4ctLEQRFEBRBUARBEQRFEARFEBRBWMG3EQRFEARFMEYRBEUQFEFQBEERHmV1/521vzPztDNzzX1eJlAYw62BV7WzkYKvUnBhPQVfpuDCWgq+SMGF1RR8noILKyn4LAUXllPwaQouLKXgkxRcWOwbHf/jviZVXFhIFP9LdY0w84liOEoVF+YSxb3e9ajF35hNFE/2VV0d5gszQxfDVB8vvDrOJ6aHLtaiTaK48NEe+6DF2gfWJIoL7+0XGxwuHKfgtxRcXe66L/g1BRcOU/BLCi4cpODnFFzYT8FPKbiwl4IfU3BhNwU/pODCTgq+T8GF7RR8l4ILWyn4JgUXNlPw9S/6AwHGtafy0037AAAAAElFTkSuQmCC",
+      "width": 30,
+      "height": 54,
+      "license": "MIT, Copyright (c) 2026 supercrossed; captions in Saira (SIL OFL 1.1)"
+    },
+    "s5-tray": {
+      "type": "image",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAX4AAAAfCAYAAADgBaa3AAADWUlEQVR42u3cTWgcZRzH8e+wEWooFDSKF4MEaxECRlSYjKxoCWJ8qSfBkx6kepM5DBYHtKiwaMlh68GDRcWDqCAeFBUleHB0HF+qjQYrRBuptUhtAxGTKFbXw7N4EcQX0mxmvp/jXvZh/w//fXhefhEDordvdBQ4D0mqpx+i+44eHYSBDA1K059dGf+GiGhqeN7pIalWZlfHoUevt4+LBqH5tzZ6AGmWj7y7tuOx5d+HL7tgaJmxs044SyTVypFfz2ful9Ho9ZWJkSsmryuqsljdyPFEG9z0J4CHgbFzWz/NTp69cMgpIqmO3l/bPnHqt61TwBHgwe5M51DjGn+a5TcBj/TH8BTwsVNDUs1dCdwF9IAHujOd12jKVk+a5fcAe4CTwH7gsPNBUgMcBz4HLgVuiZN2ryqLg7Ve8adZHhG2dnYB88AB4GfngqSG2QLsBsaBVwhbP73arfjTLL8Q6AI7gbeBp4HT1l9SA50GPgS2AjcCV8VJ+5OqLH6sTeNPs3ySsKWzA3geeNW6SxLzwApwAzAVJ+2FqiyObfrGn2b5bcCj/e96AvjAWkvSnxYJN31i4NY4aS9VZfHFpm38aZanwL3Ad/0V/6I1lqS/OAF8CmwHbo6T9paqLCo20+FumuXDhEPc6wnXNA8Qri9Jkv6+J+8mXPt8i3DouzrwK/40yy8hHOJOAm8Az1lLSfrHDhLidKaBJE7an1VlcWpgG3+a5TuBx4FR4Jn+P5Yk6d/5ElgiHPpOx0l7sSqLxYFr/GmW3wHsBdb6zd/4BUn6774lPG6dAHbFSXutKou5gWn8aZbnhH2prwnbPMetmST9b0vAR8AY4dD3nKosCjbycDfN8hHgIaANvAc8a50kaV3cCVwNFMDe7kzn5Blf8feTNbvA5cDLwEvWRZLWzRzhxe80cE2ctA9XZfH9GWv8/WTN/cA2wlXNd6yJJK27rwhb6dcSHnsdq8piYd0bv8maksSmTviMTNaUJBqV8NkyWVOSaFTCZ8tkTUmiUQmfLZM1JYlGJXy2TNaUJBqV8BmZrClJNCrhs2WypiTRqITPlsmakkSjEj5bJmtKEo1K+IzSLL8fuJ3wFPhJYNnfSpJqZRtwN3Ax8MJQ/8MXuzOdjr+NJNXWm/0Iff4A1t9BE/x4og4AAAAASUVORK5CYII=",
+      "width": 382,
+      "height": 31,
+      "license": "MIT, Copyright (c) 2026 supercrossed; captions in Saira (SIL OFL 1.1)"
+    },
+    "s5-left": {
+      "type": "image",
+      "data": "data:image/png;base64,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",
+      "width": 686,
+      "height": 448,
+      "license": "MIT, Copyright (c) 2026 supercrossed; captions in Saira (SIL OFL 1.1)"
+    },
+    "s5-right": {
+      "type": "image",
+      "data": "data:image/png;base64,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",
+      "width": 686,
+      "height": 412,
+      "license": "MIT, Copyright (c) 2026 supercrossed; captions in Saira (SIL OFL 1.1)"
+    },
+    "cruise": {
+      "type": "image",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAChElEQVR42u3VT4iXRRzH8Zeui3TRTJMuGuVAoVbYRQIPD+Spgi6h698kCR5XqDxkUZ26ZEWIBDaCl8y9hFGkdPA0dhCkErGDEo8kSGbiWikF5sp2mQceHn7Pb1ey9bJfeJiZ73zn+555ns98H+6WFVW5vqjK56eaOxMj+Kqoym1TDf4z9/dOJXwmnrsb8Bn5O6/CEczN/mH8haspxCP/G7gDDgdTiJtaYhxEgWW4H+O4hNMpxG9vG9yAH8U92XUT96YQ/y6q8gm8gg2Y3ZHvd3yG3SnE87cD3oxPWzFbsQRvNXxn8QMuZp0swko8mOfH8XoK8aPJgpdgbX4ez+7LWJj7I/g4hXiioyY8jdeyYGF/CvHlCcGtJE/hAAJuYSiFeGiCYrQAr2I+6tuxN4W4vdd16rLVDegAtkxCMwfwTit2uKjKlyZ14qIqH8a5PNyI5XgTO1OIH3aseS/H1LYDg/ggq35xCvFmPTmrY+fDuf06hTiSE3+PLzugQw3ocexKIR7Oc+uwIufcMxF4KLef1I4U4hcd0KXY37hOL6YQq0ZIxD6saYJn9Ej0GE7jjxTivD5Cmo3N2Jm1AC+0N1hU5UL8lodzUojXu078SG5PFVU5kE97q0fccTzZGL/bAzqAUfyMh/AovutS9fx6HcYwVlTlylbCZ1tQ+LwVs6Zen6FwX79vXCvvAo7lKnS2FXOlx7qrrfGPOJj7z2ToWD/wxTp5+wfRENqJoirfxxu4gbdTiL+2Ys5gUz79aHb/0k9cD6BOsiCFODqBwP5JIY73iVmBk7iWQpzbWblSiJeycGB9vzKVQrzRD5ptXW6/aTpn9Sl9g81X8x/sDH7KOadt2qbtztu/7vjaqjZly6sAAAAASUVORK5CYII=",
+      "width": 30,
+      "height": 30,
+      "license": "MIT, Copyright (c) 2026 supercrossed; captions in Saira (SIL OFL 1.1)"
+    }
+  },
+  "animations": {
+    "frame-gear": {
+      "name": "Frame in the gear colour",
+      "duration": 400,
+      "easing": "linear",
+      "loop": true,
+      "direction": "normal",
+      "tracks": [
+        {
+          "property": "props.stroke.color",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": "$gear"
+            },
+            {
+              "t": 1,
+              "value": "$gear"
+            }
+          ]
+        }
+      ]
+    },
+    "fill-gear": {
+      "name": "Filled in the gear colour",
+      "duration": 400,
+      "easing": "linear",
+      "loop": true,
+      "direction": "normal",
+      "tracks": [
+        {
+          "property": "props.fill",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": "$gear"
+            },
+            {
+              "t": 1,
+              "value": "$gear"
+            }
+          ]
+        }
+      ]
+    },
+    "text-gear": {
+      "name": "Text in the gear colour",
+      "duration": 400,
+      "easing": "linear",
+      "loop": true,
+      "direction": "normal",
+      "tracks": [
+        {
+          "property": "props.style.color",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": "$gear"
+            },
+            {
+              "t": 1,
+              "value": "$gear"
+            }
+          ]
+        }
+      ]
+    },
+    "text-dark": {
+      "name": "Text in black",
+      "duration": 400,
+      "easing": "linear",
+      "loop": true,
+      "direction": "normal",
+      "tracks": [
+        {
+          "property": "props.style.color",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": "#000000"
+            },
+            {
+              "t": 1,
+              "value": "#000000"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "id": "bg",
+      "name": "Background",
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 720,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": true,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "rect",
+      "props": {
+        "fill": "$background",
+        "radius": 0
+      }
+    },
+    {
+      "id": "shift-lights",
+      "x": 420,
+      "y": 50,
+      "width": 1080,
+      "height": 10,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.rpm",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "indicator.shiftlights",
+      "props": {
+        "count": 3,
+        "shape": "rect",
+        "gap": 5,
+        "from": 4205,
+        "to": 6752,
+        "flashAbove": 6700,
+        "flashRateHz": 8,
+        "colors": ["#34dc60", "$danger", "#3878ff"],
+        "offColor": "#141414",
+        "symmetric": false,
+        "glow": false
+      }
+    },
+    {
+      "id": "art-s5-scale",
+      "x": 494,
+      "y": 86,
+      "width": 972,
+      "height": 64,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": true,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "image",
+      "props": {
+        "asset": "s5-scale",
+        "fit": "stretch",
+        "edits": {
+          "rotate": 0,
+          "flipH": false,
+          "flipV": false,
+          "brightness": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "hue": 0,
+          "temperature": 0,
+          "sharpen": 0,
+          "blur": 0,
+          "invert": false,
+          "grayscale": false,
+          "vignette": 0,
+          "radius": 0,
+          "strokes": []
+        },
+        "speed": 1
+      }
+    },
+    {
+      "id": "revs",
+      "x": 420,
+      "y": 68,
+      "width": 440,
+      "height": 52,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.rpm",
+        "min": -489.7959183673469,
+        "max": 3102.0408163265306,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.06,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": false,
+          "color": "$track",
+          "radius": 4
+        },
+        "fill": {
+          "color": {
+            "type": "linear",
+            "angle": 0,
+            "stops": [
+              {
+                "offset": 0,
+                "color": "#4a5058"
+              },
+              {
+                "offset": 1,
+                "color": "$head"
+              }
+            ]
+          },
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "revs-mid",
+      "x": 860,
+      "y": 68,
+      "width": 355,
+      "height": 52,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.rpm",
+        "min": 3102.0408163265306,
+        "max": 6000,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.06,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": false,
+          "color": "$track",
+          "radius": 4
+        },
+        "fill": {
+          "color": "$head",
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "revs-high",
+      "x": 1215,
+      "y": 68,
+      "width": 245,
+      "height": 52,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.rpm",
+        "min": 6000,
+        "max": 8000,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.06,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": false,
+          "color": "$track",
+          "radius": 4
+        },
+        "fill": {
+          "color": "$warning",
+          "radius": 0,
+          "mode": "segments",
+          "segments": 49,
+          "segmentGap": 0,
+          "zones": [
+            {
+              "from": 7000,
+              "to": 8000,
+              "color": "$danger"
+            }
+          ]
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "ticks-1",
+      "x": 449.38,
+      "y": 89,
+      "width": 980,
+      "height": 10,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.rpm",
+        "min": -250,
+        "max": 7750,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.06,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": false,
+          "color": "$track",
+          "radius": 4
+        },
+        "fill": {
+          "color": "#000000",
+          "radius": 0,
+          "mode": "segments",
+          "segments": 8,
+          "segmentGap": 120.9,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "ticks-2",
+      "x": 480,
+      "y": 89,
+      "width": 980,
+      "height": 10,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.rpm",
+        "min": 0,
+        "max": 8000,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.06,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": false,
+          "color": "$track",
+          "radius": 4
+        },
+        "fill": {
+          "color": "#000000",
+          "radius": 0,
+          "mode": "segments",
+          "segments": 8,
+          "segmentGap": 120.9,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "ticks-3",
+      "x": 510.63,
+      "y": 89,
+      "width": 980,
+      "height": 10,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.rpm",
+        "min": 250,
+        "max": 8250,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.06,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": false,
+          "color": "$track",
+          "radius": 4
+        },
+        "fill": {
+          "color": "#000000",
+          "radius": 0,
+          "mode": "segments",
+          "segments": 8,
+          "segmentGap": 120.9,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "art-s5-slant",
+      "x": 418,
+      "y": 67,
+      "width": 30,
+      "height": 54,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": true,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "image",
+      "props": {
+        "asset": "s5-slant",
+        "fit": "stretch",
+        "edits": {
+          "rotate": 0,
+          "flipH": false,
+          "flipV": false,
+          "brightness": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "hue": 0,
+          "temperature": 0,
+          "sharpen": 0,
+          "blur": 0,
+          "invert": false,
+          "grayscale": false,
+          "vignette": 0,
+          "radius": 0,
+          "strokes": []
+        },
+        "speed": 1
+      }
+    },
+    {
+      "id": "rev-0",
+      "x": 460,
+      "y": 80.4,
+      "width": 40,
+      "height": 27,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [
+        {
+          "clip": "text-dark",
+          "trigger": {
+            "on": "while",
+            "condition": {
+              "signal": "engine.rpm",
+              "op": "gte",
+              "value": 0
+            }
+          },
+          "delay": 0
+        }
+      ],
+      "type": "text",
+      "props": {
+        "text": "0",
+        "style": {
+          "font": "default",
+          "size": 36,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "rev-1",
+      "x": 582.5,
+      "y": 80.4,
+      "width": 40,
+      "height": 27,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [
+        {
+          "clip": "text-dark",
+          "trigger": {
+            "on": "while",
+            "condition": {
+              "signal": "engine.rpm",
+              "op": "gte",
+              "value": 1000
+            }
+          },
+          "delay": 0
+        }
+      ],
+      "type": "text",
+      "props": {
+        "text": "1",
+        "style": {
+          "font": "default",
+          "size": 36,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "rev-2",
+      "x": 705,
+      "y": 80.4,
+      "width": 40,
+      "height": 27,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [
+        {
+          "clip": "text-dark",
+          "trigger": {
+            "on": "while",
+            "condition": {
+              "signal": "engine.rpm",
+              "op": "gte",
+              "value": 2000
+            }
+          },
+          "delay": 0
+        }
+      ],
+      "type": "text",
+      "props": {
+        "text": "2",
+        "style": {
+          "font": "default",
+          "size": 36,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "rev-3",
+      "x": 827.5,
+      "y": 80.4,
+      "width": 40,
+      "height": 27,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [
+        {
+          "clip": "text-dark",
+          "trigger": {
+            "on": "while",
+            "condition": {
+              "signal": "engine.rpm",
+              "op": "gte",
+              "value": 3000
+            }
+          },
+          "delay": 0
+        }
+      ],
+      "type": "text",
+      "props": {
+        "text": "3",
+        "style": {
+          "font": "default",
+          "size": 36,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "rev-4",
+      "x": 950,
+      "y": 80.4,
+      "width": 40,
+      "height": 27,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [
+        {
+          "clip": "text-dark",
+          "trigger": {
+            "on": "while",
+            "condition": {
+              "signal": "engine.rpm",
+              "op": "gte",
+              "value": 4000
+            }
+          },
+          "delay": 0
+        }
+      ],
+      "type": "text",
+      "props": {
+        "text": "4",
+        "style": {
+          "font": "default",
+          "size": 36,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "rev-5",
+      "x": 1072.5,
+      "y": 80.4,
+      "width": 40,
+      "height": 27,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [
+        {
+          "clip": "text-dark",
+          "trigger": {
+            "on": "while",
+            "condition": {
+              "signal": "engine.rpm",
+              "op": "gte",
+              "value": 5000
+            }
+          },
+          "delay": 0
+        }
+      ],
+      "type": "text",
+      "props": {
+        "text": "5",
+        "style": {
+          "font": "default",
+          "size": 36,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "rev-6",
+      "x": 1195,
+      "y": 80.4,
+      "width": 40,
+      "height": 27,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [
+        {
+          "clip": "text-dark",
+          "trigger": {
+            "on": "while",
+            "condition": {
+              "signal": "engine.rpm",
+              "op": "gte",
+              "value": 6000
+            }
+          },
+          "delay": 0
+        }
+      ],
+      "type": "text",
+      "props": {
+        "text": "6",
+        "style": {
+          "font": "default",
+          "size": 36,
+          "weight": "bold",
+          "color": "$warning",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "rev-7",
+      "x": 1317.5,
+      "y": 80.4,
+      "width": 40,
+      "height": 27,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [
+        {
+          "clip": "text-dark",
+          "trigger": {
+            "on": "while",
+            "condition": {
+              "signal": "engine.rpm",
+              "op": "gte",
+              "value": 7000
+            }
+          },
+          "delay": 0
+        }
+      ],
+      "type": "text",
+      "props": {
+        "text": "7",
+        "style": {
+          "font": "default",
+          "size": 36,
+          "weight": "bold",
+          "color": "$danger",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "rev-8",
+      "x": 1440,
+      "y": 80.4,
+      "width": 40,
+      "height": 27,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [
+        {
+          "clip": "text-dark",
+          "trigger": {
+            "on": "while",
+            "condition": {
+              "signal": "engine.rpm",
+              "op": "gte",
+              "value": 8000
+            }
+          },
+          "delay": 0
+        }
+      ],
+      "type": "text",
+      "props": {
+        "text": "8",
+        "style": {
+          "font": "default",
+          "size": 36,
+          "weight": "bold",
+          "color": "$danger",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "art-s5-tray",
+      "x": 769,
+      "y": 478,
+      "width": 382,
+      "height": 31,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": true,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "image",
+      "props": {
+        "asset": "s5-tray",
+        "fit": "stretch",
+        "edits": {
+          "rotate": 0,
+          "flipH": false,
+          "flipV": false,
+          "brightness": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "hue": 0,
+          "temperature": 0,
+          "sharpen": 0,
+          "blur": 0,
+          "invert": false,
+          "grayscale": false,
+          "vignette": 0,
+          "radius": 0,
+          "strokes": []
+        },
+        "speed": 1
+      }
+    },
+    {
+      "id": "oil-bar",
+      "x": 1388,
+      "y": 256,
+      "width": 16,
+      "height": 150,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.oil.temp",
+        "min": 67,
+        "max": 150,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.06,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "vertical",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": {
+            "type": "linear",
+            "angle": 270,
+            "stops": [
+              {
+                "offset": 0,
+                "color": "$bar-low"
+              },
+              {
+                "offset": 1,
+                "color": "$bar"
+              }
+            ]
+          },
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": [
+            {
+              "from": 67,
+              "to": 77,
+              "color": "$cold"
+            },
+            {
+              "from": 120,
+              "to": 130,
+              "color": "$warning"
+            },
+            {
+              "from": 130,
+              "to": 150,
+              "color": "$danger"
+            }
+          ]
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "water-bar",
+      "x": 1480,
+      "y": 256,
+      "width": 16,
+      "height": 150,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.coolant.temp",
+        "min": 88,
+        "max": 130,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.06,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "vertical",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": {
+            "type": "linear",
+            "angle": 270,
+            "stops": [
+              {
+                "offset": 0,
+                "color": "$bar-low"
+              },
+              {
+                "offset": 1,
+                "color": "$bar"
+              }
+            ]
+          },
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": [
+            {
+              "from": 113,
+              "to": 117,
+              "color": "$warning"
+            },
+            {
+              "from": 117,
+              "to": 130,
+              "color": "$danger"
+            }
+          ]
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "trans-bar",
+      "x": 1580,
+      "y": 256,
+      "width": 48,
+      "height": 150,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "transmission.oil.temp",
+        "min": 20,
+        "max": 140,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.06,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "vertical",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": {
+            "type": "linear",
+            "angle": 270,
+            "stops": [
+              {
+                "offset": 0,
+                "color": "$bar-low"
+              },
+              {
+                "offset": 1,
+                "color": "$bar"
+              }
+            ]
+          },
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": [
+            {
+              "from": 20,
+              "to": 50,
+              "color": "$cold"
+            },
+            {
+              "from": 110,
+              "to": 120,
+              "color": "$warning"
+            },
+            {
+              "from": 120,
+              "to": 140,
+              "color": "$danger"
+            }
+          ]
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "fuel-bar",
+      "x": 1694,
+      "y": 256,
+      "width": 48,
+      "height": 150,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "fuel.level",
+        "min": 0,
+        "max": 100,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.06,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "vertical",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": {
+            "type": "linear",
+            "angle": 270,
+            "stops": [
+              {
+                "offset": 0,
+                "color": "$bar-low"
+              },
+              {
+                "offset": 1,
+                "color": "$bar"
+              }
+            ]
+          },
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": [
+            {
+              "from": 0,
+              "to": 12,
+              "color": "$danger"
+            },
+            {
+              "from": 12,
+              "to": 20,
+              "color": "$warning"
+            }
+          ]
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "art-s5-left",
+      "x": 45,
+      "y": 193,
+      "width": 686,
+      "height": 448,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": true,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "image",
+      "props": {
+        "asset": "s5-left",
+        "fit": "stretch",
+        "edits": {
+          "rotate": 0,
+          "flipH": false,
+          "flipV": false,
+          "brightness": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "hue": 0,
+          "temperature": 0,
+          "sharpen": 0,
+          "blur": 0,
+          "invert": false,
+          "grayscale": false,
+          "vignette": 0,
+          "radius": 0,
+          "strokes": []
+        },
+        "speed": 1
+      }
+    },
+    {
+      "id": "art-s5-right",
+      "x": 1189,
+      "y": 231,
+      "width": 686,
+      "height": 412,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": true,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "image",
+      "props": {
+        "asset": "s5-right",
+        "fit": "stretch",
+        "edits": {
+          "rotate": 0,
+          "flipH": false,
+          "flipV": false,
+          "brightness": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "hue": 0,
+          "temperature": 0,
+          "sharpen": 0,
+          "blur": 0,
+          "invert": false,
+          "grayscale": false,
+          "vignette": 0,
+          "radius": 0,
+          "strokes": []
+        },
+        "speed": 1
+      }
+    },
+    {
+      "id": "oil",
+      "x": 1351,
+      "y": 202.7,
+      "width": 90,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.oil.temp",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0",
+        "showUnit": false,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "font": "default",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 21,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [
+          {
+            "from": -40,
+            "to": 77,
+            "color": "$cold"
+          },
+          {
+            "from": 120,
+            "to": 130,
+            "color": "$warning"
+          },
+          {
+            "from": 130,
+            "to": 250,
+            "color": "$danger"
+          }
+        ],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    },
+    {
+      "id": "water",
+      "x": 1443,
+      "y": 202.7,
+      "width": 90,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.coolant.temp",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0",
+        "showUnit": false,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "font": "default",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 21,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [
+          {
+            "from": -40,
+            "to": 70,
+            "color": "$cold"
+          },
+          {
+            "from": 113,
+            "to": 117,
+            "color": "$warning"
+          },
+          {
+            "from": 117,
+            "to": 250,
+            "color": "$danger"
+          }
+        ],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    },
+    {
+      "id": "trans",
+      "x": 1559,
+      "y": 202.7,
+      "width": 90,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "transmission.oil.temp",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0",
+        "showUnit": false,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "font": "default",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 21,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [
+          {
+            "from": -40,
+            "to": 50,
+            "color": "$cold"
+          },
+          {
+            "from": 110,
+            "to": 120,
+            "color": "$warning"
+          },
+          {
+            "from": 120,
+            "to": 250,
+            "color": "$danger"
+          }
+        ],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    },
+    {
+      "id": "fuel",
+      "x": 1673,
+      "y": 202.7,
+      "width": 90,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "fuel.level",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0",
+        "showUnit": false,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "font": "default",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 21,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [
+          {
+            "from": 0,
+            "to": 12,
+            "color": "$danger"
+          },
+          {
+            "from": 12,
+            "to": 20,
+            "color": "$warning"
+          }
+        ],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    },
+    {
+      "id": "oil-unit",
+      "x": 1366,
+      "y": 231.25,
+      "width": 60,
+      "height": 11,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "°C",
+        "style": {
+          "font": "default",
+          "size": 15,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "water-unit",
+      "x": 1458,
+      "y": 231.25,
+      "width": 60,
+      "height": 11,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "°C",
+        "style": {
+          "font": "default",
+          "size": 15,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "trans-unit",
+      "x": 1574,
+      "y": 231.25,
+      "width": 60,
+      "height": 11,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "°C",
+        "style": {
+          "font": "default",
+          "size": 15,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "trip",
+      "x": 390,
+      "y": 289.7,
+      "width": 200,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "vehicle.trip.distance",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0.0",
+        "showUnit": true,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "font": "default",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "right",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 21,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "right",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    },
+    {
+      "id": "range-row",
+      "x": 390,
+      "y": 355.7,
+      "width": 200,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "vehicle.range",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0",
+        "showUnit": true,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "font": "default",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "right",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 21,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "right",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [
+          {
+            "from": 0,
+            "to": 60,
+            "color": "$danger"
+          },
+          {
+            "from": 60,
+            "to": 100,
+            "color": "$warning"
+          }
+        ],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    },
+    {
+      "id": "gear",
+      "x": 848,
+      "y": 211.65,
+      "width": 224,
+      "height": 245,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "transmission.gear",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value}",
+        "style": {
+          "font": "default",
+          "size": 331,
+          "weight": "medium",
+          "color": "$gear",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "program-box",
+      "x": 1076,
+      "y": 312,
+      "width": 42,
+      "height": 42,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "visibleWhen": {
+        "not": {
+          "any": [
+            {
+              "signal": "transmission.gear",
+              "op": "eq",
+              "value": "P"
+            },
+            {
+              "signal": "transmission.gear",
+              "op": "eq",
+              "value": "R"
+            },
+            {
+              "signal": "transmission.gear",
+              "op": "eq",
+              "value": "N"
+            },
+            {
+              "signal": "transmission.gear",
+              "op": "eq",
+              "value": "D"
+            }
+          ]
+        }
+      },
+      "animations": [
+        {
+          "clip": "frame-gear",
+          "trigger": {
+            "on": "while",
+            "condition": {
+              "any": [
+                {
+                  "signal": "transmission.mode",
+                  "op": "eq",
+                  "value": "S"
+                },
+                {
+                  "signal": "transmission.mode",
+                  "op": "eq",
+                  "value": "M"
+                }
+              ]
+            }
+          },
+          "delay": 0
+        },
+        {
+          "clip": "fill-gear",
+          "trigger": {
+            "on": "while",
+            "condition": {
+              "signal": "transmission.mode",
+              "op": "eq",
+              "value": "M"
+            }
+          },
+          "delay": 0
+        }
+      ],
+      "type": "rect",
+      "props": {
+        "fill": "$background",
+        "stroke": {
+          "color": "$line",
+          "width": 2.2,
+          "cap": "butt"
+        },
+        "radius": 7
+      }
+    },
+    {
+      "id": "program",
+      "x": 1075,
+      "y": 319.9,
+      "width": 44,
+      "height": 27,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "transmission.mode",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "visibleWhen": {
+        "not": {
+          "any": [
+            {
+              "signal": "transmission.gear",
+              "op": "eq",
+              "value": "P"
+            },
+            {
+              "signal": "transmission.gear",
+              "op": "eq",
+              "value": "R"
+            },
+            {
+              "signal": "transmission.gear",
+              "op": "eq",
+              "value": "N"
+            },
+            {
+              "signal": "transmission.gear",
+              "op": "eq",
+              "value": "D"
+            }
+          ]
+        }
+      },
+      "animations": [
+        {
+          "clip": "text-gear",
+          "trigger": {
+            "on": "while",
+            "condition": {
+              "signal": "transmission.mode",
+              "op": "eq",
+              "value": "S"
+            }
+          },
+          "delay": 0
+        },
+        {
+          "clip": "text-dark",
+          "trigger": {
+            "on": "while",
+            "condition": {
+              "signal": "transmission.mode",
+              "op": "eq",
+              "value": "M"
+            }
+          },
+          "delay": 0
+        }
+      ],
+      "type": "text",
+      "props": {
+        "text": "{value}",
+        "style": {
+          "font": "default",
+          "size": 36,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "speed",
+      "x": 840,
+      "y": 514.15,
+      "width": 240,
+      "height": 82,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "vehicle.speed",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value}",
+        "style": {
+          "font": "default",
+          "size": 111,
+          "weight": "light",
+          "color": "$speed",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "speed-unit",
+      "x": 900,
+      "y": 606.65,
+      "width": 120,
+      "height": 16,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "km/h",
+        "style": {
+          "font": "default",
+          "size": 21,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "power-bar",
+      "x": 780,
+      "y": 637,
+      "width": 360,
+      "height": 6,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.power",
+        "min": 0,
+        "max": 280,
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0.06,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "gauge.bar",
+      "props": {
+        "orientation": "horizontal",
+        "direction": "forward",
+        "track": {
+          "show": true,
+          "color": "$track",
+          "radius": 0
+        },
+        "fill": {
+          "color": {
+            "type": "linear",
+            "angle": 0,
+            "stops": [
+              {
+                "offset": 0,
+                "color": "$tail"
+              },
+              {
+                "offset": 1,
+                "color": "$head"
+              }
+            ]
+          },
+          "radius": 0,
+          "mode": "solid",
+          "segments": 20,
+          "segmentGap": 3,
+          "zones": []
+        },
+        "ticks": {
+          "show": false,
+          "count": 5,
+          "color": "$text",
+          "length": 8,
+          "width": 2,
+          "side": "after"
+        },
+        "labels": {
+          "show": false,
+          "style": {
+            "font": "default",
+            "size": 18,
+            "weight": "regular",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle",
+            "letterSpacing": 0,
+            "uppercase": false
+          },
+          "format": "0",
+          "divisor": 1,
+          "offset": 16
+        },
+        "marker": {
+          "show": false,
+          "value": 0,
+          "color": "$text",
+          "width": 3
+        },
+        "glow": {
+          "show": false,
+          "color": "$accent",
+          "blur": 14
+        }
+      }
+    },
+    {
+      "id": "boost",
+      "x": 1342,
+      "y": 525.7,
+      "width": 200,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "engine.boost",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0.0",
+        "showUnit": true,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "font": "default",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 21,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [
+          {
+            "from": 0.97,
+            "to": 1.35,
+            "color": "$warning"
+          },
+          {
+            "from": 1.35,
+            "to": 3,
+            "color": "$danger"
+          }
+        ],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    },
+    {
+      "id": "range",
+      "x": 1581,
+      "y": 525.7,
+      "width": 160,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "vehicle.range",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0",
+        "showUnit": true,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "font": "default",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 21,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [
+          {
+            "from": 0,
+            "to": 60,
+            "color": "$danger"
+          },
+          {
+            "from": 60,
+            "to": 100,
+            "color": "$warning"
+          }
+        ],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    },
+    {
+      "id": "mode",
+      "x": 1462,
+      "y": 627.65,
+      "width": 212,
+      "height": 16,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "drive.mode",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "hide"
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value}",
+        "style": {
+          "font": "default",
+          "size": 21,
+          "weight": "medium",
+          "color": "$text",
+          "align": "right",
+          "baseline": "alphabetic",
+          "letterSpacing": 1,
+          "uppercase": true
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    },
+    {
+      "id": "outside",
+      "x": 44,
+      "y": 595.9,
+      "width": 150,
+      "height": 27,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "environment.outside.temp",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "animations": [],
+      "type": "value.digital",
+      "props": {
+        "format": "0",
+        "showUnit": true,
+        "label": "",
+        "layout": "inline",
+        "valueStyle": {
+          "font": "default",
+          "size": 36,
+          "weight": "bold",
+          "color": "$text",
+          "align": "left",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "unitStyle": {
+          "font": "default",
+          "size": 21,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "labelStyle": {
+          "font": "default",
+          "size": 20,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle",
+          "letterSpacing": 0,
+          "uppercase": true
+        },
+        "zones": [
+          {
+            "from": -50,
+            "to": 3,
+            "color": "$cold"
+          }
+        ],
+        "radius": 0,
+        "padding": 0,
+        "tabular": true
+      }
+    },
+    {
+      "id": "clock",
+      "x": 1726,
+      "y": 595.9,
+      "width": 150,
+      "height": 27,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "animations": [],
+      "type": "clock",
+      "props": {
+        "format": "24h",
+        "showSeconds": false,
+        "showSuffix": false,
+        "style": {
+          "font": "default",
+          "size": 36,
+          "weight": "bold",
+          "color": "$text",
+          "align": "right",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "blinkColon": false
+      }
+    },
+    {
+      "id": "cruise-icon",
+      "x": 771,
+      "y": 560,
+      "width": 30,
+      "height": 30,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "visibleWhen": {
+        "signal": "vehicle.cruise.active",
+        "op": "eq",
+        "value": true
+      },
+      "animations": [],
+      "type": "image",
+      "props": {
+        "asset": "cruise",
+        "fit": "stretch",
+        "edits": {
+          "rotate": 0,
+          "flipH": false,
+          "flipV": false,
+          "brightness": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "hue": 0,
+          "temperature": 0,
+          "sharpen": 0,
+          "blur": 0,
+          "invert": false,
+          "grayscale": false,
+          "vignette": 0,
+          "radius": 0,
+          "strokes": []
+        },
+        "speed": 1
+      }
+    },
+    {
+      "id": "cruise",
+      "x": 809,
+      "y": 564.7,
+      "width": 60,
+      "height": 21,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "anchor": "top-left",
+      "binding": {
+        "signal": "vehicle.cruise.speed",
+        "scale": 1,
+        "offset": 0,
+        "clamp": true,
+        "smoothing": 0,
+        "fallback": "dash"
+      },
+      "visibleWhen": {
+        "signal": "vehicle.cruise.active",
+        "op": "eq",
+        "value": true
+      },
+      "animations": [],
+      "type": "text",
+      "props": {
+        "text": "{value}",
+        "style": {
+          "font": "default",
+          "size": 28,
+          "weight": "bold",
+          "color": "$text",
+          "align": "left",
+          "baseline": "alphabetic",
+          "letterSpacing": 0,
+          "uppercase": false
+        },
+        "format": "0",
+        "clip": false,
+        "wrap": false,
+        "lineHeight": 1.2
+      }
+    }
+  ],
+  "options": [],
+  "meta": {
+    "tags": ["community", "converted"]
+  }
+}
