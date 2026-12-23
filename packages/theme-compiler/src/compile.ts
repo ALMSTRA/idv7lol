@@ -3,7 +3,6 @@ import {
   convertThemeUnits,
   getDisplayProfile,
   parseTheme,
-  type Theme,
   type UnitChoice,
 } from '@idv7lol/theme-schema';
 import {
