@@ -12,7 +12,8 @@
  *
  * The fuel level, fuel range and odometer come from the cluster
  * (KombiIF.statusRangeTankStatus) and, for the percentage, from the engine
- * unit over the kit's read-only diagnostic link (fuel.js says how).
+ * unit over the kit's read-only diagnostic link (fuel.js says how). Tyre pressures, the speed limit,
+ * the 12 V voltage and the hybrid battery's values are car_extra.js's.
  *
  * Nothing here is written to the car; every field is read-only.
  */
@@ -39,6 +40,7 @@ const {
   cruiseHudOf,
 } = require('./signals');
 const { FuelGauge, CarAwake, RefuelTrip, parseTank } = require('./fuel');
+const { CarExtra } = require('./car_extra');
 
 /** The engine unit's fuel level: OBD-II PID 2F, A x 100 / 255 (a public standard, no BMW table). */
 const FUEL_OBD = {
@@ -157,8 +159,8 @@ function startFuel(ctx, log, deps) {
     if (link && link.wake) link.wake(FUEL_OBD.ecu);
     lastAsk = -Infinity;
   };
-  /** { reader, ready } of the shared link, or null. */
-  const diag = () => (open() ? { reader, ready } : null);
+  /** { reader, ready, link } of the shared link, or null. */
+  const diag = () => (open() ? { reader, ready, link } : null);
   return { gauge, ask, wake, diag };
 }
 
@@ -315,11 +317,21 @@ function startVehicle(ctx, opts) {
   const trip = startTrip(ctx, ctx.log);
   const boost = startBoost(fuel, store, ctx.log);
   let boostSportAt = -Infinity; // the sport display last gave a boost
+  let awakeWas = null; // the car is on, as CarAwake last said
   let tank = null; // the cluster's last tank values (fuel.js parseTank)
   const flag = (id, v) => {
     if (v !== null) store.set(id, v);
   };
-  const extra = {
+  // Tyres, speed limit, 12 V, intake air, load and the hybrid battery (car_extra.js). opts.wanted():
+  // the signals the theme on show uses, the only ones a control unit is asked for.
+  const more = new CarExtra({
+    store,
+    log: ctx.log,
+    diag: fuel.diag,
+    wanted: (opts && opts.wanted) || (() => []),
+    calibrate,
+  });
+  const extra = Object.assign(more.handlers(), {
     'de.bmw.infotainment.KombiIF': {
       statusRangeTankStatus: (v) => {
         seen('statusRangeTankStatus', v);
@@ -469,13 +481,17 @@ function startVehicle(ctx, opts) {
         if (typeof t === 'number' && t !== 255) store.set('transmission.oil.temp', t - 48);
       },
     },
-  };
+  });
   const car = new Car(
     ctx,
     ['rpm', 'speed', 'accel', 'temps', 'gear', 'torque', 'condition'],
     extra,
   );
   if (opts && opts.redline) car.setRedline(opts.redline);
+  let tyres = null; // the tyres' watch, once it is up
+  more.start(ctx.signals).then((s) => {
+    tyres = s;
+  });
   // The car says which way it indicates, not each flash: the turn signals flash here at the cluster's
   // own rate (signals.js FLASH_MS), lit together for hazards. Ticks every 40 ms for clean edges.
   setInterval(() => {
@@ -495,7 +511,9 @@ function startVehicle(ctx, opts) {
       return; // (no car yet)
     }
     const now = Date.now();
-    boost.tick(now, typeof d.rpm === 'number' && d.rpm > 400 && now - boostSportAt > 3000);
+    const running = typeof d.rpm === 'number' && d.rpm > 400;
+    boost.tick(now, running && now - boostSportAt > 3000);
+    more.tick(now, { on: awakeWas === true, running });
   }, 50);
   car.onSample((d, t) => {
     if (typeof d.rpm === 'number') store.set('engine.rpm', d.rpm, t);
@@ -517,6 +535,11 @@ function startVehicle(ctx, opts) {
       store.set('fuel.level', 62, t);
       store.set('vehicle.range', 410, t);
       store.set('electrical.battery.voltage', 14.1, t);
+      ['fl', 'fr', 'rl', 'rr'].forEach((k, i) =>
+        store.set('chassis.tyre.pressure.' + k, i < 2 ? 2.3 : 2.5, t),
+      );
+      store.set('vehicle.speed.limit', 80, t);
+      store.set('engine.intake.temp', 32, t);
       if (!store.get('environment.outside.temp')) store.set('environment.outside.temp', 18, t);
       if (!store.get('engine.boost'))
         store.set(
@@ -536,7 +559,6 @@ function startVehicle(ctx, opts) {
   // live the last ones are published again every second; the layout would take them for stale.
   let fuelSrc = '';
   const awake = new CarAwake();
-  let awakeWas = null;
   setInterval(() => {
     const now = Date.now();
     const d = car.data();
@@ -560,6 +582,7 @@ function startVehicle(ctx, opts) {
     }
     if (on) fuel.ask(now);
     fuel.gauge.tick(now);
+    more.publish(now, !!carUnits && carUnits.speed === 'mph');
     if (tank) {
       if (tank.litres !== null) store.set('fuel.volume', tank.litres, now);
       if (tank.rangeKm !== null) store.set('vehicle.range', tank.rangeKm, now);
@@ -606,6 +629,7 @@ function startVehicle(ctx, opts) {
     fuel: fuelText(),
     demo: !!car.data().demo,
     providers: car.subs
+      .concat(tyres ? [tyres] : [])
       .map((s) => s.iface.split('.').pop() + (s.available ? ' ok' : s.error ? ' error' : ' -'))
       .join(', '),
     raw,
@@ -620,7 +644,7 @@ function startVehicle(ctx, opts) {
     status,
     /** { speed: 'kmh' | 'mph', consumption } as the car's board computer shows them, or null. */
     carUnits: () => carUnits,
-    stop: () => Promise.all(car.subs.map((s) => s.shutdown())),
+    stop: () => Promise.all(car.subs.concat(tyres ? [tyres] : []).map((s) => s.shutdown())),
   };
 }
 

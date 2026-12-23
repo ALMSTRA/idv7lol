@@ -44,9 +44,15 @@ speed, coolant and oil temperature, torque, longitudinal/lateral acceleration, g
 programme, drive mode, boost (cars with the sport display), outside temperature, gearbox oil
 (optional interface), and fuel level, fuel range, odometer and reserve warning (optional
 interfaces: the cluster's `KombiIF.statusRangeTankStatus`, plus the engine unit's OBD-II PID 2F
-for the percentage; not tested in a vehicle yet). Not yet mapped: the electric range, 12 V
-battery, lights, cruise, hybrid values, tyre pressures, time signals (the clock uses the unit
-clock plus a UTC offset setting).
+for the percentage). Also mapped, from the car's body and display services: turn signals, beams,
+rear fog light, handbrake, cruise control, DSC mode and average consumption. Since car app 0.2.37,
+not tested in a vehicle yet: tyre pressures (`TPMS`, read every 10 s), the speed limit the camera
+reads (`TrafficSignRecognition`; left out on a car set to miles), and, asked of the control units
+only while the theme on show uses them, the 12 V voltage, intake air temperature, engine load and a
+hybrid battery's charge, power and temperature (`apps/idv7lol/car_extra.js` names each source).
+Not yet mapped: the electric range, the hybrid mode, oil and fuel pressure, instant consumption,
+brake, steering angle, yaw rate, time signals (the clock uses the unit clock plus a UTC offset
+setting).
 
 `KombiIF.statusRangeTankStatus` as one car sent it (G05 X5 xDrive45e, I-step
 `P18_23w44.2-1-3`, 69 l tank full): `fluidLevelFuelTank` 68 (litres), `fluidLevelFuelTankLeftHand`

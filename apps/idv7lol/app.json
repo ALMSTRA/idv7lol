@@ -2,7 +2,7 @@
   "id": "idv7lol",
   "title": "idv7lol",
   "description": "Your own layout on the whole instrument cluster: themes made with idv7lol Studio, drawn by the cluster itself",
-  "version": "0.2.36",
+  "version": "0.2.37",
   "maxDiskUsage": 52428800,
   "startType": "autostart",
   "mguInternet": true,
@@ -33,6 +33,23 @@
     },
     "de.bmw.infrastructure.EnvironmentalInformation": {
       "ExteriorTemperature": "s"
+    },
+    "de.bmw.infotainment.vehicle.TPMS": {
+      "_optional": "the tyre pressures",
+      "statusTyrePressure": "rs"
+    },
+    "de.bmw.infotainment.vehicle.Vehicle": {
+      "_optional": "the car's pressure unit, for the tyres; else told from the values",
+      "statusNewCurrentUnitsStatusExt": "rs"
+    },
+    "de.bmw.dass.TrafficSignRecognition": {
+      "_instances": "*",
+      "_broadcasts": ["TrafficSignRecognition"],
+      "_optional": "the speed limit the camera reads"
+    },
+    "de.bmw.infotainment.drivingexcitement.Efficiencytainment2": {
+      "_optional": "a plug-in hybrid's battery temperature",
+      "statusBatteryTemperature": "rs"
     },
     "de.bmw.infotainment.misc.MDrive": {
       "_optional": "the gearbox S / M programme (cars without an M/S selector show D) and an M car's engine mode",

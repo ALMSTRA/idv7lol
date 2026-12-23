@@ -102,6 +102,7 @@ mgu.run({
     const vehicle = startVehicle(ctx, {
       redline: 7000,
       onCheckControl: (v) => ccWindow.feed(v, Date.now()),
+      wanted: () => (showing() && current ? current.theme.signals : []),
     });
 
     const library = new ThemeLibrary({ dataDir: ctx.dataDir || process.cwd(), log });
