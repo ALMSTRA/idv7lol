@@ -342,7 +342,8 @@ What changed to make them work here, in all but the three `g12-*`:
   tyre temperatures, average speed, peak marks. So are shader animations (flashes, start-up shows).
 - BMW and M emblems and model badges are left out. So are photos whose source gives no licence:
   Ember uses its project's own Sunrise backdrop.
-- The speed limit sign of `zg-*` and `yu-chrome` needs car app 0.2.37 and a car that reads signs.
+- The speed limit of `zg-apex`, `zg-corsa`, `zg-ember`, `zg-horizon`, `zg-vfd` and `zg-vintage` needs
+  car app 0.2.37 and a car that reads signs.
 
 None of them has been tested in a vehicle.
 
