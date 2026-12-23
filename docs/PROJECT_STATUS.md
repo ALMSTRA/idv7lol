@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2026-12-15._ Version: **0.2.4** (experimental; the Store installs from the
+_Last updated: 2026-12-22._ Version: **0.2.5** (experimental; the Store installs from the
 `catalog` release or the `main` branch, see Compatibility).
 
 Status words: **developed** (code exists), **tested locally** (automated tests or PC preview),
@@ -148,8 +148,9 @@ bimmer-lab/apps reports 8 layers per connection and 32 in all for cluster-render
    confirm: telltales and pop-ups on top, values against the factory gauges, Modern and Classic,
    palettes, a USB theme, a theme with pictures or an animation, and the I-step and cluster-render
    version. Record them in `COMPATIBILITY.md`.
-2. Map more signals on the car: 12 V battery, cruise, lights, hybrid values (shared tmpfs from
-   eDrive Live as Cluster Layouts does). Fuel level and range are mapped (`KombiIF` and OBD-II)
+2. Check on a car the readings of 0.2.37 (tyres, speed limit, 12 V, intake air, load, hybrid battery), and
+   map what is left: electric range, hybrid mode, oil and fuel pressure, instant consumption, brake,
+   steering and yaw. Fuel level and range are mapped (`KombiIF` and OBD-II)
    and were read on the X4 M with 0.2.11; the odometer still needs a check.
 3. Theme upload path: done for USB sticks (car app 0.2.0); a download path with a short code needs
    a web service and stays planned.
@@ -159,7 +160,9 @@ bimmer-lab/apps reports 8 layers per connection and 32 in all for cluster-render
 5. Car runtime: opacity animations (needs a `u_alpha` in shaders), conditional transform clips,
    image layers upload path, `budget` event handling (lower rates).
 6. Diagnostics: export report from Studio; QR/USB log export on the car (Cluster Layouts style).
-7. Release: v0.2.4 brings forty-one community themes by other authors (validated and drawn, not tried
+7. Release: v0.2.5 brings nine more community themes, three redrawn ones and car app 0.2.37 (tyres, speed
+   limit, 12 V, intake air, load and hybrid battery readings, each text in its own font; tested
+   locally). Before it, v0.2.4 brought forty-one community themes by other authors (validated and drawn, not tried
    on a car) and car app 0.2.36 (sleep guard, engine power, the renderer's quarantine on the page;
    tested locally). Before it, v0.2.3 let the Studio change a theme's vehicle profile in Theme details. Before it,
    v0.2.2 brought the Studio's debug overlay, theme options, predictive needle and recorded

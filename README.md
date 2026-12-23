@@ -64,12 +64,21 @@ far; see the status below.
 > Use it parked or on a closed course, keep the factory warnings visible, and read
 > [SECURITY.md](SECURITY.md) first.
 
-**Status: 0.2.4, experimental.** Tested on one car: on a 2021 X4 M
+**Status: 0.2.5, experimental.** Tested on one car: on a 2021 X4 M
 Competition (iDrive 7) the app installs and updates from the MGU Store, its themes draw on the
 cluster with live car data (fuel and range included), and switching it off brings the factory
 cluster back. Its owner reports that everything tried worked well. Other cars and themes loaded
 from a USB stick haven't been confirmed yet. Details in
 [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+
+**New in 0.2.5** (developed and tested locally, not tried on a car yet):
+
+- **Car app 0.2.37** reads the tyres' pressures, the speed limit sign, the 12 V battery, the intake air
+  and a hybrid's battery where the car sends them, and draws each text in its own font: themes with
+  two or three fonts had them all in one.
+- **Nine more community templates:** Artura 720S, Senna and 750S, Horology and Horology Dark,
+  Cavallino, Sport Nav, Phantom and Grand National; and Zeiger's Vintage, VFD and Apex as their
+  author redrew them. [Where each comes from](themes/community/README.md#themes-added-on-22-december-2026).
 
 **New in 0.2.4** (developed and tested locally, not tried on a car yet):
 
@@ -432,7 +441,7 @@ It is built on top of other people's open-source work. Thank you to all of them.
   [FDX100](https://github.com/FDX100). Twenty-four of its cluster themes are included as free templates,
   converted to idv7lol's format (MIT, see [themes/community/README.md](themes/community/README.md)).
 - The authors of the other community themes, among them vucko-adv, jsbaughman, alexarghir98, Wusijied,
-  MatchMyRide, Jitters0, supercrossed, samagotia, Marko DEV, kittu5523, useryusuf869 and Raslin777:
+  MatchMyRide, Jitters0, supercrossed, samagotia, Marko DEV, kittu5523, useryusuf869, james10424, Adam (pinguinooo) and Raslin777:
   each theme carries its author and licence, and the same page links every project.
 - **[cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps)**:
   the app kit and GPU renderer. The kit is included in `kit/` under the MIT licence.

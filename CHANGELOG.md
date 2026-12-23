@@ -10,6 +10,36 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-22
+
+### Added
+
+- Car app 0.2.37 reads more of the car, each only while the theme on show uses it: the tyres' pressures,
+  the speed limit sign, the 12 V battery, the intake air, the engine's load and, on hybrids, the
+  high-voltage battery's charge, power and temperature. Themes that already had a place for them
+  showed dashes. The sources are other apps' readings (car_vitals, Zeiger, eDrive Live and Redline, all
+  MIT); a car that doesn't send one keeps the dashes (tested locally, not tried on a car).
+- Nine community themes by other authors, with their own artwork: Artura 720S, Senna and 750S
+  (supercrossed), Horology and Horology Dark (Adam, pinguinooo), Cavallino and Sport Nav (Wusijied),
+  Phantom and Grand National (james10424). Sources, licences and changes are in
+  `themes/community/README.md`. Validated and drawn, not tested in a vehicle.
+
+### Changed
+
+- Zeiger's Vintage, VFD and Apex follow their author's new drawings: slanted block bars, cruise
+  control, speed limit and outside temperature (0.2.0).
+- Car app: the app kit from cauliflowermossgrape/idrive7-apps d7f8b92 and cluster-render's client from
+  0.11.0. Nothing newer than cluster-render 0.8.7 is required.
+- Studio: the "Tabular digits" switch is gone; neither the preview nor the car ever applied it.
+
+### Fixed
+
+- Car app: each text is drawn in its own font. Themes with two or three (53 of them) had every text in
+  the first one (tested locally in the Studio's car view, which runs the car's engine).
+- Car app: the rows of a data panel have the label at the left and the value at the right, as in the
+  Studio's preview; the car put the label next to the value.
+- Car app: glowing shift lights are as wide as in the preview.
+
 ## [0.2.4] - 2026-12-15
 
 ### Added
