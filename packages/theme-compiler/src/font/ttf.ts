@@ -60,7 +60,7 @@ export class TrueTypeFont {
       const encoding = u16(cmap, 6 + i * 8);
       const off = u32(cmap, 8 + i * 8);
       const format = u16(cmap, off);
-      let score = 0;
+      let score: number;
       if (format === 12) score = 3;
       else if (format === 4) score = 2;
       else continue;

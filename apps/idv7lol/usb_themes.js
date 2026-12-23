@@ -442,7 +442,7 @@ class ThemeLibrary {
 
   /** [{ key, id, name, author, version, hash }], sorted by name. */
   list() {
-    let dirs = [];
+    let dirs;
     try {
       dirs = fs.readdirSync(this.dir);
     } catch (_e) {

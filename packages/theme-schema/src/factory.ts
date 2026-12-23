@@ -86,7 +86,7 @@ let counter = 0;
 export function nextComponentId(type: ComponentType, existing: Iterable<string> = []): string {
   const taken = new Set(existing);
   const base = type.replace(/\./g, '-');
-  let id = '';
+  let id: string;
   do {
     counter += 1;
     id = `${base}-${counter}`;

@@ -177,7 +177,7 @@ class DriveRecorder {
   copyToSticks() {
     const sticks = [];
     this.roots.forEach((root) => {
-      let names = [];
+      let names;
       try {
         names = this.fs.readdirSync(root);
       } catch (_e) {

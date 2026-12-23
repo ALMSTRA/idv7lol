@@ -653,7 +653,8 @@ export class SoftCanvas implements Canvas2DLike {
   drawImage(image: unknown, ...a: number[]): void {
     const img = image as Raster | null;
     if (!img || !img.data || !(img.width > 0 && img.height > 0)) return;
-    let [sx, sy, sw, sh, dx, dy, dw, dh] = [0, 0, img.width, img.height, 0, 0, 0, 0];
+    let [sx, sy, sw, sh] = [0, 0, img.width, img.height];
+    let dx: number, dy: number, dw: number, dh: number;
     if (a.length >= 8)
       [sx, sy, sw, sh, dx, dy, dw, dh] = a as [
         number,
@@ -812,7 +813,7 @@ export class SoftCanvas implements Canvas2DLike {
 }
 
 function gradientAt(g: Paint, x: number, y: number, out: [number, number, number, number]): void {
-  let t = 0;
+  let t: number;
   const a = g.args;
   if (g.kind === 'linear') {
     const dx = a[2]! - a[0]!;
