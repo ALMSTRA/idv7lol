@@ -169,6 +169,9 @@ module.exports = {
     }
   ],
   "fonts": [
-    "sans"
+    "sans",
+    "sans-condensed",
+    "display",
+    "mono"
   ]
 };

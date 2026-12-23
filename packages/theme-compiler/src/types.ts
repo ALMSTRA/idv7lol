@@ -151,6 +151,8 @@ export interface CompiledPiece {
   opacity: number;
   /** The layer binds the glyph atlas as `u_font`. */
   usesFont: boolean;
+  /** The font family it draws with, when it isn't the theme's first (CompiledTheme.fonts[0]). */
+  font?: string;
   /** The layer wants `u_time` from the renderer. */
   usesTime: boolean;
   statics: StaticUniforms;

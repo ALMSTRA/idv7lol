@@ -355,6 +355,67 @@ describe('shaders', () => {
     for (const src of Object.values(SHADERS)) expect(uniformVectors(src)).toBeLessThanOrEqual(39);
   });
 
+  it('tells a piece its font family when it is not the first, and lists every family used', () => {
+    const t = createEmptyTheme({ id: 'fonts', name: 'Fonts' });
+    t.fonts = {
+      default: { family: 'sans' },
+      big: { family: 'display' },
+      spare: { family: 'mono' },
+    };
+    t.components = [
+      createComponent('text', {
+        id: 'big',
+        width: 200,
+        height: 60,
+        props: { text: 'A', style: { font: 'big' } },
+      }),
+      createComponent('text', {
+        id: 'plain',
+        y: 100,
+        width: 200,
+        height: 60,
+        props: { text: 'B' },
+      }),
+      createComponent('gauge.arc', {
+        id: 'dial',
+        x: 500,
+        y: 100,
+        width: 300,
+        height: 300,
+        props: { labels: { show: true, style: { font: 'big' } } },
+      }),
+    ];
+    const c = compileTheme(t, { force: true }).compiled!;
+    const fontOf = (key: string) => c.pieces.find((p) => p.key === key)!.font;
+    expect(c.pieces.find((p) => p.componentId === 'big')!.font).toBe('display');
+    expect(c.pieces.find((p) => p.componentId === 'plain')!.font).toBeUndefined();
+    expect(fontOf('dial:ticks')).toBe('display');
+    // the first leads although a piece with another comes before; the unused one stays out
+    expect(c.fonts).toEqual(['sans', 'display']);
+  });
+
+  it('gives glowing shift lights the margin their layer grew by', () => {
+    const t = createEmptyTheme({ id: 'lights', name: 'Lights' });
+    const lights = (glow: boolean) => {
+      t.components = [
+        createComponent('indicator.shiftlights', {
+          id: 'l',
+          x: 700,
+          y: 200,
+          width: 500,
+          height: 40,
+          props: { count: 10, glow },
+        }),
+      ];
+      return compileTheme(t, { force: true }).compiled!.pieces[0]!;
+    };
+    const on = lights(true);
+    const margin = on.statics['u_cfg']![3]!;
+    expect(margin).toBe(24);
+    expect([on.x + margin, on.w - 2 * margin, on.h - 2 * margin]).toEqual([700, 500, 40]);
+    expect(lights(false).statics['u_cfg']![3]).toBe(0);
+  });
+
   it('refuse a shader with too many uniform vectors or a loop left with break', () => {
     const head = '#version 100\nprecision mediump float;\n';
     expect(lintShader(head + 'uniform vec4 u_x[70];\nvoid main() {}')).toContain(

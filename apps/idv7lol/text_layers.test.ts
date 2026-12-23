@@ -167,7 +167,9 @@ class FakeClient extends EventEmitter {
     this.ops.push({ op: 'style', ref, ...o });
     return true;
   }
-  bind() {}
+  bind(ref: number, sampler: string, asset: number) {
+    this.ops.push({ op: 'bind', ref, sampler, asset });
+  }
   set() {}
   animate() {
     return 1;
@@ -220,15 +222,15 @@ function theme(): CompiledTheme {
   return result.compiled!;
 }
 
-function setup(client = new FakeClient()) {
+function setup(client = new FakeClient(), shown: CompiledTheme = theme(), atlases: object = fonts) {
   let now = 100_000;
   const state = { textLayers: true };
   const signals = new SignalStore();
   const engine = new ClusterEngine({
     client,
     log: { info: () => undefined, warn: () => undefined },
-    theme: theme(),
-    fonts,
+    theme: shown,
+    fonts: atlases,
     signals,
     enabled: () => true,
     live: () => true,
@@ -364,6 +366,60 @@ describe('texts as the renderer’s text layers', () => {
     expect(drops.indexOf(font[0]!.ref)).toBeGreaterThanOrEqual(0);
     expect(drops.indexOf(font[0]!.ref)).toBeLessThan(drops.indexOf(atlas.ref));
     texts.forEach((t) => expect(drops.indexOf(t.ref)).toBeLessThan(drops.indexOf(font[0]!.ref)));
+  });
+
+  it('draws each text with its own font family, as text layers and as effect layers', () => {
+    const display = bakeFamily('display');
+    const doc = createEmptyTheme({ id: 'two-fonts', name: 'Two fonts' });
+    doc.fonts = { default: { family: 'sans' }, big: { family: 'display' } };
+    const box = { width: 300, height: 60, x: 700 };
+    doc.components.push(
+      createComponent('text', { ...box, id: 'plain', y: 200, props: { text: 'Trip' } }),
+      createComponent('text', {
+        ...box,
+        id: 'big',
+        y: 300,
+        props: { text: 'Range', style: { font: 'big' } },
+      }),
+    );
+    const both = {
+      ...fonts,
+      display: { metrics: display.metrics, pixels: Buffer.from(display.pixels) },
+    };
+    const compiled = compileTheme(doc, { fonts: both }).compiled!;
+    expect(compiled.fonts).toEqual(['sans', 'display']);
+    const atY = (client: FakeClient, y: number) =>
+      client.ops.find((o) => o.op === 'layer' && Math.abs(Number(o.y) - y) < 40)!;
+
+    const a = setup(new FakeClient(), compiled, both);
+    a.advance(120);
+    const [sans, big] = a.client.of('asset');
+    const fontOn = (asset: Op) => a.client.of('font').find((o) => o.asset === asset.ref)!.ref;
+    expect(atY(a.client, 200).font).toBe(fontOn(sans!));
+    expect(atY(a.client, 300).font).toBe(fontOn(big!));
+    a.engine.setShown(false);
+    const drops = a.client.of('drop').map((o) => o.ref);
+    [sans!, big!].forEach((s) =>
+      expect(drops.indexOf(fontOn(s))).toBeLessThan(drops.indexOf(s.ref)),
+    );
+
+    const b = setup(new FakeClient(), compiled, both);
+    b.state.textLayers = false;
+    b.advance(120);
+    const [sansB, bigB] = b.client.of('asset');
+    const boundTo = (y: number) =>
+      b.client.of('bind').find((o) => o.ref === atY(b.client, y).ref)!.asset;
+    expect(boundTo(200)).toBe(sansB!.ref);
+    expect(boundTo(300)).toBe(bigB!.ref);
+
+    // an atlas the app lacks (or a name off an object's prototype) leaves the first family
+    const c = JSON.parse(JSON.stringify(compiled)) as CompiledTheme;
+    c.pieces.forEach((p) => (p.font = 'constructor'));
+    const d = setup(new FakeClient(), c, both);
+    d.advance(120);
+    expect(atY(d.client, 300).font).toBe(
+      d.client.of('font').find((o) => o.asset === d.client.of('asset')[0]!.ref)!.ref,
+    );
   });
 
   it('sends the client the app ships a font, text layers and their strings it takes', () => {

@@ -16,7 +16,7 @@ import {
   maskOf,
   resolveColor,
 } from '@idv7lol/theme-engine';
-import { buildPieces } from './pieces.js';
+import { buildPieces, defaultFamily, familiesOf } from './pieces.js';
 import { encodeEtc2Rgba } from './etc2.js';
 import { SHADERS } from './glsl.js';
 import { codeOf } from './font/glyphs.js';
@@ -57,8 +57,15 @@ export function compileTheme(doc: unknown, opts: CompileOptions = {}): CompileRe
   const codeP = codeOf('P');
   for (const p of build.pieces) if (p.shader === 'telltale') p.statics['u_code_p'] = [codeP];
 
-  const fontFamilies = new Set<string>();
-  for (const p of build.pieces) if (p.usesFont) fontFamilies.add(fontFamilyOf(theme, p));
+  // The theme's first family leads the list even when another piece comes first: pieces without a
+  // family of their own, and car apps before 0.2.37, draw with it.
+  const first = defaultFamily(theme);
+  const used = familiesOf(build.pieces, first);
+  // (an option of the theme may bring a family the default look doesn't use)
+  const raw = parseTheme(doc);
+  if (raw.ok && raw.theme.options.length)
+    for (const f of Object.values(theme.fonts)) used.add(f.family);
+  const fontFamilies = used.size ? new Set([first, ...used]) : used;
 
   const usedShaders: Record<string, string> = {};
   for (const p of build.pieces) usedShaders[p.shader] = SHADERS[p.shader];
@@ -258,7 +265,6 @@ export function compileTheme(doc: unknown, opts: CompileOptions = {}): CompileRe
   if (Object.keys(units).length) compiled.units = units;
 
   // Options inside the theme: what each value other than the default swaps in.
-  const raw = parseTheme(doc);
   if (raw.ok && raw.theme.options.length) {
     const opts = compileOptions(raw.theme, build, codeP);
     compiled.options = opts.options;
@@ -299,13 +305,6 @@ function unitPieces(
     if (JSON.stringify(a) !== JSON.stringify(b)) out[a.key] = b;
   }
   return out;
-}
-
-/** Font family used by a text-capable piece (from the component's style), defaulting to the theme default. */
-function fontFamilyOf(theme: Theme, _piece: CompiledPiece): string {
-  const fonts = theme.fonts;
-  const first = Object.values(fonts)[0];
-  return (fonts['default'] ?? first)?.family ?? 'sans';
 }
 
 /**

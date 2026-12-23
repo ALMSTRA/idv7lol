@@ -27,7 +27,7 @@ import {
   profileHasSignal,
   sameDimension,
 } from '@idv7lol/vehicle-signals';
-import { buildPieces } from './pieces.js';
+import { buildPieces, defaultFamily, familiesOf } from './pieces.js';
 import { checkOptions, themeWithChoices } from './options.js';
 import { lintShader, SHADERS } from './glsl.js';
 import { missingGlyphs } from './font/glyphs.js';
@@ -576,13 +576,14 @@ export function validateTheme(doc: unknown): ValidationReport {
     );
   if (layers === 0) out.warning('budget.empty', 'The theme has no visible components.');
   const atlasBytes = new Set(Object.values(theme.fonts).map((f) => f.family)).size * 344_064;
-  // Animations, custom icons and needle pictures are each an asset; one more is the glyph atlas.
+  // Animations, custom icons and needle pictures are each an asset; so is each glyph atlas used.
   const sprites = build.images.filter((i) => i.sprite).length;
   const textures = build.pieces.filter((p) => p.texture).length;
-  if (sprites + textures + 1 > RENDERER_LIMITS.assetsPerClient) {
+  const atlases = Math.max(1, familiesOf(build.pieces, defaultFamily(theme)).size);
+  if (sprites + textures + atlases > RENDERER_LIMITS.assetsPerClient) {
     out.error(
       'budget.assets',
-      `${sprites} animations and ${textures} custom icons or needle pictures are placed but the car allows ${RENDERER_LIMITS.assetsPerClient - 1} together.`,
+      `${sprites} animations and ${textures} custom icons or needle pictures are placed but the car allows ${RENDERER_LIMITS.assetsPerClient - atlases} together.`,
       { hint: 'Remove some animations, custom icons or needle pictures from the layout.' },
     );
   }

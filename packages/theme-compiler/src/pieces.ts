@@ -303,6 +303,23 @@ export function textLayerGeometry(
   return { x: box.x, y: lineTop, w: box.w, h: H, align, tracking: style.letterSpacing / H };
 }
 
+/** The theme's first font family: the one a piece without a `font` of its own draws with. */
+export function defaultFamily(theme: Theme): string {
+  return (theme.fonts['default'] ?? Object.values(theme.fonts)[0])?.family ?? 'sans';
+}
+
+/** The font families the pieces draw with. */
+export function familiesOf(pieces: CompiledPiece[], first: string): Set<string> {
+  return new Set(pieces.filter((p) => p.usesFont).map((p) => p.font ?? first));
+}
+
+/** The piece draws with the glyph atlas of `font`, a key of the theme's fonts. */
+function useFont(ctx: Ctx, piece: CompiledPiece, font?: string): void {
+  piece.usesFont = true;
+  const family = (font && ctx.theme.fonts[font]?.family) || defaultFamily(ctx.theme);
+  if (family !== defaultFamily(ctx.theme)) piece.font = family;
+}
+
 function textPiece(
   ctx: Ctx,
   f: FlatComponent,
@@ -322,7 +339,7 @@ function textPiece(
 ): CompiledPiece {
   const g = textLayerGeometry(box, style, opts.line ?? 0, opts.lines ?? 1, opts.lineHeight ?? 1.2);
   const piece = basePiece(ctx, f, key, 'text', g);
-  piece.usesFont = true;
+  useFont(ctx, piece, style.font);
   piece.colors['u_color'] = opts.color ?? style.color;
   piece.colors['u_color2'] = opts.color2 ?? style.color;
   piece.statics['u_scale2'] = [opts.scale2 ?? 1];
@@ -660,7 +677,7 @@ function buildArcGauge(ctx: Ctx, f: FlatComponent, c: ArcGaugeComponent): void {
     (p.labels.show && p.ticks.major > 0)
   ) {
     const t = basePiece(ctx, f, `${c.id}:ticks`, 'arc-ticks', square);
-    t.usesFont = true;
+    useFont(ctx, t, p.labels.show ? p.labels.style.font : undefined);
     t.statics['u_arc'] = [p.startAngle, p.sweepAngle, 0, 0];
     t.statics['u_ticks'] = [p.ticks.major, p.ticks.minor, p.ticks.majorLength, p.ticks.minorLength];
     t.statics['u_tickw'] = [
@@ -819,7 +836,7 @@ function buildBarGauge(ctx: Ctx, f: FlatComponent, c: BarGaugeComponent): void {
       ? { x: abs.x - glyphH, y: abs.y - margin, w: abs.w + glyphH * 2, h: abs.h + margin * 2 }
       : { x: abs.x - margin, y: abs.y - glyphH, w: abs.w + margin * 2, h: abs.h + glyphH * 2 };
     const t = basePiece(ctx, f, `${c.id}:ticks`, 'bar-ticks', rect);
-    t.usesFont = true;
+    useFont(ctx, t, p.labels.show ? p.labels.style.font : undefined);
     const barOffset = horiz ? abs.y - rect.y : abs.x - rect.x;
     const barCross = horiz ? abs.h : abs.w;
     const barStart = horiz ? abs.x - rect.x : rect.y + rect.h - (abs.y + abs.h);
@@ -1039,13 +1056,8 @@ function buildShiftLights(ctx: Ctx, f: FlatComponent): void {
     w: abs.w + grow * 2,
     h: abs.h + grow * 2,
   });
-  // The shader lays lights out over the full layer; pass the inner geometry through u_cfg gap and count.
-  piece.statics['u_cfg'] = [
-    p.count,
-    { circle: 0, rect: 1, pill: 2 }[p.shape],
-    p.gap,
-    p.glow ? 1 : 0,
-  ];
+  // The last number is the glow's margin round the lights, which the shader leaves out; 0 without.
+  piece.statics['u_cfg'] = [p.count, { circle: 0, rect: 1, pill: 2 }[p.shape], p.gap, grow];
   piece.statics['u_lit'] = [0];
   piece.statics['u_flash'] = [0];
   piece.statics['u_sym'] = [p.symmetric ? 1 : 0];
@@ -1053,10 +1065,6 @@ function buildShiftLights(ctx: Ctx, f: FlatComponent): void {
   for (let i = 0; i < 32; i++) colors.push(p.colors[Math.min(i, p.colors.length - 1)]!);
   (piece as unknown as { colorArrays: Record<string, Color[]> }).colorArrays = { u_colors: colors };
   piece.colors['u_off'] = p.offColor;
-  if (grow > 0) {
-    // Compensate the glow margin: shrink the drawing to the original box.
-    piece.statics['_inset'] = [grow];
-  }
   if (cb)
     piece.dynamics.push({
       kind: 'shiftlights',
@@ -1133,7 +1141,7 @@ function buildTelltale(ctx: Ctx, f: FlatComponent): void {
     w: size,
     h: size,
   });
-  piece.usesFont = true;
+  useFont(ctx, piece);
   piece.statics['u_icon'] = [ICON_IDS[p.icon] ?? 0];
   piece.statics['u_code_p'] = [0]; // filled by the compiler from the atlas
   piece.colors['u_color'] = p.offColor;

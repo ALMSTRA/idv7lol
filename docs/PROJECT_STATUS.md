@@ -175,10 +175,6 @@ bimmer-lab/apps reports 8 layers per connection and 32 in all for cluster-render
 
 ## Known bugs / caveats
 
-- Car: shift lights with `glow` lay out over the grown layer (the `_inset` static is not used by the
-  shader), so they sit slightly wider than in the preview.
-- Car: every text piece uses the theme's first font family; a second family (Classic's `condensed`
-  clock) falls back to it.
 - Image background removal is by color across the whole picture, not by subject; the brush fixes the rest.
 - The preview is not the car: Canvas2D vs RAMSES shaders (anti-aliasing, glow, text). Gradients use two
   stops on the car; radial gradients linear; shadows, dashes, tint, group clip not on car.
@@ -186,7 +182,7 @@ bimmer-lab/apps reports 8 layers per connection and 32 in all for cluster-render
 - Studio: the inspector edits one component at a time (multi-select supports common fields and
   transforms only); the condition editor handles a single comparison (complex trees are kept
   but shown as "edit in JSON").
-- `value.digital` tabular digits are not applied in the Canvas2D preview.
+- `value.digital` has a `tabular` field that neither the preview nor the car applies; themes carry it, so it stays in the schema.
 - Development mode (`npm run dev:studio`, no Tauri): Save downloads a file and bundle export
   downloads separate files.
 - The Tauri installer is unsigned (no certificate).

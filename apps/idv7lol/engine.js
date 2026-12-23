@@ -168,6 +168,7 @@ function playbackSpeed(base, sf, value) {
   return Math.max(0.1, Math.min(4, Math.round(raw / SPEED_STEP) * SPEED_STEP));
 }
 
+const hasOwn = Object.prototype.hasOwnProperty;
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const vec = (arr) => arr.map(r3);
 
@@ -242,7 +243,7 @@ class ClusterEngine {
     this.textLayers = opts.textLayers || (() => false);
     this.textMode = false; // this build made text layers
     this.textFailed = false; // the renderer refused one: effect layers from then on
-    this.fontRef = 0;
+    this.fontRefs = {}; // the fonts of the renderer's text layers, by family
     this.mapHost = ''; // the host asked of the renderer, as JSON, or ''
     this.mapLive = false; // the renderer says the map is drawn in the window
     this.mapWhy = '';
@@ -554,21 +555,21 @@ class ClusterEngine {
       this.assets[fam] = ref;
       this.messages++;
     });
-    const defaultFamily = theme.fonts[0];
     // Plain lines as the renderer's text layers, drawn from the same atlas as a font: the string
     // goes once a change and the service lays it out, where an effect layer looks every pixel up
     // in 32 glyphs. Only when the setting asks and the service says it takes them.
     this.textMode = this._textWanted();
-    this.fontRef = 0;
-    if (this.textMode && defaultFamily && this.assets[defaultFamily]) {
-      const m = this.fonts[defaultFamily].metrics;
-      const ref = m.spread > 0 ? this.cr.font(this.assets[defaultFamily], fontTable(m)) : 0;
-      if (ref) {
-        if (this._made) this._made.push(ref);
-        this.fontRef = ref;
-        this.messages++;
-      } else this.log.warn('font refused: texts stay effect layers');
-    }
+    this.fontRefs = {};
+    if (this.textMode)
+      Object.keys(this.assets).forEach((fam) => {
+        const m = this.fonts[fam].metrics;
+        const ref = m.spread > 0 ? this.cr.font(this.assets[fam], fontTable(m)) : 0;
+        if (ref) {
+          if (this._made) this._made.push(ref);
+          this.fontRefs[fam] = ref;
+          this.messages++;
+        } else this.log.warn('font refused: texts stay effect layers');
+      });
     // A layer reaching below the strip is cut short there: its height on the screen, 0 when it
     // is all below, or null when it stays whole (above the strip, the strip covered, or turned).
     const strip = this.stripY();
@@ -600,10 +601,12 @@ class ClusterEngine {
       if (piece.usesTime) opts.time = true;
       let ref = 0;
       let text = false;
-      if (shownH !== 0 && this.fontRef && plainLine(piece)) {
+      const family = this._family(piece);
+      const fontRef = family && this.fontRefs[family];
+      if (shownH !== 0 && fontRef && plainLine(piece)) {
         // the line's height stays the piece's when the strip cuts the layer short
         const line = Object.assign({}, opts, {
-          font: this.fontRef,
+          font: fontRef,
           max: MAX_GLYPHS,
           size: piece.h,
           color: resolveColor(piece.colors.u_color, pal).map(r3),
@@ -643,9 +646,9 @@ class ClusterEngine {
         else this.cr.uniform(ref, name, vec(v), { type: 'vec4' });
       });
       this._sendColors(st, pal);
-      if (piece.usesFont && defaultFamily && this.assets[defaultFamily]) {
-        const m = this.fonts[defaultFamily].metrics;
-        this.cr.bind(ref, 'u_font', this.assets[defaultFamily]);
+      if (piece.usesFont && family) {
+        const m = this.fonts[family].metrics;
+        this.cr.bind(ref, 'u_font', this.assets[family]);
         this.cr.uniform(ref, 'u_font_cells', [m.cols, m.cellW / m.cellH, m.rows]);
         const zero = m.adv[m.chars.indexOf('0')] || 0.5;
         this.cr.uniform(ref, 'u_digit_adv', [r3(zero)]);
@@ -763,8 +766,8 @@ class ClusterEngine {
     if (this.band) this.cr.drop(this.band);
     this.band = 0;
     // the font before its atlas, which the renderer keeps while a font draws from it
-    if (this.fontRef) this.cr.drop(this.fontRef);
-    this.fontRef = 0;
+    Object.keys(this.fontRefs).forEach((fam) => this.cr.drop(this.fontRefs[fam]));
+    this.fontRefs = {};
     Object.keys(this.assets).forEach((fam) => this.cr.drop(this.assets[fam]));
     this.images.forEach((st) => {
       if (st.ref) this.cr.drop(st.ref);
@@ -1287,9 +1290,16 @@ class ClusterEngine {
 
   /* ----- texts ----- */
 
-  _metrics() {
-    const fam = this.theme.fonts[0];
-    return fam && this.fonts[fam] ? this.fonts[fam].metrics : null;
+  /** The font family a piece draws with: its own, else the theme's first; null without an atlas. */
+  _family(piece) {
+    const has = (fam) => typeof fam === 'string' && hasOwn.call(this.assets, fam);
+    if (has(piece.font)) return piece.font;
+    return has(this.theme.fonts[0]) ? this.theme.fonts[0] : null;
+  }
+
+  _metrics(piece) {
+    const fam = this._family(piece);
+    return fam ? this.fonts[fam].metrics : null;
   }
 
   /** Text layers are asked for and the connected renderer takes them. */
@@ -1300,14 +1310,15 @@ class ClusterEngine {
   /** The renderer refused a font or a text layer, or could not draw one: effect layers again. */
   _textRefused(ref) {
     if (this.textFailed || !this.textMode) return;
-    if (ref !== this.fontRef && !this.pieces.some((p) => p.text && p.ref === ref)) return;
+    const font = Object.keys(this.fontRefs).some((fam) => this.fontRefs[fam] === ref);
+    if (!font && !this.pieces.some((p) => p.text && p.ref === ref)) return;
     this.textFailed = true;
     this.log.warn('text layers refused by the renderer: texts go back to effect layers');
   }
 
   /** A text layer's string and how it sits in its rect, sent when they change. */
   _sendTextLayer(st, parts, align, tracking, force) {
-    const m = this._metrics();
+    const m = this._metrics(st.piece);
     if (!m) return;
     const h = st.piece.h;
     const line = textLine(parts.map((p) => p.text).join(''), m, st.piece.w / h, tracking);
@@ -1328,7 +1339,7 @@ class ClusterEngine {
 
   _sendLine(st, parts, align, tracking, scale2, force) {
     if (st.text) return this._sendTextLayer(st, parts, align, tracking, force);
-    const m = this._metrics();
+    const m = this._metrics(st.piece);
     if (!m) return;
     const line = layoutLine(parts, m, st.piece.w / st.piece.h, align, tracking, scale2 || 1, false);
     const key = JSON.stringify([line.codes, line.centres]);

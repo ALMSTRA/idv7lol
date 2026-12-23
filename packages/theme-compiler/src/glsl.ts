@@ -537,18 +537,18 @@ void main() {
 `;
 
 export const SHIFTLIGHTS_FS = `${PRELUDE}${COMMON}
-uniform vec4 u_cfg;      // count, shape(0 circle,1 rect,2 pill), gapPx, glow
+uniform vec4 u_cfg;      // count, shape(0 circle,1 rect,2 pill), gapPx, margin of the glow (0: none)
 uniform float u_lit;     // lit count
 uniform float u_flash;   // 1 = all on (flash phase), 0 = normal, -1 = all off (flash phase)
 uniform float u_sym;     // symmetric
 uniform vec4 u_colors[32];
 uniform vec4 u_off;
 void main() {
-  vec2 p = px();
+  vec2 p = px() - u_cfg.w;
+  vec2 box = u_size - 2.0 * u_cfg.w;
   float n = max(u_cfg.x, 1.0);
-  float cellW = (u_size.x - u_cfg.z * (n - 1.0)) / n;
-  float i = floor(p.x / (cellW + u_cfg.z));
-  if (i < 0.0 || i >= n) { gl_FragColor = vec4(0.0); return; }
+  float cellW = (box.x - u_cfg.z * (n - 1.0)) / n;
+  float i = clamp(floor((p.x + u_cfg.z * 0.5) / (cellW + u_cfg.z)), 0.0, n - 1.0);
   float x0 = i * (cellW + u_cfg.z);
   bool on;
   if (u_flash > 0.5) on = true;
@@ -557,13 +557,13 @@ void main() {
   else on = i < u_lit;
   vec4 c = u_off;
   if (on) { for (int k = 0; k < 32; k++) if (float(k) == i) c = u_colors[k]; }
-  float size = min(cellW, u_size.y);
+  float size = min(cellW, box.y);
   float d;
-  if (u_cfg.y < 0.5) d = length(p - vec2(x0 + cellW * 0.5, u_size.y * 0.5)) - size * 0.5;
-  else if (u_cfg.y < 1.5) d = sdRoundBox(p - vec2(x0 + cellW * 0.5, u_size.y * 0.5), vec2(cellW, u_size.y) * 0.5, 2.0);
-  else d = sdRoundBox(p - vec2(x0 + cellW * 0.5, u_size.y * 0.5), vec2(cellW, u_size.y) * 0.5, min(cellW, u_size.y) * 0.5);
+  if (u_cfg.y < 0.5) d = length(p - vec2(x0 + cellW * 0.5, box.y * 0.5)) - size * 0.5;
+  else if (u_cfg.y < 1.5) d = sdRoundBox(p - vec2(x0 + cellW * 0.5, box.y * 0.5), vec2(cellW, box.y) * 0.5, 2.0);
+  else d = sdRoundBox(p - vec2(x0 + cellW * 0.5, box.y * 0.5), vec2(cellW, box.y) * 0.5, min(cellW, box.y) * 0.5);
   vec4 col = vec4(0.0);
-  if (on && u_cfg.w > 0.5) { float gd = d / (size * 0.35); col = over(col, vec4(c.rgb, c.a * 0.55 * exp(-gd * gd) * step(0.0, d))); }
+  if (on && u_cfg.w > 0.0) { float gd = d / (size * 0.35); col = over(col, vec4(c.rgb, c.a * 0.55 * exp(-gd * gd) * step(0.0, d))); }
   col = over(col, vec4(c.rgb, c.a * cov(d)));
   gl_FragColor = col;
 }

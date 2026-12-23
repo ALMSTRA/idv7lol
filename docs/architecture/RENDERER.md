@@ -181,7 +181,8 @@ exclusive, time`, plus `guide_hold` (iDrive 7 `map` only) and `yield` (0.5.3, ta
   neither; on `panel` the factory telltales and pop-ups always stay on top.
 - `asset`: `r8`/`rgba8` textures ≤ 2048², and from 0.5.9 `etc2rgba`/`etc2rgb` (ETC2, w and h
   multiples of 4, sent once, charged once to the pixel memory), sampled by effects (`bind`).
-  idv7lol uploads one R8 glyph atlas, and each animation's frames as one `etc2rgba` atlas of at
+  idv7lol uploads an R8 glyph atlas for each font family the theme's texts use (one before car app
+  0.2.37), and each animation's frames as one `etc2rgba` atlas of at
   most 2048×1024 (the size upstream's ETC2 test drew on the instrument cluster, TEST-ETC2.md). If
   the renderer refuses an ETC2 texture, the sampling layer goes to `error` with
   `asset N: the renderer refused its WxH etc2rgba texture`; the car app then decodes the atlas
