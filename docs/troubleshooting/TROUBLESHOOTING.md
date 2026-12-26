@@ -147,7 +147,8 @@ fix of November 2026 idv7lol keeps the old layout's background until the new lay
 this should not happen; if it still does, note the two themes and open an issue.
 
 **Restore everything.** In the app's Settings, Show on the cluster: Off restores the factory
-cluster at once. MGU Store > Installed > idv7lol > Remove uninstalls the app. The Store's rollback restores
+cluster. If the cluster restarted and stays dark, park, switch the car off and leave it locked for a few
+minutes. MGU Store > Installed > idv7lol > Remove uninstalls the app. The Store's rollback restores
 the previous state of tools it changed.
 
 ## Collecting diagnostics

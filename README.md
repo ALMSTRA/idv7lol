@@ -226,7 +226,9 @@ the warning about the SSH unlock; read it first).
    _On the cluster_.
    **Try 10 s** on the Themes tab, while parked (P or the parking brake on), puts the theme the
    tab shows on the cluster for 10 seconds, then everything is as before.
-4. **Give the cluster back.** Press **Show** again: the factory cluster is back within a second.
+4. **Give the cluster back.** Press **Show** again and the factory cluster comes back. If the
+   cluster restarted and stays dark, park, switch the car off and leave it locked for a few minutes
+   ([troubleshooting](docs/troubleshooting/TROUBLESHOOTING.md)).
    The car's own warnings and telltales stay on top the whole time.
 5. **Settings** (the button under the page):
    - _Units_: Auto follows the car (mph and miles when the car shows miles), or pick km/h, mph, or

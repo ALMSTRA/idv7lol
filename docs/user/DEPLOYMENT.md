@@ -163,11 +163,13 @@ This is about installing the Store, not idv7lol: idv7lol itself doesn't flash or
 
 - The app page says _Showing <theme>_ and _connected (id7)_.
 - The cluster shows the layout; factory telltales and pop-ups remain on top.
-- Press **Show** again (Show on the cluster: Off): the factory cluster is back within a second.
+- Press **Show** again (Show on the cluster: Off): the factory cluster comes back. If the cluster
+  restarted and stays dark, park, switch the car off and leave it locked for a few minutes
+  ([troubleshooting](../troubleshooting/TROUBLESHOOTING.md)).
 
 ## Removing
 
-- In the app's own Settings, _Show on the cluster: Off_ stops drawing immediately.
+- In the app's own Settings, _Show on the cluster: Off_ stops drawing.
 - MGU Store > Installed > idv7lol > **Remove** uninstalls the app; removing `cluster-render` is
   optional (other apps may use it). The Store removes `cluster-render` only once no installed app
   needs it: while idv7lol is installed it refuses with _Needed by idv7lol_ (mgu-store #242, #249).
