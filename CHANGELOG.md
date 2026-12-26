@@ -10,6 +10,21 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+### Fixed
+
+- Car app 0.2.38: a cluster that restarts with a layout on it no longer gets the layout again at every
+  start (issue #30, a G20 M340i: the cluster and the HUD went dark until the app was removed). Its log
+  shows the display service going away 2.5 s after the layout reached it, twice, on a start where the
+  saved **Show on the cluster** had put the layout up by itself. The first such restart, within 10 s of
+  a change on the display, now turns Show off, and it stays off over restarts until it is pressed with
+  the car parked. The page says so, where it said "Renderer not connected" (tested locally, not tried
+  on a car).
+- A layout goes up in stages: one new shader every 250 ms, each after the cluster shows the one before.
+  The KOMBI compiles new shaders inside its render loop and restarts when one pass takes 1.2 s, and
+  cluster-render spreads them only past 16, more than a bundled theme has. This is the likely cause of
+  that restart, not a confirmed one. A bundled theme is complete 0.5 to 2.3 s after it shows (tested
+  locally, not tried on a car).
+
 ## [0.2.5] - 2026-12-22
 
 ### Added

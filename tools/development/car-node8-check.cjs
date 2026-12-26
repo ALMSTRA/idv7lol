@@ -31,6 +31,7 @@ load('tz.js');
 load('page.js');
 load('drive_themes.js');
 load('check_control.js');
+load('display_guard.js');
 load('drive_recorder.js');
 // Every bundled theme's picture for the Themes tab, read and cut into boxes as the car does.
 const thumbs = load('thumbs.js');

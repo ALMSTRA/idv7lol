@@ -148,7 +148,8 @@ bimmer-lab/apps reports 8 layers per connection and 32 in all for cluster-render
    confirm: telltales and pop-ups on top, values against the factory gauges, Modern and Classic,
    palettes, a USB theme, a theme with pictures or an animation, and the I-step and cluster-render
    version. Record them in `COMPATIBILITY.md`.
-2. Check on a car the readings of 0.2.37 (tyres, speed limit, 12 V, intake air, load, hybrid battery), and
+2. Check on a car that 0.2.38 ends issue #30 (layout in stages, Show off after a cluster restart), and
+   the readings of 0.2.37 (tyres, speed limit, 12 V, intake air, load, hybrid battery), and
    map what is left: electric range, hybrid mode, oil and fuel pressure, instant consumption, brake,
    steering and yaw. Fuel level and range are mapped (`KombiIF` and OBD-II)
    and were read on the X4 M with 0.2.11; the odometer still needs a check.

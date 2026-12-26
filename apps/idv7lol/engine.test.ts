@@ -119,7 +119,14 @@ const compiled = compileTheme(performanceTheme, {
 const fonts = { sans: { metrics: baked.metrics, pixels: Buffer.from(baked.pixels) } };
 const quiet = { info: () => undefined, warn: () => undefined };
 
-function setup(opts: { enabled?: boolean; live?: boolean; theme?: CompiledTheme } = {}) {
+function setup(
+  opts: {
+    enabled?: boolean;
+    live?: boolean;
+    theme?: CompiledTheme;
+    engine?: Record<string, unknown>;
+  } = {},
+) {
   let now = 100_000;
   const store = new SignalStore();
   const client = new FakeClient();
@@ -135,6 +142,7 @@ function setup(opts: { enabled?: boolean; live?: boolean; theme?: CompiledTheme 
     sweep: () => false,
     now: () => now,
     paletteId: () => 'night',
+    ...opts.engine,
   });
   const feed = (values: Record<string, number | string | boolean>) => {
     for (const [k, v] of Object.entries(values)) store.set(k, v, now);
@@ -165,6 +173,101 @@ describe('a data panel row', () => {
     apart.slice(3).forEach((x, i) => expect(x).toBeCloseTo(together[3 + i]!, 2));
     // with no room to spare it is the same line
     expect(line(1.5, true)).toEqual(line(1.5, false));
+  });
+});
+
+describe('a layout put up in stages (issue #30)', () => {
+  const shadersOf = (t: ReturnType<typeof setup>) =>
+    new Set([...t.client.layers.values()].filter((l) => l.kind === 'effect').map((l) => l.fs));
+  const all = new Set(compiled.pieces.map((p) => p.shader)).size;
+
+  it('gives the display one new shader at a time, and only once it shows the one before', () => {
+    const t = setup({ engine: { stageMs: 250 } });
+    t.feed({ 'engine.rpm': 3000, 'vehicle.speed': 80 });
+    t.advance(50);
+    expect(all).toBeGreaterThan(3);
+    expect(shadersOf(t).size).toBe(1);
+    t.client.emit('target', 'panel', 'acquiring', '', '');
+    t.advance(1000);
+    expect(shadersOf(t).size).toBe(1);
+    t.client.emit('target', 'panel', 'shown', 'us', '');
+    let before = 1;
+    for (let i = 0; i < 40 && shadersOf(t).size < all; i++) {
+      t.feed({ 'engine.rpm': 3000, 'vehicle.speed': 80 });
+      t.advance(100);
+      expect(shadersOf(t).size - before).toBeLessThanOrEqual(1);
+      before = shadersOf(t).size;
+    }
+    expect(t.client.count('layer')).toBe(compiled.pieces.length);
+    // late pieces have their values and texts too
+    const texts = compiled.pieces.filter((p) => p.dynamics.some((d) => d.kind === 'text'));
+    expect(t.client.uniforms('u_text').length).toBeGreaterThanOrEqual(texts.length);
+    t.state.enabled = false;
+    t.advance(20);
+    expect(t.client.layers.size).toBe(0);
+  });
+
+  it('goes on when the display is never asked for what was made first', () => {
+    const t = setup({ engine: { stageMs: 250 } });
+    t.client.emit('target', 'panel', 'idle', 'none', '');
+    for (let i = 0; i < 80; i++) {
+      t.feed({ 'engine.rpm': 3000 });
+      t.advance(100);
+    }
+    expect(t.client.count('layer')).toBe(compiled.pieces.length);
+  });
+
+  it('takes the layout down when the display goes away with it on, and says how soon', () => {
+    const lost: number[] = [];
+    const state = { off: false };
+    const t = setup({
+      engine: {
+        stageMs: 250,
+        settleMs: 1200,
+        onLoss: (ms: number) => {
+          lost.push(ms);
+          state.off = true;
+        },
+        enabled: () => !state.off,
+      },
+    });
+    const run = (ms: number) => {
+      for (let i = 0; i < ms / 100; i++) {
+        t.feed({ 'engine.rpm': 3000 });
+        t.advance(100);
+      }
+    };
+    run(1500);
+    t.client.emit('target', 'panel', 'shown', 'us', '');
+    run(600);
+    t.client.emit('target', 'panel', 'unavailable', 'none', 'display service not available');
+    expect(lost).toHaveLength(1);
+    expect(lost[0]).toBeLessThan(700);
+    run(100);
+    expect(t.engine.shown).toBe(false);
+    expect(t.client.layers.size).toBe(0);
+    run(5000);
+    expect(t.client.layers.size).toBe(0);
+    // unavailable without the layout on it (the car asleep) is no loss
+    t.client.emit('target', 'panel', 'unavailable', 'none', 'display service not available');
+    expect(lost).toHaveLength(1);
+  });
+
+  it('puts every bundled shader up again from the first after a loss it goes on from', () => {
+    const t = setup({ engine: { stageMs: 250 } });
+    const run = (ms: number) => {
+      for (let i = 0; i < ms / 100; i++) {
+        t.feed({ 'engine.rpm': 3000 });
+        t.advance(100);
+      }
+    };
+    run(100);
+    t.client.emit('target', 'panel', 'shown', 'us', '');
+    run(5000);
+    expect(shadersOf(t).size).toBe(all);
+    t.client.emit('target', 'panel', 'unavailable', 'none', 'display service not available');
+    run(200);
+    expect(shadersOf(t).size).toBe(1);
   });
 });
 

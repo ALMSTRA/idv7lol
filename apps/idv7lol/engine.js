@@ -44,6 +44,10 @@ const ANGLE_EPS = 0.05;
 // Wanted this long without a break before the layout goes up: services come up one by one at
 // start, and a layout put up at the first moment went up and down (another cluster project, on cars).
 const SETTLE_MS = 1200;
+/** How long apart a layout's new shaders go to the display (ClusterEngine, stageMs). */
+const STAGE_MS = 250;
+/** A display not even asked to show the layout after this long gets the next stage anyway. */
+const STAGE_IDLE_MS = 3000;
 // A flashing alert's blink: this long shown, this long hidden (the Studio's alertRenderer too).
 const ALERT_FLASH_MS = 250;
 const LIVE_GRACE_MS = 1500;
@@ -256,6 +260,17 @@ class ClusterEngine {
     // so services coming up one by one at start don't put it up and down.
     this.settleMs = opts.settleMs || 0;
     this.wantSince = null;
+    // How long apart the layout's new shaders go to the display (the car app: STAGE_MS), 0: all at
+    // once. The KOMBI compiles each new one inside its render loop and restarts when one pass of it
+    // takes 1.2 s; cluster-render spreads them only past its burst of 16, more than a theme has.
+    this.stageMs = opts.stageMs || 0;
+    this.waiting = []; // pieces not made yet: { i, make }, in the order they go
+    this.sent = {}; // the shaders the display has had since its service came up
+    this.stagedAt = null; // when the last new shader went, or the display took the first
+    this.changedAt = null; // when the layout last changed on the display
+    // The display service went away with the layout on it: onLoss(ms since it last changed).
+    this.onLoss = opts.onLoss || (() => {});
+    this.lost = false;
     this.lastHold = null;
     this.alertNow = null; // the alert that shows (CompiledAlert), worked out in _update
     this.alertShown = false;
@@ -285,7 +300,23 @@ class ClusterEngine {
       const text = state + (holder ? ' (' + holder + ')' : '') + (reason ? ': ' + reason : '');
       // Each change in the log, so what the cluster did (a speech dialog, a guard, a lock) shows.
       if (text !== this.targetState) this.log.info('target ' + name + ': ' + text);
+      const was = this._onDisplay();
       this.targetState = text;
+      if (!was && this._onDisplay()) {
+        this.changedAt = this.now();
+        this.stagedAt = this.now();
+      }
+      if (state === 'unavailable') {
+        this.sent = {};
+        if (was && this.shown) {
+          this.lost = true;
+          this.onLoss(this.now() - this.changedAt);
+        }
+      }
+    });
+    // Another renderer, or the same one started again: what the display has is not known.
+    this.cr.on('disconnected', () => {
+      this.sent = {};
     });
     this.cr.on('layer', (ref, state, reason) => {
       this.layerStates[ref] = state + (reason ? ' ' + reason : '');
@@ -308,6 +339,11 @@ class ClusterEngine {
       this.mapWhy = why;
       this._mapLit();
     });
+  }
+
+  /** Whether the display shows the target. */
+  _onDisplay() {
+    return this.targetState.indexOf('shown') === 0;
   }
 
   start() {
@@ -510,6 +546,7 @@ class ClusterEngine {
     } catch (e) {
       this.log.warn('layout failed, the factory cluster stays: ' + ((e && e.stack) || e));
       this._made.reverse().forEach((ref) => this.cr.drop(ref));
+      this.waiting = [];
       this.band = 0;
       this.pieces = [];
       this.images = [];
@@ -576,7 +613,7 @@ class ClusterEngine {
     const cutAt = (y, h, rotation) =>
       typeof strip !== 'number' || rotation || y + h <= strip ? null : Math.max(0, strip - y);
     this.cut = 0;
-    this.pieces = theme.pieces.map((piece) => {
+    const make = (piece, pal) => {
       const shownH = cutAt(piece.y, piece.h, piece.rotation);
       if (shownH !== null) this.cut++;
       const opts = {
@@ -658,6 +695,22 @@ class ClusterEngine {
       if (piece.texture) this._texture(st, piece.texture);
       this._startAnimations(st);
       return st;
+    };
+    // With stages, only the pieces whose shader the display has had, and the lowest piece's, are
+    // made now; the others wait for it to show them (_stage).
+    this.waiting = [];
+    this.stagedAt = this._onDisplay() ? this.now() : null;
+    this.changedAt = this.now();
+    if (this.stageMs && theme.pieces.length) {
+      // one that is always drawn, or the display is never asked for the layout
+      const always = theme.pieces.filter((p) => !p.visibleWhen && !p.alert);
+      const lowest = (always.length ? always : theme.pieces).reduce((a, b) => (b.z < a.z ? b : a));
+      this.sent[theme.shaders[lowest.shader]] = true;
+    }
+    this.pieces = theme.pieces.map((piece, i) => {
+      if (!this.stageMs || this.sent[theme.shaders[piece.shader]]) return make(piece, pal);
+      this.waiting.push({ i, piece, make });
+      return { piece, ref: 0, anims: [], visible: true };
     });
     // image layers: baked by the compiler at exactly their layer size
     this.images = (theme.images || []).map((img) => {
@@ -738,15 +791,44 @@ class ClusterEngine {
     }
     this.startedAt = this.now();
     this._update(true);
-    if (this.sweep()) this._sweep();
+    if (!this.waiting.length && this.sweep()) this._sweep();
     this._mapSync();
     this.log.info(
       'layout up: ' +
-        this.pieces.filter((p) => p.ref).length +
+        (this.pieces.filter((p) => p.ref).length + this.waiting.length) +
         ' layers, palette ' +
         this.lastPalette +
+        (this.waiting.length ? ', ' + this.waiting.length + ' of them in stages' : '') +
         (this.cut ? ', ' + this.cut + ' cut at the bottom strip' : ''),
     );
+  }
+
+  /** The pieces of one more shader, once the display has shown the ones before for stageMs. */
+  _stage(now) {
+    if (!this.waiting.length) return;
+    if (!this._onDisplay()) {
+      // nothing made so far draws (hidden, or below the strip), or the renderer names no state
+      const idle = this.targetState === '' || this.targetState.indexOf('idle') === 0;
+      if (!idle || !this.cr.ready || now - this.startedAt < STAGE_IDLE_MS) return;
+    }
+    if (this.stagedAt === null) this.stagedAt = now - this.stageMs;
+    if (now - this.stagedAt < this.stageMs) return;
+    const shaders = this.theme.shaders;
+    const fs = shaders[this.waiting[0].piece.shader];
+    const pal = this.palette();
+    const next = this.waiting.filter((w) => shaders[w.piece.shader] === fs);
+    this.waiting = this.waiting.filter((w) => shaders[w.piece.shader] !== fs);
+    this.sent[fs] = true;
+    this.stagedAt = now;
+    this.changedAt = now;
+    next.forEach((w) => {
+      this.pieces[w.i] = w.make(w.piece, pal);
+    });
+    this._update(true);
+    if (this.waiting.length) return;
+    this.log.info('layout complete');
+    if (this.sweep()) this._sweep();
+    this._mapSync();
   }
 
   _teardown() {
@@ -775,6 +857,7 @@ class ClusterEngine {
     });
     this.images = [];
     this.pieces = [];
+    this.waiting = [];
     this.assets = {};
     this.log.info('layout down: the factory cluster shows');
   }
@@ -905,6 +988,11 @@ class ClusterEngine {
         );
     }
     if (hold === 'drop' || (hold === 'wait' && !this.shown)) want = false;
+    // The display lost the layout: down now, so it doesn't come back to all of it at once.
+    if (this.lost) {
+      this.lost = false;
+      want = false;
+    }
     if (!want) this.wantSince = null;
     else if (!this.shown) {
       if (this.wantSince === null) this.wantSince = now;
@@ -912,6 +1000,14 @@ class ClusterEngine {
     }
     if (want !== this.shown) this.setShown(want);
     if (!this.shown) return;
+    try {
+      this._stage(now);
+    } catch (e) {
+      this.log.warn('layout failed, the factory cluster shows: ' + ((e && e.stack) || e));
+      this.setShown(false);
+      this.failed = this.theme;
+      return;
+    }
     // Text layers came or went (the setting, a renderer that connected after the layout went up,
     // another renderer after a reconnect, a refusal): the layout is made again the other way.
     if (this.cr.ready && this._textWanted() !== this.textMode) {
@@ -1636,6 +1732,7 @@ module.exports = {
   parseColor,
   LIVE_GRACE_MS,
   SETTLE_MS,
+  STAGE_MS,
   STRIP_Y,
   STALE_MS: conditions.STALE_MS,
 };

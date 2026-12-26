@@ -118,8 +118,11 @@ fail-safe dropped the layout; it returns when data flows. Check the Signals page
 factory telltales and the KOMBI keeps its gear bracket. Keep readings out of the reserved zones
 (the Studio draws them).
 
-**The cluster restarted.** Stop using the app (Show on the cluster: Off), note the theme and
-what you did, and open an issue. Since cluster-render 0.5.12 a dropped display service is only a
+**The cluster restarted, or the cluster and the HUD went dark.** Park. If it stays dark, switch the car
+off and lock it for a few minutes. Car app 0.2.38 turns **Show on the cluster** off by itself at the
+first restart and the page says "Turned off: the cluster restarted"; with an older one turn it off
+yourself, or the layout goes up again at the next start (issue #30). Then update the app, and open an
+issue with the theme and the photos of Settings > QR log. Since cluster-render 0.5.12 a dropped display service is only a
 line in its log; nothing is turned off afterwards. Another project saw a cluster
 restart twice from one heavy shader, with brake, ABS and stability warnings until the car slept
 (idrive7-apps #120); idv7lol keeps one small shader per piece for that reason.

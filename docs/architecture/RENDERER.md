@@ -135,6 +135,13 @@ below needs 0.8.2. What the releases up to 0.6.9 fixed, which is why that was th
   0.10.0) and the place for its turn card (`card_x`, `card_top`, `card_w`, `card_bottom`, 0.11.0).
   idv7lol's map window doesn't send either.
 
+- **What the car app adds (0.2.38, issue #30).** Quarantine needs two restarts and ends with the
+  ignition cycle or the service's next start, and pacing lets the first 16 new shaders through at
+  once (`shader_burst`), while a bundled theme has 3 to 10. So the app itself turns **Show** off at the
+  first display loss within 10 s of a change on the display (`display_guard.js`), for good until the
+  driver presses it parked, and makes its layers one new shader at a time (`stageMs` in `engine.js`),
+  each after the panel's state says `shown`. Not tested in a vehicle.
+
 Reported elsewhere, cause unknown: james10424/idrive7-custom logged the cluster leaving the car's
 network during a drive (once 7 min 44 s in) and staying without app layers until it restarted.
 That project added a button that restarts the cluster over diagnostics (UDS ECUReset). idv7lol has

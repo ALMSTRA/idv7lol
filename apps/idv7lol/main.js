@@ -20,7 +20,8 @@ const fs = require('fs');
 const path = require('path');
 const mgu = require('./kit/mgu');
 const { ClusterRender } = require('./cluster_render_client');
-const { ClusterEngine, STRIP_Y, SETTLE_MS } = require('./engine');
+const { ClusterEngine, STRIP_Y, SETTLE_MS, STAGE_MS } = require('./engine');
+const { DisplayGuard } = require('./display_guard');
 const { startVehicle } = require('./vehicle');
 const tz = require('./tz');
 const index = require('./themes_index');
@@ -182,6 +183,20 @@ mgu.run({
         groups(),
       );
 
+    let cutOpen = false; // the Check Control cut-out is open (followCheckControl)
+    // The cluster restarted with the layout on it: Show goes off and stays off (display_guard.js)
+    const guard = new DisplayGuard(settings);
+    const turnedOff = (why) => {
+      preview.stop();
+      log.warn(
+        why +
+          ': Show on the cluster is off now, and stays off until it is pressed. Theme ' +
+          current.key +
+          ', Check Control window ' +
+          (cutOpen ? 'open' : 'closed'),
+      );
+    };
+
     const client = new ClusterRender(APP_ID);
     const engine = new ClusterEngine({
       client,
@@ -207,6 +222,13 @@ mgu.run({
       stripY: () => (settings.get('bottomStrip') === 'layout' ? null : STRIP_Y),
       hold: vehicle.hold,
       settleMs: SETTLE_MS,
+      stageMs: STAGE_MS,
+      onLoss: (ms) => {
+        if (guard.lost(ms, vehicle.hold(), current.theme.name, Date.now()))
+          turnedOff(
+            'the cluster restarted ' + Math.round(ms) + ' ms after the layout changed on it',
+          );
+      },
     });
     client.on('ready', () =>
       log.info('cluster-render connected: ' + client.backend + ' ' + client.targets),
@@ -215,7 +237,12 @@ mgu.run({
     // cluster-render 0.9.0: an app whose layers keep making the cluster restart is kept off it until
     // the next ignition cycle; '' = the connection that said so is gone.
     client.on('quarantine', (reason) => {
-      if (reason) log.warn('cluster-render keeps the layout off the cluster: ' + reason);
+      if (!reason) return;
+      log.warn('cluster-render keeps the layout off the cluster: ' + reason);
+      if (showing()) {
+        guard.quarantined(current.theme.name, Date.now());
+        turnedOff('kept off by the renderer');
+      }
     });
     client.on('budget', (cap, max, reason) =>
       log.info(
@@ -332,7 +359,6 @@ mgu.run({
       return show();
     }
     // The cut-out over the Check Control pop-ups' area (cluster-render 0.8.15 or newer).
-    let cutOpen = false;
     const followCheckControl = () => {
       const want = settings.get('checkControl') !== 'off' && ccWindow.tick(Date.now());
       if (want === cutOpen) return;
@@ -350,6 +376,11 @@ mgu.run({
       if (preview.active(Date.now()) !== null && !driveThemes.parkedOf(vehicle.store)) {
         preview.stop();
         tryNote = 'The trial ended: the car is no longer parked.';
+      }
+      // Show turned on again after that, on the page or in Settings: only parked
+      if (showing() && guard.trip()) {
+        if (driveThemes.parkedOf(vehicle.store)) guard.clear();
+        else settings.set('show', 'off');
       }
       followChoice();
       followCheckControl();
@@ -432,6 +463,7 @@ mgu.run({
         : null;
       return page.stateOf({
         showing: showing(),
+        trip: guard.trip(),
         connected: st.connected,
         quarantine: st.quarantine,
         failed: st.failed,

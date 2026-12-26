@@ -272,7 +272,7 @@ function drawPreview(cv, theme, pid, x, y, w, pic, layer) {
  * What the cluster is doing, in one word and one line that says why nothing is drawn when
  * nothing is. `s`: { showing, connected, quarantine (why
  * the renderer keeps the layout off the cluster, or ''), failed, shown, hold, demo, live, theme, palette,
- * stopAll, factory (the drive mode's name when BMW original is chosen for it), trying (the name
+ * stopAll, trip (display_guard.js: the cluster restarted with the layout on it), factory (the drive mode's name when BMW original is chosen for it), trying (the name
  * of the theme on trial), tryLeft (s), loadError (a theme that could not be loaded, and why),
  * waiting ({ mode, inS }: a drive mode about to count) }.
  */
@@ -309,6 +309,14 @@ function stateOf(s) {
 }
 
 function stateNow(s) {
+  if (!s.showing && !s.trying && s.trip)
+    return {
+      tone: 'bad',
+      label: 'Turned off: the cluster restarted',
+      detail:
+        ascii(s.trip.theme) +
+        ' was on it. Still dark? Park, lock the car a few minutes. Show works parked.',
+    };
   if (!s.showing && !s.trying)
     return {
       tone: 'off',
@@ -331,7 +339,8 @@ function stateNow(s) {
     return {
       tone: 'bad',
       label: 'Renderer not connected',
-      detail: 'cluster-render is not running. Install or update it in the MGU Store.',
+      detail:
+        'No connection to cluster-render. If this stays, install or update it in the MGU Store.',
     };
   if (s.quarantine)
     return {
