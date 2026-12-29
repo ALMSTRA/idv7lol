@@ -17,6 +17,7 @@ const opts = require('./options.js') as {
   applyOptions(theme: CompiledTheme, choices: Choices, groups?: string[]): CompiledTheme;
   choicesFor(settings: unknown, key: string, theme: unknown): Choices;
   setChoice(settings: unknown, key: string, option: string, value: string): boolean;
+  nextSlot(theme: unknown, choices: Choices): { id: string; value: string; label: string } | null;
   sheetSettings(o: Record<string, unknown>): {
     schema: Array<{ key: string; label: string; type: string; options: string[][] }>;
     get(id: string): string;
@@ -37,6 +38,7 @@ const { ClusterEngine } = require('./engine.js') as {
     shown: boolean;
     tick(): void;
     setTheme(theme: unknown, fonts?: unknown): void;
+    setPieces(theme: unknown): void;
   };
 };
 const { SignalStore } = require('./signals.js') as {
@@ -191,6 +193,56 @@ describe('options inside a theme on the car', () => {
     }
     expect(counts[1]).toBe(counts[0]);
     expect(counts[0]).toBe(modern.layers);
+  });
+
+  it('step the first readout slot to its next value and round again (BC button, issue #31)', () => {
+    const slot = opts.optionsOf(modern).find((o) => o.kind === 'slot')!;
+    let choices = opts.resolveChoices(modern, { dials: 'red' });
+    const seen: string[] = [];
+    slot.values.forEach(() => {
+      const next = opts.nextSlot(modern, choices)!;
+      expect(next.id).toBe('left-panel');
+      seen.push(next.value);
+      choices = { ...choices, [next.id]: next.value };
+    });
+    expect(seen).toEqual([...slot.values.slice(1).map((v) => v.id), slot.default]);
+    expect(opts.nextSlot({ pieces: [] }, {})).toBeNull();
+    const colours = opts.optionsOf(modern).filter((o) => o.kind !== 'slot');
+    expect(opts.nextSlot({ ...modern, options: colours }, choices)).toBeNull();
+  });
+
+  it('make only the layers a slot changes again, the others stay up', () => {
+    const client = new CountingClient();
+    const store = new SignalStore();
+    store.set('engine.rpm', 2000, Date.now());
+    // other colours chosen as well: applyOptions copies the palettes each time
+    const dials = { dials: 'red' };
+    const first = opts.applyOptions(modern, dials);
+    const engine = new ClusterEngine({
+      client,
+      log: { info: () => undefined, warn: () => undefined },
+      theme: first,
+      fonts,
+      signals: store,
+      enabled: () => true,
+      live: () => true,
+      sweep: () => false,
+      paletteId: () => 'night',
+    });
+    engine.tick();
+    const before = [...client.live.keys()];
+    const next = opts.applyOptions(modern, { ...dials, 'left-panel': 'engine.boost' });
+    const differ = next.pieces.filter((p, i) => p !== first.pieces[i]).length;
+    expect(differ).toBeGreaterThan(0);
+    engine.setPieces(next);
+    const after = [...client.live.keys()];
+    expect(client.layers()).toBe(modern.layers);
+    expect(before.filter((r) => !after.includes(r))).toHaveLength(differ);
+    expect(engine.shown).toBe(true);
+    // other colours: the whole layout, with as many layers
+    engine.setPieces(opts.applyOptions(modern, { 'left-panel': 'engine.boost' }));
+    expect([...client.live.keys()].filter((r) => after.includes(r))).toHaveLength(0);
+    expect(client.layers()).toBe(modern.layers);
   });
 
   it('show as a settings list the kit draws', () => {

@@ -110,6 +110,18 @@ function setChoice(settings, key, optionId, value) {
 }
 
 /**
+ * The theme's first readout slot at its next value, after the last one the first again, for the
+ * BC button: { id, value, label }, or null for a theme without a slot to step through.
+ */
+function nextSlot(theme, choices) {
+  const o = optionsOf(theme).filter((x) => x.kind === 'slot' && x.values.length > 1)[0];
+  if (!o) return null;
+  const i = o.values.map((v) => v.id).indexOf(choices[o.id]);
+  const v = o.values[(i + 1) % o.values.length];
+  return { id: o.id, value: v.id, label: v.label };
+}
+
+/**
  * The options of the theme on show as a settings object the kit's listSheet (kit/sheet.js)
  * draws: a row per option, its values to pick from. `o`: { settings, current() -> { key, theme },
  * changed() } where changed() is called after a choice changed.
@@ -265,6 +277,7 @@ module.exports = {
   applyOptions,
   choicesFor,
   setChoice,
+  nextSlot,
   sheetSettings,
   summary,
   cleanOptions,

@@ -37,6 +37,7 @@ const thumbs = require('./thumbs');
 const driveThemes = require('./drive_themes');
 const checkControl = require('./check_control');
 const { DriveRecorder } = require('./drive_recorder');
+const { BcButton } = require('./bc_button');
 
 const G = require('./kit/gauges');
 const { getLanguage, t: translate } = require('./kit/i18n');
@@ -254,7 +255,7 @@ mgu.run({
     setupThemeOptions();
     /**
      * "Theme options" at the bottom of Settings, where the kit draws its own rows: the options of
-     * the theme on show (options.js). A change draws the layout again once, as units do.
+     * the theme on show (options.js). A change makes the layers it changes again.
      */
     function setupThemeOptions() {
       if (!ctx.settingsRow) return;
@@ -267,7 +268,7 @@ mgu.run({
             'theme options: ' +
               JSON.stringify(themeOptions.choicesFor(settings, current.key, current.theme)),
           );
-          engine.setTheme(themeShown(), current.fonts);
+          engine.setPieces(themeShown());
           redraw();
         },
       });
@@ -370,8 +371,25 @@ mgu.run({
           (client.cuts ? '' : '; this cluster-render takes no cut-outs'),
       );
     };
+    /** The BC button on the stalk, with its setting on: the theme's readout shows its next value. */
+    const bcButton = new BcButton({
+      signals: ctx.signals,
+      log,
+      onPress: () => {
+        if (!engine.shown) return;
+        const next = themeOptions.nextSlot(
+          current.theme,
+          themeOptions.choicesFor(settings, current.key, current.theme),
+        );
+        log.info('BC button: ' + (next ? next.label : 'the theme has no readout to step through'));
+        if (!next || !themeOptions.setChoice(settings, current.key, next.id, next.value)) return;
+        engine.setPieces(themeShown());
+        redraw();
+      },
+    });
     followChoice();
     setInterval(() => {
+      bcButton.follow(settings.get('bcButton') === 'next');
       // a car that stops being parked ends a trial at once
       if (preview.active(Date.now()) !== null && !driveThemes.parkedOf(vehicle.store)) {
         preview.stop();

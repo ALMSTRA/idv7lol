@@ -18,6 +18,7 @@ off. USB themes, images and animations are not confirmed on a car yet.
 | `cluster_render_client.js`                                                | the renderer client, MPL-2.0, copied verbatim from robertnisipeanu/idrive-apps                  |
 | `drive_themes.js`                                                         | a theme per drive mode (6 s hold, 20 s between changes) and "Try 10 s" while parked             |
 | `check_control.js`                                                        | the cut-out that keeps BMW's Check Control pop-ups' area free while one shows                   |
+| `bc_button.js`                                                            | the BC button on the indicator stalk: the theme's readout shows its next value (off by default) |
 | `drive_recorder.js`                                                       | "Record drives": the signals as a simulator recording, `<data>/recordings/drive-<UTC>.json`     |
 | `thumbs.js`                                                               | the bundled themes' pictures in the Themes tab (`thumb_*.wad`), drawn as boxes of one colour    |
 | `theme_*.js`, `themes_index.js`, `font_*.wad`, `font_*.js`, `thumb_*.wad` | **generated** by `tools/build/build-mgu-themes.ts`                                              |
@@ -30,7 +31,7 @@ this folder with `ecmaVersion: 2017`.
 Controls on the car: Show (off by default), Theme, Palette, Page and Settings. The page
 (`page.js`) has the tabs Themes, Data, Status, Signals, Renderer and About; the Settings the kit
 builds hold the rest (show, theme, palette, app screen modern or classic, removing a theme that
-came from USB, a theme per drive mode, bottom strip, Check Control pop-ups, recording drives,
+came from USB, a theme per drive mode, bottom strip, BC button, Check Control pop-ups, recording drives,
 start-up sweep, time zone, demo data, tank size).
 
 ## Recorded drives

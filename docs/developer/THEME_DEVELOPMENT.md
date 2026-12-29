@@ -233,6 +233,9 @@ driver makes in the car under **Settings → Theme options**, at most 8, each wi
 - The car swaps the pieces a value changes in place, so a value may not change which layers
   exist: no `visible` (use `opacity: 0`), no `showUnit` that removes a layer, no other picture.
   The validator reports it (`option.layers`). Slot values follow the driver's units too.
+- With **Settings → BC button** on (car app 0.2.39, off by default) a press of the button on the end
+  of the indicator stalk shows the next value of the theme's **first** slot, after the last one the
+  first again. List the slot meant for it before the others.
 - The Studio's Palettes rail has **Theme options** to define them and preview each value, in
   the editor and in the car preview. Modern carries three as an example.
 

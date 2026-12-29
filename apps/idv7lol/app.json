@@ -2,7 +2,7 @@
   "id": "idv7lol",
   "title": "idv7lol",
   "description": "Your own layout on the whole instrument cluster: themes made with idv7lol Studio, drawn by the cluster itself",
-  "version": "0.2.38",
+  "version": "0.2.39",
   "maxDiskUsage": 52428800,
   "startType": "autostart",
   "mguInternet": true,
@@ -77,11 +77,12 @@
       "statusMenuCCMessage": "rs"
     },
     "de.bmw.body.Light": {
-      "_optional": "the turn signals, low and high beam and the rear fog light",
+      "_optional": "the turn signals, low and high beam, the rear fog light and the BC button on the stalk (listen only)",
       "StatusFunctionsIndicators": "s",
       "LowBeam": "rs",
       "LampExterior": "s",
-      "LampExterior2": "s"
+      "LampExterior2": "s",
+      "IndicatorSteeringColumn": "s"
     },
     "de.bmw.infotainment.displaydata.DisplayDataServer2": {
       "_optional": "cruise control: on and its set speed",
@@ -397,6 +398,16 @@
       "options": [
         ["on", "On"],
         ["off", "Off"]
+      ]
+    },
+    {
+      "key": "bcButton",
+      "label": "BC button (indicator stalk)",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        ["off", "Off"],
+        ["next", "Next value of the theme's readout"]
       ]
     },
     {

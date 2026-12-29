@@ -221,6 +221,9 @@ function plainLine(piece) {
 
 /* ---------- the engine ---------- */
 
+/** The same data, the same object or a copy of it (options.js copies the palettes it colours). */
+const alike = (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b);
+
 class ClusterEngine {
   /**
    * opts: { client, log, target, theme, fonts: { family: { metrics, pixels } }, paletteId(), enabled(),
@@ -366,6 +369,61 @@ class ClusterEngine {
   /** Swap the theme (and fonts); rebuilds when shown. */
   setTheme(theme, fonts) {
     this._swap(theme, fonts);
+  }
+
+  /**
+   * The same theme with other choices of its options, or in other units: only the layers that
+   * differ are made again, so the rest of the layout stays as it is. A theme that differs in more
+   * than its pieces is swapped whole.
+   */
+  setPieces(theme) {
+    const was = this.theme;
+    if (theme === was) return;
+    const same =
+      this.shown &&
+      !!this._makePiece &&
+      theme.shaders === was.shaders &&
+      alike(theme.palettes, was.palettes) &&
+      alike(theme.images, was.images) &&
+      theme.pieces.length === was.pieces.length &&
+      theme.pieces.every((p, i) => {
+        const o = was.pieces[i];
+        return (
+          p === o ||
+          (p.key === o.key &&
+            p.shader === o.shader &&
+            !p.texture &&
+            !o.texture &&
+            p.alert === o.alert)
+        );
+      });
+    if (!same) {
+      this._swap(theme, null);
+      return;
+    }
+    this.theme = theme;
+    const pal = this.palette();
+    const fresh = [];
+    const used = this.pieces.length + this.images.length + (this.band ? 1 : 0);
+    theme.pieces.forEach((piece, i) => {
+      if (piece === was.pieces[i]) return;
+      const later = this.waiting.filter((w) => w.i === i)[0];
+      if (later) {
+        later.piece = piece; // not on the display yet: it goes up as the new one
+        this.pieces[i].piece = piece;
+        return;
+      }
+      // the new layer before the old one goes, where the panel has room for both
+      const old = this.pieces[i].ref;
+      const room = used < LAYERS_PER_CLIENT;
+      if (old && !room) this.cr.drop(old);
+      this.pieces[i] = this._makePiece(piece, pal);
+      if (old && room) this.cr.drop(old);
+      fresh.push(this.pieces[i]);
+    });
+    if (!fresh.length) return;
+    this.changedAt = this.now();
+    this._update(true, fresh);
   }
 
   rebuild() {
@@ -696,6 +754,7 @@ class ClusterEngine {
       this._startAnimations(st);
       return st;
     };
+    this._makePiece = make; // for setPieces, while this build is up
     // With stages, only the pieces whose shader the display has had, and the lowest piece's, are
     // made now; the others wait for it to show them (_stage).
     this.waiting = [];
@@ -832,6 +891,7 @@ class ClusterEngine {
   }
 
   _teardown() {
+    this._makePiece = null;
     this.alertNow = null;
     // the map back to its own place before the window's layers go
     if (this.mapHost) {
@@ -1183,7 +1243,8 @@ class ClusterEngine {
     st.anim = this._playSprite(st, speed / sf.slow, frame);
   }
 
-  _update(force) {
+  /** Values, texts and visibility; with `only`, of those pieces alone. */
+  _update(force, only) {
     const now = this.now();
     const pal = this.palette();
     const textsNow = force || this.tickCount % TEXT_DIVIDER === 0;
@@ -1213,7 +1274,7 @@ class ClusterEngine {
       const a = this.alertNow;
       this.alertShown = a ? (a.flash ? Math.floor(now / ALERT_FLASH_MS) % 2 === 0 : true) : false;
     }
-    this.pieces.forEach((st) => {
+    (only || this.pieces).forEach((st) => {
       if (!st.ref) return;
       const piece = st.piece;
       if (piece.alert) {

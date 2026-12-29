@@ -10,6 +10,18 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+### Added
+
+- Car app 0.2.39: the **BC button** on the end of the indicator stalk can step a theme's readout to its
+  next value (issue #31, nbaltic3). Off by default: Settings > BC button. The app only listens to
+  the signal, which Cluster Threeads (MIT) found and uses on a G05 X5; other models are unknown (tested
+  locally, not tried on a car).
+
+### Changed
+
+- A change of a theme option makes only the layers it changes again; the whole layout was drawn again
+  before.
+
 ### Fixed
 
 - Car app 0.2.38: a cluster that restarts with a layout on it no longer gets the layout again at every

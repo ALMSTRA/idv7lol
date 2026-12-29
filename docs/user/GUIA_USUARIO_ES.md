@@ -152,6 +152,8 @@ Todavía no se han probado en un auto.
   para ver el tablero de fábrica. El modo debe durar 6 segundos, y hay al menos 20 entre cambios.
 - **Try 10 s**, en la pestaña Themes: prueba un tema 10 segundos con el auto estacionado.
 - **Theme options**, en Settings: las opciones que trae el tema. Modern tiene tres.
+- **BC button**, en Settings, desde la 0.2.39 y apagado de fábrica: el botón BC de la palanca de las
+  direccionales pasa al siguiente dato del tema, si el tema trae un panel con varios.
 - **Record drives**, en Settings, apagado de fábrica: graba los datos del auto y los copia a
   `idv7lol/recordings/` en una USB que tenga la carpeta `idv7lol`.
 - **Check Control pop-ups**: deja libre el lugar de los avisos de BMW mientras se muestran.

@@ -153,6 +153,9 @@ bimmer-lab/apps reports 8 layers per connection and 32 in all for cluster-render
    map what is left: electric range, hybrid mode, oil and fuel pressure, instant consumption, brake,
    steering and yaw. Fuel level and range are mapped (`KombiIF` and OBD-II)
    and were read on the X4 M with 0.2.11; the odometer still needs a check.
+   Also the BC button of 0.2.39 (issue #31, off by default; tested locally): whether the signal
+   (`Light.IndicatorSteeringColumn`) is there on models other than the G05 X5, and that nothing else changes
+   on the cluster with it on.
 3. Theme upload path: done for USB sticks (car app 0.2.0); a download path with a short code needs
    a web service and stays planned.
 4. Studio: PNG export of scenario sequences, project folders with assets. Done on 2026-11-09:
