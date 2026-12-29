@@ -16,6 +16,8 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
   next value (issue #31, nbaltic3). Off by default: Settings > BC button. The app only listens to
   the signal, which Cluster Threeads (MIT) found and uses on a G05 X5; other models are unknown (tested
   locally, not tried on a car).
+- Community theme Diesel ID8 Modi by nbaltic3 (issue #32), as its author sent it. Validated and drawn,
+  not tested in a vehicle.
 
 ### Changed
 
