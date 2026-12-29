@@ -53,9 +53,17 @@ describe('the BC button on the indicator stalk (issue #31)', () => {
     expect(t.presses).toBe(2);
   });
 
+  it('takes 255 as no value and a button held at the start as no press', () => {
+    const { t, button } = setup();
+    [64, 64, 0, 255, 0, 255].forEach((n) => button.feed({ operationColumnStalks: n }));
+    expect(t.presses).toBe(0);
+    button.feed({ operationColumnStalks: 64 });
+    expect(t.presses).toBe(1);
+  });
+
   it('takes a bounce as one press', () => {
     const { t, button } = setup();
-    [64, 0, 64, 0].forEach((n) => button.feed({ operationColumnStalks: n }));
+    [0, 64, 0, 64, 0].forEach((n) => button.feed({ operationColumnStalks: n }));
     expect(t.presses).toBe(1);
   });
 
@@ -69,6 +77,7 @@ describe('the BC button on the indicator stalk (issue #31)', () => {
     await settle();
     expect(t.watches.map((w) => w.iface)).toEqual(['de.bmw.body.Light']);
     const handler = t.watches[0]!.handlers['IndicatorSteeringColumn']!;
+    handler({ operationColumnStalks: 0 });
     handler({ operationColumnStalks: 64 });
     expect(t.presses).toBe(1);
     button.follow(false);
