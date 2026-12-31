@@ -8,7 +8,7 @@ Custom digital cluster layouts for BMW iDrive 7 (MGU) cars, plus an editor for W
 
 ### 🎉 Now in beta: [idv7lol.com](https://www.idv7lol.com)
 
-**Browse** more than 80 themes with a live preview, **download** any of them for the car (a USB stick, no
+**Browse** more than 130 themes with a live preview, **download** any of them for the car (a USB stick, no
 account needed), **sign in** to **upload** your own layouts and **vote** for the ones you like.
 
 **New: the [web editor](https://www.idv7lol.com/editor/).** idv7lol Studio in the browser, nothing
@@ -64,12 +64,21 @@ far; see the status below.
 > Use it parked or on a closed course, keep the factory warnings visible, and read
 > [SECURITY.md](SECURITY.md) first.
 
-**Status: 0.2.5, experimental.** Tested on one car: on a 2021 X4 M
+**Status: 0.2.6, experimental.** Tested on one car: on a 2021 X4 M
 Competition (iDrive 7) the app installs and updates from the MGU Store, its themes draw on the
 cluster with live car data (fuel and range included), and switching it off brings the factory
 cluster back. Its owner reports that everything tried worked well. Other cars and themes loaded
 from a USB stick haven't been confirmed yet. Details in
 [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+
+**New in 0.2.6** (developed and tested locally, not tried on a car yet):
+
+- **Ten more community templates:** Diesel ID8 Modi and R-LAB Spirit, sent through the issues; E39, Mapa,
+  M8, R8, 330e M, M550i Midnight, M Track OEM+ and Meridian. Horizon, Concours, VFD, Sport Nav and Phantom as
+  their authors redrew them.
+  [Where each comes from](themes/community/README.md#themes-added-on-31-december-2026).
+- **Car app 0.2.40:** a layout goes up in stages and stays off after a cluster restart, and the BC button on
+  the stalk can step a theme's readout (off by default).
 
 **New in 0.2.5** (developed and tested locally, not tried on a car yet):
 
@@ -443,7 +452,8 @@ It is built on top of other people's open-source work. Thank you to all of them.
   [FDX100](https://github.com/FDX100). Twenty-four of its cluster themes are included as free templates,
   converted to idv7lol's format (MIT, see [themes/community/README.md](themes/community/README.md)).
 - The authors of the other community themes, among them vucko-adv, jsbaughman, alexarghir98, Wusijied,
-  MatchMyRide, Jitters0, supercrossed, samagotia, Marko DEV, kittu5523, useryusuf869, james10424, Adam (pinguinooo) and Raslin777:
+  MatchMyRide, Jitters0, supercrossed, samagotia, Marko DEV, kittu5523, useryusuf869, james10424, Adam (pinguinooo), AnamRaz,
+  wswaileh, tkdwns75757272-debug, sprof1k, Drake1804, nbaltic3, Razvan-713 and Raslin777:
   each theme carries its author and licence, and the same page links every project.
 - **[cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps)**:
   the app kit and GPU renderer. The kit is included in `kit/` under the MIT licence.

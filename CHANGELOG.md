@@ -10,6 +10,8 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-31
+
 ### Added
 
 - Car app 0.2.39: the **BC button** on the end of the indicator stalk can step a theme's readout to its
@@ -21,9 +23,14 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 - Community theme R-LAB Spirit by Razvan-713 (issue #33), as its author sent it: hybrid dials with an
   option for the phone's map. It uses all 64 layers an app may have. Validated and drawn, not tested in
   a vehicle.
+- Eight community themes by other authors: E39 and Mapa (vucko-adv), M8 and R8 (AnamRaz), 330e M (wswaileh),
+  M550i Midnight (tkdwns75757272-debug), M Track OEM+ (sprof1k) and Meridian (Drake1804). Sources, licences
+  and changes are in `themes/community/README.md`. Validated and drawn, not tested in a vehicle.
 
 ### Changed
 
+- Zeiger's Horizon, Concours and VFD, Sport Nav and Phantom follow their authors' new drawings.
+- Studio: Tauri 2.13 and current packages.
 - Car app 0.2.40: the app kit from cauliflowermossgrape/idrive7-apps 0a5f8bb and cluster-render's client
   from 0.11.8, which cleans up in one place after a lost connection and refuses a mesh with a wrong
   index. When the head unit runs short of memory, the log says which app holds how much (tested locally,

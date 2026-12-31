@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2026-12-22._ Version: **0.2.5** (experimental; the Store installs from the
+_Last updated: 2026-12-31._ Version: **0.2.6** (experimental; the Store installs from the
 `catalog` release or the `main` branch, see Compatibility).
 
 Status words: **developed** (code exists), **tested locally** (automated tests or PC preview),
@@ -164,7 +164,8 @@ bimmer-lab/apps reports 8 layers per connection and 32 in all for cluster-render
 5. Car runtime: opacity animations (needs a `u_alpha` in shaders), conditional transform clips,
    image layers upload path, `budget` event handling (lower rates).
 6. Diagnostics: export report from Studio; QR/USB log export on the car (Cluster Layouts style).
-7. Release: v0.2.5 brings nine more community themes, three redrawn ones and car app 0.2.37 (tyres, speed
+7. Release: v0.2.6 brings ten more community themes, five redrawn ones, Tauri 2.13 and car app 0.2.40
+   (layouts in stages, off after a cluster restart, the BC button; tested locally). Before it, v0.2.5 brought nine more community themes, three redrawn ones and car app 0.2.37 (tyres, speed
    limit, 12 V, intake air, load and hybrid battery readings, each text in its own font; tested
    locally). Before it, v0.2.4 brought forty-one community themes by other authors (validated and drawn, not tried
    on a car) and car app 0.2.36 (sleep guard, engine power, the renderer's quarantine on the page;
