@@ -76,6 +76,9 @@ The community themes added on 22 December 2026 (`sc-720s`, `sc-senna`, `sc-750s`
 `wu-cavallino`, `wu-sportnav`, `jm-phantom`, `jm-grand-national`) include their projects' artwork in
 the same way and on the same terms: MIT, and GPL-3.0-only for `wu-*`.
 
+So do those added on 31 December 2026 (`zg-e39`, `zg-mapa`, `ar-*`, `ws-330e-m`, `tk-midnight`,
+`sp-mtrack` and `dr-meridian`): MIT, and GPL-3.0-or-later for `dr-meridian`.
+
 Runtime dependencies of the Studio and tooling (React, Vite, Tauri, zod, zustand, …) are
 listed with their licences in the generated `apps/studio/src-tauri/THIRD_PARTY.txt` and
 `package-lock.json`.

@@ -320,7 +320,7 @@ from its shaders and layout numbers. No upstream code was run. Each theme's `aut
 | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
 | `g12-arrowhead-serif`, `g12-chicane`, `g12-code-rain`                                                  | [Raslin777/Cluster-Github-Themes](https://github.com/Raslin777/Cluster-Github-Themes), commit b8ae796, already in idv7lol's format: copied with no change                                                                                                    | CC-BY-4.0    |
 | `ct-notte`, `ct-pista`                                                                                 | [jsbaughman/apps](https://github.com/jsbaughman/apps) Cluster Themes, commit da7b579                                                                                                                                                                         | MIT          |
-| `zg-apex`, `zg-concours`, `zg-corsa`, `zg-dark-moon`, `zg-ember`, `zg-horizon`, `zg-vfd`, `zg-vintage` | [vucko-adv/apps](https://github.com/vucko-adv/apps) Zeiger, commit 18b9c59; `zg-apex`, `zg-vfd` and `zg-vintage` f84d08b                                                                                                                                     | MIT          |
+| `zg-apex`, `zg-concours`, `zg-corsa`, `zg-dark-moon`, `zg-ember`, `zg-horizon`, `zg-vfd`, `zg-vintage` | [vucko-adv/apps](https://github.com/vucko-adv/apps) Zeiger, commit 18b9c59; `zg-apex` and `zg-vintage` f84d08b; `zg-horizon`, `zg-concours` and `zg-vfd` fa2686c                                                                                             | MIT          |
 | `aa-apex`, `aa-artifact`, `aa-bumerang`, `aa-curved`, `aa-lame`                                        | [alexarghir98/AAR](https://github.com/alexarghir98/AAR) Cluster Themes, commit 4c7fa7c                                                                                                                                                                       | MIT          |
 | `wu-id8sport`, `wu-mclassic`, `wu-runway`, `wu-shak`                                                   | [Wusijied/apps](https://github.com/Wusijied/apps) Cluster Themes, commit 2884d85; the first two after [sargsyanvlad/neskuchno](https://github.com/sargsyanvlad/neskuchno), Shak after [ShakHybridLab/apps](https://github.com/ShakHybridLab/apps) (both MIT) | GPL-3.0-only |
 | `mr-five`, `mr-hyper`, `mr-roadster`, `mr-supercar`                                                    | [MatchMyRide/idrive7-cluster-themes](https://github.com/MatchMyRide/idrive7-cluster-themes), commit 5b70bc5                                                                                                                                                  | MIT          |
@@ -355,8 +355,8 @@ Nine themes made the same way, with their project's artwork.
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------ |
 | `sc-720s`, `sc-senna`, `sc-750s`  | [supercrossed/artura-cluster](https://github.com/supercrossed/artura-cluster), commit 8927d26                            | MIT          |
 | `sz-horology`, `sz-horology-dark` | [SzymonStach19/horology-cluster](https://github.com/SzymonStach19/horology-cluster) by Adam (pinguinooo), commit 0847e97 | MIT          |
-| `wu-cavallino`, `wu-sportnav`     | [Wusijied/apps](https://github.com/Wusijied/apps) Cluster Themes, commit 14e5495                                         | GPL-3.0-only |
-| `jm-phantom`, `jm-grand-national` | [james10424/idrive7-custom](https://github.com/james10424/idrive7-custom), commit 0f598af                                | MIT          |
+| `wu-cavallino`, `wu-sportnav`     | [Wusijied/apps](https://github.com/Wusijied/apps) Cluster Themes, commit 14e5495; `wu-sportnav` a2695d1                  | GPL-3.0-only |
+| `jm-phantom`, `jm-grand-national` | [james10424/idrive7-custom](https://github.com/james10424/idrive7-custom), commit 0f598af; `jm-phantom` 54bc8e2          | MIT          |
 
 What changed, besides the points above:
 
@@ -372,6 +372,39 @@ What changed, besides the points above:
   nothing looks like a factory warning.
 
 None of them has been tested in a vehicle.
+
+## Themes added on 31 December 2026
+
+Eight themes made the same way.
+
+| Folders             | Source                                                                                                      | Licence          |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------- |
+| `zg-e39`, `zg-mapa` | [vucko-adv/apps](https://github.com/vucko-adv/apps) Zeiger, commit fa2686c                                  | MIT              |
+| `ar-m8`, `ar-r8`    | [AnamRaz/m340i-id7-beta](https://github.com/AnamRaz/m340i-id7-beta), commit fc67a59                         | MIT              |
+| `ws-330e-m`         | [wswaileh/330e-m-cluster](https://github.com/wswaileh/330e-m-cluster), commit 36653de                       | MIT              |
+| `tk-midnight`       | [tkdwns75757272-debug/m550-midnight](https://github.com/tkdwns75757272-debug/m550-midnight), commit 950ee46 | MIT              |
+| `sp-mtrack`         | [sprof1k/mtrack-oem](https://github.com/sprof1k/mtrack-oem), commit 6d8a2af                                 | MIT              |
+| `dr-meridian`       | [Drake1804/meridian-cluster](https://github.com/Drake1804/meridian-cluster), commit 612cbd4                 | GPL-3.0-or-later |
+
+What changed, besides the points above:
+
+- E39 is the day version only and its displays use Barlow instead of dot letters. Its rev scale is uneven,
+  so two needles take turns; they stay within 2° of the original.
+- Mapa and Meridian show the phone's map through the car's Maps on cluster app. Meridian's welcome, media,
+  calls and turn card are left out, and its bottom line (outside temperature, mileage, clock) lies in the
+  strip the car app leaves to the car unless told otherwise.
+- M8 and R8 leave out what is playing and the tyre temperatures, and M8 its badge. Their tyre colours
+  follow the author's own pressures (2.6 bar front, 2.9 rear). R8 was compared with its layout's numbers
+  only: its project has no picture of it.
+- 330e M is for hybrids and uses 59 of 64 layers, so little room is left for other cluster apps. Its
+  range, clock and outside temperature are higher up, clear of the bottom strip.
+- Midnight keeps its Korean labels (coolant, fuel, oil, range, outside temperature). Its oil temperature
+  and revs sit where some cars draw the gear.
+- M Track OEM+ has no M mark, and leaves the bottom row to the car, as the original does by default. Its units
+  are part of the picture.
+
+None of them has been tested in a vehicle. The authors of 330e M, Midnight and M Track OEM+ describe
+their own apps as experimental, too.
 
 ## Themes shared through the issues
 
