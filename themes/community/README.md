@@ -375,8 +375,9 @@ None of them has been tested in a vehicle.
 
 ## Themes shared through the issues
 
-As their authors sent them, under GPL-3.0-or-later. None has been tested in a vehicle.
+As their authors sent them, under GPL-3.0-or-later unless the notes say otherwise. None has been tested in a vehicle.
 
-| Folder            | Author and source                                                                                                    | Notes                                                                                                                                                           |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `diesel-id8-modi` | [nbaltic3](https://github.com/nbaltic3), [issue #32](https://github.com/ALMSTRA/idv7lol/issues/32), 28 December 2026 | For diesel cars, labels in German: rev counter to 6000 rpm, 60 l tank, a layout per drive mode. 59 of 64 layers, so little room is left for other cluster apps. |
+| Folder            | Author and source                                                                                                                | Notes                                                                                                                                                                                                                   |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `diesel-id8-modi` | [nbaltic3](https://github.com/nbaltic3), [issue #32](https://github.com/ALMSTRA/idv7lol/issues/32), 28 December 2026             | For diesel cars, labels in German: rev counter to 6000 rpm, 60 l tank, a layout per drive mode. 59 of 64 layers, so little room is left for other cluster apps.                                                         |
+| `rlab-spirit`     | [Razvan-713](https://github.com/Razvan-713) (R-LAB), [issue #33](https://github.com/ALMSTRA/idv7lol/issues/33), 29 December 2026 | MIT, as its file says. For hybrids (G20 330e / 320e): power reserve, battery and fuel; options for the dial's colour and the phone's map in the right dial. 64 of 64 layers: no room for another cluster app beside it. |
