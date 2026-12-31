@@ -11,6 +11,9 @@ updates:
       # The types follow the Node version the checks run on (24).
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # Version 6 ships WOFF2 only; the font baker reads WOFF.
+      - dependency-name: '@fontsource/*'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: cargo
     directory: /apps/studio/src-tauri
     schedule:
