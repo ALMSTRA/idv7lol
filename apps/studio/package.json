@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@fontsource/barlow": "5.3.0",
-    "@fontsource/barlow-condensed": "5.3.0",
+    "@fontsource/barlow-condensed": "5.3.1",
     "@fontsource/barlow-semi-condensed": "5.3.0",
     "@idv7lol/simulator": "*",
     "@idv7lol/theme-compiler": "*",
