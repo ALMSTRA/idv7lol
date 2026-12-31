@@ -129,11 +129,14 @@ below needs 0.8.2. What the releases up to 0.6.9 fixed, which is why that was th
 
   0.9.4 shows BMW's own map again when the cluster hid its slot after a head-unit restart.
 
-- 0.9.8 to 0.11.0 (the client idv7lol carries is 0.11.0's since car app 0.2.37; not required). The
+- 0.9.8 to 0.11.8 (the client idv7lol carries is 0.11.8's since car app 0.2.40; not required). The
   service lowers the map's upload when the cluster answers late or drops off its link, and keeps the
   lower limit for later drives. An app that hosts the map can name the layout it wants (`layout`,
   0.10.0) and the place for its turn card (`card_x`, `card_top`, `card_w`, `card_bottom`, 0.11.0).
   idv7lol's map window doesn't send either.
+  0.11.1 to 0.11.4 bring the map back when a display reply is missing or late, let go of the display
+  slots on shutdown and keep the other layers when an app sends an invalid frame; 0.11.6 keeps the
+  map's colours steady while it moves.
 
 - **What the car app adds (0.2.38, issue #30).** Quarantine needs two restarts and ends with the
   ignition cycle or the service's next start, and pacing lets the first 16 new shaders through at

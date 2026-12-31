@@ -426,9 +426,11 @@ describe('texts as the renderer’s text layers', () => {
     // the real client, as if a service whose hello has text 1 were connected; what it would
     // write to the socket is kept instead
     const cr = new ClusterRender('idv7lol') as unknown as FakeClient & {
+      sock: unknown;
       _send(m: Op): void;
     };
     const sent: Op[] = [];
+    cr.sock = { write: () => true };
     cr.ready = true;
     cr.texts = true;
     cr._send = (m) => {

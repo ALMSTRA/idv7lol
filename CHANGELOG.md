@@ -18,9 +18,16 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
   locally, not tried on a car).
 - Community theme Diesel ID8 Modi by nbaltic3 (issue #32), as its author sent it. Validated and drawn,
   not tested in a vehicle.
+- Community theme R-LAB Spirit by Razvan-713 (issue #33), as its author sent it: hybrid dials with an
+  option for the phone's map. It uses all 64 layers an app may have. Validated and drawn, not tested in
+  a vehicle.
 
 ### Changed
 
+- Car app 0.2.40: the app kit from cauliflowermossgrape/idrive7-apps 0a5f8bb and cluster-render's client
+  from 0.11.8, which cleans up in one place after a lost connection and refuses a mesh with a wrong
+  index. When the head unit runs short of memory, the log says which app holds how much (tested locally,
+  not tried on a car).
 - A change of a theme option makes only the layers it changes again; the whole layout was drawn again
   before.
 
